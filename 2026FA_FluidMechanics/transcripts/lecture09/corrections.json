@@ -1,0 +1,234 @@
+{
+  "title": "Lecture 9 · Viscous Flow in Ducts, Part 1 — reviewed English transcript",
+  "review_basis": "Week 9 Part 1 English ASR, Chapter 6 Part 1 handout, and sampled lecture frames with annotations",
+  "review_method": "All 111 ASR segments were read against the source slides and context. Topic transitions and selected derivation/example annotations were checked visually. This is not a verbatim listening audit of the complete recording.",
+  "notes": [
+    "All segment start/end timestamps and source indices are preserved. No segments are omitted.",
+    "Edits normalize identifiable technical terms and symbols. Unclear speech is not invented. Bracketed Review notes are editorial and were not spoken by the lecturer.",
+    "Printed/spoken statements that need a conceptual or arithmetic correction remain distinguishable from the editorial explanation. See slides 7, 13, 14 and 16 in the study note.",
+    "Only Week 9 Part 1 is included. Later Week 10 Part 2 and review recordings are separate material."
+  ],
+  "personal_information_removed": 0,
+  "corrections": [
+    {
+      "index": 3,
+      "text": "flow, and we'll see how they are different. And then we learn about loss. When did we talk about loss? When we are deriving the momentum equation and energy equation, more importantly, in the momentum equation, we saw how the head loss or pressure loss, velocity loss are integrated into the equation. [Review note: The note uses the mechanical energy balance for head loss; continuity keeps the mean velocity constant in a steady, constant-area incompressible pipe.]"
+    },
+    {
+      "index": 4,
+      "text": "so I'm going to revisit those governing equations to define major loss and minor loss inside pipes okay so part one is these are the contents of the chapter six so today I'm going to talk about the internal flow of the pipe and then in part two next week I'm going to talk about turbulence flow and then minor loss in the"
+    },
+    {
+      "index": 5,
+      "text": "pipe system. So we learn about what is the Reynolds number and then inside pipe flow behavior may be complicated and also sometimes it goes under the [unclear: changes in the flow] so we have to relate the fluid behavior to the Reynolds number"
+    },
+    {
+      "index": 6,
+      "text": "and it is defined Reynolds number based on the d. d is the diameter of the duct diameter of the duct. So Reynolds number d is rho V d divided by mu."
+    },
+    {
+      "index": 8,
+      "text": "water with a dye filament, so at a low speed, fluid becomes laminar. Laminar meaning, you know what the word of laminated, right? So you have layers of the water, and then those layers don't mix together each other."
+    },
+    {
+      "index": 12,
+      "text": "Reynolds number based on the diameter of the pipe was the rho, V, d, divided by the mu, right? So we can classify the flow, whether that is laminar or turbulent, depending on the Reynolds number."
+    },
+    {
+      "index": 13,
+      "text": "So if the medium is the same, mu doesn't change, rho doesn't change, diameter doesn't change. So the only affecting factor is the velocity. So if the Reynolds, by changing the velocity, if the Reynolds number is less than 0 or less than 100, then it is laminar and it has a strong Reynolds number dependence. [Review note: Slide 5 reads 0 < Re < 100, not a negative Reynolds number.]"
+    },
+    {
+      "index": 18,
+      "text": "so here interestingly we don't the flow doesn't depend on Reynolds number too much okay so but for chapter 6 we are interested in pipe flow so we define critical Reynolds number for the pipe flow transition meaning what is the critical Reynolds number for the pipe flow transition from the laminar to turbulent it is about"
+    },
+    {
+      "index": 20,
+      "text": "boundary layers from the top wall and bottom wall will meet, and then the viscous effects will permeate the entire flow, so this graph is very important, so look very hard, look carefully, of this graph, this part, so this is a pipe, and it is a circular, it has circular cross-section, and then at the entrance, upstream, flow is"
+    },
+    {
+      "index": 21,
+      "text": "is sort of, it's a free stream, and when it gets into inside the pipe, then near the wall, we have the boundary layer, but then this boundary layer keeps growing, as flow moves further into the pipe, then this boundary layer is growing from the top and bottom, and at some point, it will merge, right?"
+    },
+    {
+      "index": 22,
+      "text": "so this is a boundary layer and it's the region where the viscosity is dominated so then outside of the boundary layer this region is inviscid core flow okay so this red region is a growing boundary layer and once those two boundary layer merges then flow is fully viscous"
+    },
+    {
+      "index": 28,
+      "text": "so that's why because of this balance between two forces pressure in the core region and then viscous force along the wall because of this balance between two force components, we don't have any acceleration, flow acceleration is zero so that's why we have a constant velocity profile of the UR"
+    },
+    {
+      "index": 29,
+      "text": "independent of x, right? And what about in the entrance region? In the entrance, this is entrance region. Entrance region. In the entrance region, there are going to be a pressure between the, there are going to be a balance between the pressure and the pressure, viscous force, and then inertial force, okay?"
+    },
+    {
+      "index": 31,
+      "text": "and what happens there? A nearly inviscid upstream flow converges and enters the flow, and enters the tube, right?"
+    },
+    {
+      "index": 34,
+      "text": "in terms of the theta, right? U is a zero. And what happens in the downstream of the X equals L sub E? This region, right? So the velocity profile and wall shear becomes what becomes constant is constant and the pressure drops, sorry, the pressure [Review note: The displayed annotations are partial u/partial x = 0 and partial u/partial theta = 0. The axial velocity u itself is not zero.]"
+    },
+    {
+      "index": 36,
+      "text": "So, LE normalized by the diameter of the pipe is 0.06 Reynolds number D for the laminar, or if the flow is a turbulent, then this length becomes shorter. Right? So, 0.06 Reynolds number is the power of a quarter. Okay? Okay. Then, we are going to look into the [Review note: The spoken and printed turbulent correlation is retained here. A separately sourced correlation is discussed in the study note; it is not substituted into the lecturer's speech.]"
+    },
+    {
+      "index": 45,
+      "text": "and then we between one and two inside an inclined pipe we can ignore the difference in the internal energy right and then there is no shaft work inside a pipe also there is no heat added in the pipe then what's left over is p1 over [Review note: In the study note, h_f denotes irreversible mechanical-energy loss. Viscous dissipation converts mechanical energy into internal energy.]"
+    },
+    {
+      "index": 46,
+      "text": "Gamma is a specific weight, rho g, rho g, plus V1 square over 2g, plus Z1 is P2 over rho g, plus V2 square over 2g, plus Z2, and then friction head, h_f."
+    },
+    {
+      "index": 47,
+      "text": "HF, HF, and if we solve this equation for HF, then z1 minus z2 plus p1 over rho g minus p2 over rho g, so we can rewrite that in terms of the delta form, so there will be delta z plus delta P over rho G."
+    },
+    {
+      "index": 48,
+      "text": "now let's move on to the linear momentum equation for the pipe flow in x direction only we don't consider in a r direction and theta direction because there's no variation in the r direction and theta direction right so what is the linear momentum linear momentum is the F equals MA so we have the like I said we have the pressure [Review note: This is an axial momentum balance. The axial velocity may still vary with radius.]"
+    },
+    {
+      "index": 51,
+      "text": "delta p multiplied by pi r square. And then for the gravity force, we have, this is a volumetric force, we have to multiply by the volume, right? So pi r square is the area, and then L sin(phi) is the height difference, right?"
+    },
+    {
+      "index": 52,
+      "text": "So we have to, so rho g, so we have to decompose g into this form, and that is the g sin(phi), g sin(phi), then pi r square l is the volume, and then for the shear stress, this is acting along the wall,"
+    },
+    {
+      "index": 53,
+      "text": "so we have to think about the perimeter of the duct so that is the pi d to pi r pi d and then we think about the length because along the entire duct right so then it should be multiplied by the ma m dot velocity doesn't so this will be m dot times (V2 minus V1) equals zero which means that the entire"
+    },
+    {
+      "index": 54,
+      "text": "left-hand side should be zero. If we solve that in terms of the delta P, right? So delta P, then we have delta P over rho G equals, right? h_f is delta z plus delta p over rho g."
+    },
+    {
+      "index": 57,
+      "text": "So, the Darcy friction factor is defined as f is eight tau_w, this is wall shear, tau_w is the wall shear, N, so if we define F friction factor, friction factor F as this much, then head loss is defined in terms of the Darcy friction factor, [Review note: Slide 9 defines the Darcy factor as f = 8 tau_w/(rho V^2).]"
+    },
+    {
+      "index": 60,
+      "text": "So using the friction factor and head loss, I will take an example of the Poiseuille flow. Poiseuille flow is a very important flow inside the duct."
+    },
+    {
+      "index": 61,
+      "text": "So rather than deriving a specific phenomenon, I really want to analyze the Poiseuille flow, that is the flow inside your duct."
+    },
+    {
+      "index": 62,
+      "text": "So let's consider a steady, incompressible flow in a straight, circular pipe of radius R."
+    },
+    {
+      "index": 66,
+      "text": "Partial density means whatever phi, whether the pressure, velocity, or density, the time derivative should be zero. Partial partial t should be zero. Axisymmetric meaning there is no variation in the azimuth direction. Partial partial theta equals zero. Fully developed meaning we don't have any variation in the x direction except for the [Review note: The symbol phi in this explanation denotes a generic flow property. The assumptions give time independence, axial symmetry, and an x-independent velocity profile; p may vary with x.]"
+    },
+    {
+      "index": 69,
+      "text": "So, we have this one only, right? So, if we use the product rule, then we have vr over r plus dvr dr, right? So, we have that."
+    },
+    {
+      "index": 70,
+      "text": "then we have dvx dx equals zero or vx is only a function of r only okay sorry sorry sorry sorry sorry vx is not zero but let me let me rewrite it so here right so this vr is zero this is zero vr is zero and then [Review note: The lecturer revises the continuity simplification on screen. The final result is partial v_x/partial x = 0; v_x itself need not be zero.]"
+    },
+    {
+      "index": 71,
+      "text": "And then dvr, dr equals zero. So we only have this one, right? dvx, dx. dx is not zero. vx is not zero. It's not zero. But then since that is zero, then this entire term should be zero as well. It means that vx is a function of r only. And then momentum equation in r and theta direction, we have vr equals zero, v theta equals zero, [Review note: The displayed final relation is partial v_x/partial x = 0, with v_x = v_x(r). The ASR wording around \"not zero\" is ambiguous.]"
+    },
+    {
+      "index": 72,
+      "text": "zero, then we have the dp, dR only. They should be zero. And then in theta direction, we are with theta equals zero and dv_x/dx equals zero. So we have only that."
+    },
+    {
+      "index": 74,
+      "text": "change. So here, dp dx is not zero, but from here, from the continuity equation, dv_x/dx equals zero. So we have only those two terms, right? So if we rearrange the momentum equation, we have that one, right? So if we integrate it, then there is a constant, and typically dp dx is a negative value."
+    },
+    {
+      "index": 76,
+      "text": "at the wall, and at the center, R equals zero. At the wall, from the no-slip condition, from the no-slip condition, and wall is fixed, which means that any velocity should be zero. So Vx is zero. So we have that. We consider dx as a constant, mu as a constant, right? [Review note: The constants used here are dp/dx and mu; the wall is at r = R and the center is at r = 0.]"
+    },
+    {
+      "index": 77,
+      "text": "at the R, we specify Vx is Vmax, so we have that one, Vmax, then for this equation to satisfy, C1 should be 0 and C2, C1 should be 0 and C2 should be that one, [Review note: At the center r = 0 the velocity remains finite. Since ln r diverges as r tends to zero, C1 = 0; no slip gives C2 = -(dp/dx) R^2/(4 mu).]"
+    },
+    {
+      "index": 78,
+      "text": "then Vx will be, right, and V2, Vx will be, Vx will be this much, right? Vx will be, from here, dp dx, four square, or mu, c1 goes to zero, and then c2 is this much, so we have dash A, okay? [Review note: The displayed velocity is v_x(r) = -(dp/dx)(R^2-r^2)/(4 mu). The fragmented spoken algebra is not reconstructed as a quotation.]"
+    },
+    {
+      "index": 81,
+      "text": "Then, so this is a Poiseuille flow, and then we just obtain the velocity profile inside the duct, right? So that is called a Poiseuille flow, this is fully viscous, on the straight, circular, pipe flow, so we obtain the velocity profile U, right? U max, U is U max multiplied by 1 minus R square,"
+    },
+    {
+      "index": 82,
+      "text": "over R square, and then dp dx, dp dx here, u max, where u max is here, and dp dx is delta p plus rho g delta z over L, we already got this from the previous, right here, right here, so flow rate, so that is the velocity profile, [Review note: For an inclined pipe, (delta p + rho g delta z)/L is the driving gradient -d(p+rho g z)/dx. It equals -dp/dx only for a horizontal pipe.]"
+    },
+    {
+      "index": 83,
+      "text": "and then flow rate, Q is the integral of the UA, UDA, which means that DA is 2πr dr and then U is this one from here, right?"
+    },
+    {
+      "index": 84,
+      "text": "okay then we can have that is the low flow rate and the average velocity V is the Vr and we integrate from 0 to R and then divide it by the area so this is the area average velocity okay so what it what it did is inside a circle in the [Review note: The printed last expression for Q has R^2 where integration requires R^4. Use Q = pi R^2 u_max/2 = pi R^4 G/(8 mu).]"
+    },
+    {
+      "index": 85,
+      "text": "cross-section, we are change, right, we are 2 pi r dr, so we are keep integrating this small disk from r of 0 to r, and then if we non-dimensionalize by the total area pi r square, that is the average velocity, E, and that is the same as the Vmax divided by 2, okay,"
+    },
+    {
+      "index": 86,
+      "text": "So by looking into this one, the average is dependent, linearly dependent on the pressure drop. And then shear stress, by definition, tau_wall and laminar, from there, right, so we have these phases, and then"
+    },
+    {
+      "index": 88,
+      "text": "tau_wall, laminar, and we have that by definition, and then vR dx is a zero, we have only that component, and dV dr, we have this dV dr, we can calculate, right?"
+    },
+    {
+      "index": 96,
+      "text": "so that's why we have a dpdx and we have to multiply by the area pi r square and the viscous force in the perimeter of a fluid element of the dx here [Review note: For an element of length dx, the pressure-force difference is -(dp/dx) pi R^2 dx. The slide omits dx in that expression.]"
+    },
+    {
+      "index": 97,
+      "text": "then tau_wall multiplied by 2 pi r dx right not dr 2 pi r dx then there will be dp dx so so this one and then we know the tau_wall right so if we put put put plug the tau_wall in here then it will have that that amount so if we compare"
+    },
+    {
+      "index": 100,
+      "text": "neglect the entrance effect which means then an entrance effect and friction in the large tank calculate the viscosity of the fluid viscosity of the fluid so here assume the flow is laminar fully developed and incompressible then continuity V2 is what V2 is V1 and [Review note: The tank and tube have different areas: Q = A1 V1 = A2 V2. The large tank gives V1 approximately zero, while V2 = Q/A2.]"
+    },
+    {
+      "index": 101,
+      "text": "from the volume flow rate, Q over A2. So Q is 0.25 divided by the 300. So we have to convert into a feet cube per square a second. So we have that, and we have the area, then we have that one, because we have the time of hour. [Review note: The slide numerator is 0.15/3600 ft^3/s. The problem diameter is 0.004 ft; the printed 0.0004 ft in the area substitution is inconsistent with both the problem and the stated 3.32 ft/s result. Ambiguous spoken numbers are left unchanged.]"
+    },
+    {
+      "index": 102,
+      "text": "right? So we have to change that into a second. Then if we apply the energy equation between one and two, and then V1 is almost zero, then we don't have any shaft work, we don't have any heat additions, right? We only have the head loss, and then this is the energy equation in the head form, so we have that, and if we solve for the head loss, HF,"
+    },
+    {
+      "index": 103,
+      "text": "then G1 minus G2, and then V2 minus G2, and then you will see alpha here. So I didn't cover that. This is called a kinematic correction factor. So alpha 2 is called a kinematic correction factor, and then correction factor, and this is an arbitrary factor when your port in here, [Review note: The energy equation uses the kinetic energy correction factor alpha. The spoken/on-screen label \"kinematic correction\" is retained as source wording; the correct definition is alpha = integral(u^3 dA)/(A V^3).]"
+    },
+    {
+      "index": 104,
+      "text": "and here may be slightly different. So in a duct, right, the cross-section, if the ideal case, the pore size should be exactly the same. But in practical case, there may be some discrepancy between pressure 1 and pressure 2. So that may cause a slight difference in the V2 as well. [Review note: Alpha accounts for a nonuniform velocity profile across a section, not pressure measurement discrepancy or unequal port sizes. For a fully developed laminar circular-pipe profile alpha = 2.]"
+    },
+    {
+      "index": 105,
+      "text": "so we correct that by alpha 1 and alpha 2 and for the small diameter tube, long tube, we assign alpha 2 as a 2.0 so 2.0 V2 squared we calculate from the continuity and then we know the gravitational acceleration so we have that and the energy loss due to"
+    },
+    {
+      "index": 106,
+      "text": "to the viscosity on the wall of the pipe in terms of the height. Length is 1.66 feet. And then we want to check that from the Poiseuille flow. So HF, we derived that one, right? And if we insert LV, mu, rho, G, D, then we have that one. [Review note: The total height difference is 2 ft. Then h_f = 2 ft - 2 V2^2/(2g), approximately 1.66 ft. The printed intermediate 2 ft - 1 ft is inconsistent with that result.]"
+    },
+    {
+      "index": 107,
+      "text": "so that is exactly the same right because we got this equation from that one so of course it should be the same and then let's calculate the Reynolds number Reynolds number is rho V d divided by mu we calculate that that is 1650 so that is indeed a laminar okay so Reynolds the laminar range the range of the laminar Reynolds number"
+    },
+    {
+      "index": 108,
+      "text": "was about 10 to 3 to 10 to 4, right? So this is indeed a laminar range. Sorry. So this is the transition range. Sorry, I was slightly, it's not correct. It's a transition. So laminar range is 10 to 2 to 10 to 3. So this is a thousand range. [Review note: For this circular-pipe example use Re_d < 2300, stated on slides 5 and 16. The broad regime table is not the operative transition threshold here.]"
+    }
+  ]
+}

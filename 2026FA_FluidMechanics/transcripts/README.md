@@ -6,6 +6,8 @@
 
 [Lecture 7 · 차원해석과 상사](./lecture07/README.md)에는 Week 7 강의 한 편의 스크립트·자막과 Chapter 5 슬라이드 대응표를 제공합니다.
 
+[Lecture 9 · 관내 점성유동 Part 1](./lecture09/README.md)에는 Week 9 Part 1 강의의 스크립트·자막과 Chapter 6 Part 1 슬라이드 16쪽의 대응표를 제공합니다.
+
 - `lecture.txt`: 읽기 쉬운 영어 문단과 타임스탬프
 - `lecture.srt`: 원본 구간을 다시 확인할 수 있는 자막
 - `lecture.json`: 모델 정보와 구간별 신뢰도·시간을 보존하는 검수 데이터

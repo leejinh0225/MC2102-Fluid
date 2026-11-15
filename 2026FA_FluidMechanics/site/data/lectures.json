@@ -49,6 +49,16 @@
         "original": "lecture07_original.pdf"
       },
       "ready": true
+    },
+    {
+      "slug": "lecture09",
+      "page": "lecture09.html",
+      "expectedSlides": 16,
+      "pdfs": {
+        "cleaned": "lecture09_note.pdf",
+        "original": "lecture09_original.pdf"
+      },
+      "ready": true
     }
   ]
 }

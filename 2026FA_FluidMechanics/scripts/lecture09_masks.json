@@ -1,0 +1,14 @@
+{
+  "source_sha256": "08ad4e0dda4f647ddaeeb7fbbe7b404a77e1b1c1ab6a15250229d51663c4d8c4",
+  "description": "Chapter 6 Part 1: twelve visually reviewed rounded answer masks; background and annotations retained.",
+  "pages": {
+    "4": [[294, 310]],
+    "5": [[457, 469]],
+    "7": [[565, 581], [592, 604], [615, 627]],
+    "8": [[1344, 1360], [1371, 1383], [1394, 1406]],
+    "9": [[361, 375]],
+    "12": [[882, 898]],
+    "13": [[1923, 1939]],
+    "16": [[1234, 1250]]
+  }
+}

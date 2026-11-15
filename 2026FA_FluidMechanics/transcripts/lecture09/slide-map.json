@@ -1,0 +1,138 @@
+{
+  "lecture": 9,
+  "chapter": 6,
+  "part": 1,
+  "recording": "Week 9 Part 1",
+  "duration_seconds": 3034.566,
+  "range_basis": "Single-recording representative topic ranges, checked against ASR and sampled frames; not frame-exact screen boundaries. Slide 3 reappears near 00:50:06 for the closing preview.",
+  "slides": [
+    {
+      "slide": 1,
+      "topic": "Viscous Flow in Ducts(관내 점성유동)",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 0,
+      "end_seconds": 44,
+      "range": "00:00:00–00:00:44"
+    },
+    {
+      "slide": 2,
+      "topic": "유동의 상태에서 손실수두까지",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 44,
+      "end_seconds": 108,
+      "range": "00:00:44–00:01:48"
+    },
+    {
+      "slide": 3,
+      "topic": "Internal flow에서 Laminar pipe flow까지",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 108,
+      "end_seconds": 126,
+      "range": "00:01:48–00:02:06"
+    },
+    {
+      "slide": 4,
+      "topic": "Reynolds number로 층류와 난류를 구분하기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 126,
+      "end_seconds": 308,
+      "range": "00:02:06–00:05:08"
+    },
+    {
+      "slide": 5,
+      "topic": "관유동의 전이 기준은 Re_d 약 2,300",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 308,
+      "end_seconds": 478,
+      "range": "00:05:08–00:07:58"
+    },
+    {
+      "slide": 6,
+      "topic": "벽에서 시작된 점성 효과가 관 전체로 퍼집니다",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 478,
+      "end_seconds": 800,
+      "range": "00:07:58–00:13:20"
+    },
+    {
+      "slide": 7,
+      "topic": "입구길이와 완전발달 조건",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 800,
+      "end_seconds": 968,
+      "range": "00:13:20–00:16:08"
+    },
+    {
+      "slide": 8,
+      "topic": "압력력과 벽 마찰을 손실수두로 연결하기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 968,
+      "end_seconds": 1492,
+      "range": "00:16:08–00:24:52"
+    },
+    {
+      "slide": 9,
+      "topic": "Darcy 마찰계수로 손실수두를 표현하기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 1492,
+      "end_seconds": 1588,
+      "range": "00:24:52–00:26:28"
+    },
+    {
+      "slide": 10,
+      "topic": "원관의 Poiseuille 유동을 풀기 위한 가정",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 1588,
+      "end_seconds": 1752,
+      "range": "00:26:28–00:29:12"
+    },
+    {
+      "slide": 11,
+      "topic": "원통좌표 운동량 방정식을 두 번 적분하기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 1752,
+      "end_seconds": 1970,
+      "range": "00:29:12–00:32:50"
+    },
+    {
+      "slide": 12,
+      "topic": "점착조건과 중심의 유한성으로 속도분포 얻기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 1970,
+      "end_seconds": 2138,
+      "range": "00:32:50–00:35:38"
+    },
+    {
+      "slide": 13,
+      "topic": "속도분포에서 유량·전단응력·손실수두까지",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 2138,
+      "end_seconds": 2518,
+      "range": "00:35:38–00:41:58"
+    },
+    {
+      "slide": 14,
+      "topic": "작은 유체 원기둥에 작용하는 힘의 평형",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 2518,
+      "end_seconds": 2634,
+      "range": "00:41:58–00:43:54"
+    },
+    {
+      "slide": 15,
+      "topic": "탱크와 모세관의 유량으로 점성계수 구하기",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 2634,
+      "end_seconds": 2698,
+      "range": "00:43:54–00:44:58"
+    },
+    {
+      "slide": 16,
+      "topic": "모세관 예제: μ ≈ 1.45 × 10⁻⁵ slug/(ft·s)",
+      "evidence": "slide_and_lecture",
+      "start_seconds": 2698,
+      "end_seconds": 3002,
+      "range": "00:44:58–00:50:02"
+    }
+  ]
+}

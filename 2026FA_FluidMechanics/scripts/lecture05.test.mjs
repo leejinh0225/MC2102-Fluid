@@ -23,12 +23,14 @@ const cards = (n) =>
 test("Lecture 5 uses the unchanged template and all 53 slides; no Lecture 4 is invented", () => {
   assert.deepEqual(validateLectureLayout(html, 53), []);
   const data = JSON.parse(read("site/data/lectures.json")).lectures;
-  assert.deepEqual(
-    data.map((x) => x.slug),
-    ["lecture01", "lecture02", "lecture03", "lecture05", "lecture07"],
-  );
-  assert.match(read("site/index.html"), /강의자료 PDF 10개/);
-  assert.match(read("site/downloads.html"), /Lecture 01·02·03·05·07/);
+  assert.ok(data.some((x) => x.slug === "lecture05" && x.ready));
+  assert.ok(!data.some((x) => x.slug === "lecture04"));
+  const ready = data.filter((x) => x.ready);
+  const pdfCount = ready.reduce((sum, x) => sum + Object.keys(x.pdfs).length, 0);
+  assert.ok(read("site/index.html").includes(`강의자료 PDF ${pdfCount}개`));
+  assert.ok(read("site/downloads.html").includes(
+    "Lecture " + ready.map((x) => x.slug.replace("lecture", "")).join("·"),
+  ));
 });
 test("formulas remain in topic cards ahead of separately labelled evidence", () => {
   for (const [n, formula] of [

@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lecture 9 · Viscous Flow in Ducts · Part 1 | MC2102</title>
+    <meta
+      name="description"
+      content="Week 9 · Chapter 6 Part 1: 관내 점성유동, 층류 속도분포, Darcy 마찰계수와 모세관 예제를 16장으로 읽는 한국어 학습 노트"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="index.html">MC2102 Fluid Mechanics</a>
+        <div class="header-actions">
+          <a class="header-link" href="downloads.html">PDF 다운로드</a>
+          <span class="header-meta"
+            >Lecture 9 · Viscous Flow in Ducts · Part 1</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">Week 09 · Lecture 9</p>
+        <h1>Viscous Flow in Ducts · Part 1.</h1>
+        <p class="hero__lead">
+          벽의 점성이 속도분포를 만들고, 압력과 높이의 차이가 유체를 흐르게
+          합니다. 원관의 층류 해에서 손실수두를 유도하고 모세관의 유량으로
+          점성계수를 구합니다.
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">날짜 미기재</span>
+          <span class="meta-chip">원본 슬라이드 16장</span>
+          <span class="meta-chip">영어 강의 스크립트 대조</span>
+          <span class="meta-chip">수업 대체 + 시험 대비</span>
+        </div>
+        <div class="button-row">
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture09_note.pdf"
+            download="lecture09_note.pdf"
+            type="application/pdf"
+            >가림막 제거 PDF 다운로드</a
+          >
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture09_original.pdf"
+            download="lecture09_original.pdf"
+            type="application/pdf"
+            >원본 PDF 다운로드</a
+          >
+          <a class="button" href="index.html">강의 목록</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <main id="main" class="content">
+        <section
+          class="editorial-section section-divider"
+          id="overview"
+          aria-labelledby="overview-title"
+        >
+          <p class="section-kicker">Lecture overview</p>
+          <h2 class="section-title" id="overview-title">
+            같은 속도로 흘러도 마찰을 이길 힘이 필요합니다.
+          </h2>
+          <p class="section-lead">
+            완전발달 관유동의 속도분포는 하류로 가도 같지만 벽의 전단응력은
+            사라지지 않습니다. 압력과 중력의 구동력이 마찰을 보상하며, 그 역학적
+            에너지 감소를 손실수두로 나타냅니다.
+          </p>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-map"
+          aria-labelledby="map-title"
+        >
+          <p class="section-kicker">Concept map</p>
+          <h2 class="section-title" id="map-title">
+            유동 상태에서 점성계수의 역산까지
+          </h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. 유동의 상태</h3>
+              <p>
+                Reynolds 수로 층류를 판단하고 입구영역과 완전발달 영역을
+                구별합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 벽 마찰과 에너지</h3>
+              <p>
+                압력·중력·벽 전단력의 평형에서 손실수두와 Darcy 마찰계수를
+                연결합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 층류 해와 측정</h3>
+              <p>
+                속도분포를 적분하여 유량을 얻고, 모세관 예제의 점성계수를
+                역산합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-summary"
+          aria-labelledby="concept-summary-title"
+        >
+          <p class="section-kicker">Content summary</p>
+          <h2 class="section-title" id="concept-summary-title">
+            Lecture 9 핵심 개념 요약
+          </h2>
+          <p class="section-lead">
+            Reynolds 수와 입구영역을 확인하고, 하나의 층류 속도분포에서
+            유량·전단응력·마찰계수·손실수두를 차례로 얻습니다.
+          </p>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1. 벽이 속도분포를 만듭니다</h3>
+              <span class="formula">u = u(r), ∂u/∂x = 0</span>
+              <p>
+                고정된 벽에서 속도는 0입니다. 입구에서는 벽의 영향을 받은
+                경계층이 자라고, 충분히 하류에 이르면 단면 속도분포가 x에 따라
+                더 이상 변하지 않습니다. 완전발달은 속도가 단면 전체에서
+                균일하다는 뜻도, 압력이 일정하다는 뜻도 아닙니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 먼저 층류 모델의 조건을 점검합니다</h3>
+              <span class="formula">Re<sub>d</sub> = ρVd/μ</span>
+              <p>
+                Reynolds number(레이놀즈 수)는 평균속도 V와 관 지름 d를
+                사용합니다. 이 강의의 원관 층류 기준은 약 2,300이며, 층류
+                입구길이 L<sub>e</sub>/d ≈ 0.06Re<sub>d</sub>도 함께 살핍니다.
+                유동의 층류 여부와 완전발달 여부는 별개의 조건입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 속도가 일정해도 에너지는 손실됩니다</h3>
+              <span class="formula"
+                >h<sub>f</sub> = Δp/(ρg) + Δz = 4τ<sub>w</sub>L/(ρgd)</span
+              >
+              <p>
+                같은 단면적과 발달된 속도분포를 가진 두 지점에서는 속도수두가
+                상쇄됩니다. 압력·위치수두의 감소가 벽 마찰에 의한 손실수두가
+                됩니다. τ<sub>w</sub>는 유동을 방해하는 응력의 크기입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>4. 압력 구배에서 포물선 분포를 얻습니다</h3>
+              <span class="formula">u(r) = G(R² − r²)/(4μ)</span>
+              <p>
+                정상·비압축성·축대칭·완전발달 원관 층류에서 압력력과 뉴턴 유체의
+                점성력이 균형을 이룹니다. 운동량식을 두 번 적분하고 중심 속도의
+                유한성, 고정 벽의 점착조건을 적용하면 포물선 분포가 나옵니다.
+                G는 −d(p + ρgz)/dx로 정의한 구동 구배이며 수평관에서는
+                −dp/dx입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>5. 유량과 손실수두는 같은 해에서 나옵니다</h3>
+              <span class="formula"
+                >Q = πR⁴G/(8μ), V = u<sub>max</sub>/2, f = 64/Re<sub
+                  >d</sub
+                ></span
+              >
+              <p>
+                단면적분으로 Q를 구하면 평균속도는 최대속도의 절반입니다.
+                벽에서의 속도 구배로 τ<sub>w</sub>를 구한 뒤 Darcy 정의에 넣으면
+                f = 64/Re<sub>d</sub>입니다. 그래서 층류의 h<sub>f</sub>는 V에
+                선형 비례합니다. 이 관계식 묶음은 일정 물성의 뉴턴 유체와 원형
+                단면에 대한 결과입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>6. 미지의 점성계수는 에너지 수지로 역산합니다</h3>
+              <span class="formula">μ = h<sub>f</sub> ρg d²/(32LV)</span>
+              <p>
+                모세관 예제에서는 먼저 Q/A로 V를 얻습니다. 자유표면과 출구의
+                높이차 2 ft에서 출구의 운동에너지 수두를 빼면 h<sub>f</sub> ≈
+                1.66 ft입니다. 완전발달 원관 층류의 보정계수 α = 2를 사용하고,
+                마찰 길이 L = 1 ft를 대입하여 μ ≈ 1.45 × 10⁻⁵ slug/(ft·s)를
+                얻습니다. Re<sub>d</sub> ≈ 1,650으로 층류 가정과의 일관성을
+                확인합니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <p>
+                근거: 4–7쪽의 유동 상태·입구영역(00:02:06–00:16:08), 8–14쪽의 힘
+                평형·층류 유도(00:16:08–00:43:54), 15–16쪽의 모세관
+                예제(00:43:54–00:50:02). 원자료의 표기 대조와 추가 유도는 해당
+                슬라이드 아래 별도 보강 카드에 있습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="source-section"
+          id="slide-01"
+          aria-labelledby="slide-01-title"
+        >
+          <p class="section-kicker">Source slide 01 · Chapter opening</p>
+          <h2 class="section-title" id="slide-01-title">
+            Viscous Flow in Ducts(관내 점성유동)
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-01.jpg"
+                alt="Chapter 6 Part 1 슬라이드 1: Viscous Flow in Ducts(관내 점성유동)"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 1/16</span>
+              <span>Part 1 · 00:00:00–00:00:44</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>벽으로 둘러싸인 유동</h3>
+              <p>
+                Chapter 6 Part 1은 internal flow(내부유동)를 다룹니다. 관 벽의
+                점성이 속도분포를 만들고, 유체를 계속 흐르게 하려면 압력이나
+                위치에너지가 어떻게 소모되어야 하는지를 연결합니다. 표지의 관로
+                사진은 이 장의 적용 대상을 보여 줍니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-02"
+          aria-labelledby="slide-02-title"
+        >
+          <p class="section-kicker">Source slide 02 · Learning objectives</p>
+          <h2 class="section-title" id="slide-02-title">
+            유동의 상태에서 손실수두까지
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-02.jpg"
+                alt="Chapter 6 Part 1 슬라이드 2: 유동의 상태에서 손실수두까지"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 2/16</span>
+              <span>Part 1 · 00:00:44–00:01:48</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>이 장에서 답할 질문</h3>
+              <p>
+                같은 관에서도 유속이 달라지면 laminar flow(층류)와 turbulent
+                flow(난류)가 나타날 수 있습니다. 먼저 그 차이를 Reynolds
+                number(레이놀즈 수)로 판단하고, 벽면 마찰을 head
+                loss(손실수두)로 나타내는 방법을 배웁니다. 이 손실을 에너지
+                방정식에 넣어야 실제 관에서 유량이나 필요한 압력을 계산할 수
+                있습니다.
+              </p>
+              <p>
+                이번 Part 1에서는 entrance region(입구영역), fully developed
+                flow(완전발달 유동), Darcy friction factor(다르시 마찰계수)와
+                원관의 층류 해를 연결합니다. 마지막에는 주어진 유량과 높이차로
+                미지의 viscosity(점성계수)를 구합니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <h3>Chapter 6의 전체 학습목표</h3>
+              <p>
+                슬라이드의 배관 시스템·관망·유량 측정 목표는 장 전체의
+                범위입니다. Part 1은 이 계산의 토대인 직선 원관의 점성유동과
+                층류 해까지 다룹니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-03"
+          aria-labelledby="slide-03-title"
+        >
+          <p class="section-kicker">Source slide 03 · Chapter roadmap</p>
+          <h2 class="section-title" id="slide-03-title">
+            Internal flow에서 Laminar pipe flow까지
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-03.jpg"
+                alt="Chapter 6 Part 1 슬라이드 3: Internal flow에서 Laminar pipe flow까지"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 3/16</span>
+              <span>Part 1 · 00:01:48–00:02:06</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>빨간 항목이 이번 강의의 흐름입니다</h3>
+              <p>
+                Reynolds number(레이놀즈 수) → internal viscous flow(내부
+                점성유동) → head loss와 friction factor(손실수두와 마찰계수) →
+                laminar fully developed pipe flow(층류 완전발달 관유동)의
+                순서입니다. 난류, 국부손실, 배관망과 유량계는 뒤에 이어지는
+                범위입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-04"
+          aria-labelledby="slide-04-title"
+        >
+          <p class="section-kicker">Source slide 04 · Reynolds experiment</p>
+          <h2 class="section-title" id="slide-04-title">
+            Reynolds number로 층류와 난류를 구분하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-04.jpg"
+                alt="Chapter 6 Part 1 슬라이드 4: Reynolds number로 층류와 난류를 구분하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 4/16</span>
+              <span>Part 1 · 00:02:06–00:05:08</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>관성에 비해 점성이 얼마나 중요한가</h3>
+              <span class="formula"
+                >Re<sub>d</sub> = ρVd/μ = Vd/ν, ν = μ/ρ</span
+              >
+              <p>
+                ρ는 density(밀도), μ는 dynamic viscosity(점성계수), ν는
+                kinematic viscosity(동점성계수), d는 관 지름, V는 단면
+                평균속도입니다. Re<sub>d</sub>는 무차원수이며 관성 효과와 점성
+                효과의 상대적 크기를 나타냅니다. 같은 유체·온도·관 지름을
+                유지하면 V를 높일수록 Re<sub>d</sub>가 커집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>염료 줄기가 보여 주는 유동의 차이</h3>
+              <p>
+                Reynolds experiment(레이놀즈 실험)에서는 물이 흐르는 관에 dye
+                filament(가느다란 염료 줄기)를 주입합니다. Laminar
+                flow(층류)에서는 줄기가 비교적 곧게 유지되어 층 사이의 거시적인
+                혼합이 작습니다. 속도를 높이면 줄기가 흔들리고, turbulent
+                flow(난류)에서는 여러 크기의 eddy(와류)와 불규칙한 속도 변동
+                때문에 염료가 퍼집니다.
+              </p>
+              <p>
+                슬라이드의 긴 노출 사진은 퍼진 염료를, 짧은 노출 사진은 순간적인
+                굴곡을 보여 줍니다. 강의의 수도꼭지 예시는 매끈한 줄기와
+                흐트러진 줄기를 떠올리기 위한 관찰입니다. 계산에서는 관 지름
+                기준 Re<sub>d</sub>와 해당 유동의 조건을 사용합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-05"
+          aria-labelledby="slide-05-title"
+        >
+          <p class="section-kicker">Source slide 05 · Flow regimes</p>
+          <h2 class="section-title" id="slide-05-title">
+            관유동의 전이 기준은 Re<sub>d</sub> 약 2,300
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-05.jpg"
+                alt="Chapter 6 Part 1 슬라이드 5: 관유동의 전이 기준은 Re_d 약 2,300"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 5/16</span>
+              <span>Part 1 · 00:05:08–00:07:58</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>범위표와 원관 기준을 구분합니다</h3>
+              <p>
+                슬라이드 위쪽 표는 여러 유동에서 Reynolds number(레이놀즈 수)가
+                커질 때 나타나는 거동을 넓은 규모로 요약합니다. 아래의 critical
+                Reynolds number(임계 레이놀즈 수) 약 2,300은 이번 원관 유동에서
+                사용할 기준입니다. 마지막 예제의 Re<sub>d</sub> ≈ 1,650도 이
+                기준과 비교합니다.
+              </p>
+              <span class="formula"
+                >Re<sub>d,crit</sub> ≈ 2,300 (원관에서 층류 가정을 점검하는
+                기준)</span
+              >
+            </div>
+            <div class="card">
+              <h3>표의 규모별 설명</h3>
+              <p>
+                0 &lt; Re &lt; 100에서는 점성의 영향이 큰 층류, 100 &lt; Re &lt;
+                10³에서는 층류와 경계층 이론, 10³ &lt; Re &lt; 10⁴에서는 전이,
+                10⁴ &lt; Re &lt; 10⁶에서는 난류와 중간 정도의 Re 의존성, Re &gt;
+                10⁶에서는 약한 Re 의존성을 제시합니다. 이 표의 넓은 구간을
+                원관의 정확한 전이 경계로 대체하면 앞뒤 설명이 충돌합니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-05">
+              <h3>전이 범위와 마찰계수의 적용 조건</h3>
+              <p>
+                표의 ‘Re 의존성’은 모든 유동량에 적용되는 하나의 법칙이
+                아닙니다. 예를 들어 이 강의에서 유도하는 완전발달 원관 층류의
+                Darcy 마찰계수는 f = 64/Re<sub>d</sub>로 계속 Re에 의존합니다.
+                실제 전이는 입구 교란과 조건에도 영향을 받으므로 2,300 역시 모든
+                실험의 절대 경계로 해석하지 않습니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 원관 층류 해와 Re 기준의 적용 범위</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-06"
+          aria-labelledby="slide-06-title"
+        >
+          <p class="section-kicker">Source slide 06 · Entrance region</p>
+          <h2 class="section-title" id="slide-06-title">
+            벽에서 시작된 점성 효과가 관 전체로 퍼집니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-06.jpg"
+                alt="Chapter 6 Part 1 슬라이드 6: 벽에서 시작된 점성 효과가 관 전체로 퍼집니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 6/16</span>
+              <span>Part 1 · 00:07:58–00:13:20</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Boundary layer(경계층)가 자라는 과정</h3>
+              <p>
+                입구에 거의 균일한 속도로 들어온 유체는 고정된 벽에서 no-slip
+                condition(점착조건)을 만족해야 합니다. 벽 바로 옆의 속도가
+                작아지고, 벽의 영향을 받은 boundary layer(경계층)가 하류로
+                갈수록 두꺼워집니다. 경계층 바깥의 core flow(중심 유동)는 이
+                구간에서 점성의 영향이 비교적 작은 영역입니다.
+              </p>
+              <p>
+                관 중심까지 경계층의 영향이 도달하기 전에는 velocity
+                profile(속도분포)이 x에 따라 변합니다. 벽 근처가 느려지는 만큼
+                중심부가 빨라져 전체 유량은 유지됩니다. 경계층들이 만난 뒤에는
+                관 전체가 점성의 영향을 받습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>
+                Fully developed(완전발달)는 분포가 더 이상 변하지 않는다는
+                뜻입니다
+              </h3>
+              <span class="formula"
+                >입구영역: u = u(r, x) → 완전발달 영역: u = u(r), ∂u/∂x =
+                0</span
+              >
+              <p>
+                완전발달 유동에서도 벽과 중심의 속도는 다릅니다. 일정한 것은 한
+                위치의 단면 속도분포를 하류로 옮겼을 때 그 모양과 크기입니다.
+                입구에서 이 상태에 도달하기까지의 거리가 entrance
+                length(입구길이) L<sub>e</sub>입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>압력 그래프는 속도 그래프와 다르게 읽습니다</h3>
+              <p>
+                수평의 일정 지름 관에서 완전발달한 정상유동은 pressure
+                force(압력력)와 viscous force(점성력)가 균형을 이룹니다.
+                가속도가 없어도 벽 마찰은 남아 있으므로 압력은 계속 감소합니다.
+                유체 물성이 일정하면 완전발달 영역의 dp/dx는 일정하여 압력
+                그래프가 직선이 됩니다.
+              </p>
+              <p>
+                입구영역에서는 속도분포가 변하므로 inertia(관성)까지 함께
+                고려해야 합니다. 따라서 이 구간의 압력 변화를 완전발달 영역의
+                직선으로 그대로 연장해 계산하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-07"
+          aria-labelledby="slide-07-title"
+        >
+          <p class="section-kicker">
+            Source slide 07 · Fully developed conditions
+          </p>
+          <h2 class="section-title" id="slide-07-title">
+            입구길이와 완전발달 조건
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-07.jpg"
+                alt="Chapter 6 Part 1 슬라이드 7: 입구길이와 완전발달 조건"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 7/16</span>
+              <span>Part 1 · 00:13:20–00:16:08</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>무엇이 일정하고 무엇이 변합니까?</h3>
+              <p>
+                일정 지름·일정 물성의 완전발달 원관 유동에서는 u(r)의 모양과
+                wall shear stress(벽면 전단응력) τ<sub>w</sub>가 x 방향으로
+                일정합니다. 수평관의 pressure(압력)는 x에 따라 선형으로
+                떨어집니다. 반지름 방향 속도 구배 du/dr는 남아 있으므로
+                ‘완전발달’과 ‘전단응력 없음’을 혼동하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Laminar entrance length(층류 입구길이)</h3>
+              <span class="formula">L<sub>e</sub>/d ≈ 0.06 Re<sub>d</sub></span>
+              <p>
+                L<sub>e</sub>/d는 관 지름 몇 배의 길이가 필요한지를 나타냅니다.
+                층류에서는 Re<sub>d</sub>가 커질수록 상대적으로 긴 입구영역이
+                필요합니다. 주어진 관의 길이가 L<sub>e</sub>에 비해 충분한지
+                살핀 뒤 fully developed(완전발달) 모델의 적용 범위를 판단합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Turbulent entrance length(난류 입구길이)의 별도 상관식</h3>
+              <span class="formula"
+                >L<sub>e</sub>/d ≈ 4.4 Re<sub>d</sub><sup>1/6</sup> (외부
+                강의자료의 난류 경험식)</span
+              >
+              <p>
+                난류는 단면을 가로지르는 운동량 혼합이 활발하여 속도분포가
+                발달하는 방식이 층류와 다릅니다. 이 식은 CSUN 강의자료에서
+                대조한 empirical correlation(경험적 상관식)입니다. 층류식과
+                난류식을 각자의 유동 범위에 적용하며, 경험식은 입구 조건과 발달
+                판단 기준에 따라 달라질 수 있습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-07">
+              <h3>난류 입구길이 식의 대조</h3>
+              <p>
+                원본에는 0.06 Re<sub>d</sub><sup>1/4</sup>가 적혀 있습니다.
+                CSUN의 ME 390 강의자료는 층류 0.06 Re, 난류 4.4
+                Re<sup>1/6</sup>를 각각 제시합니다. 원본의 난류식은 이 표준
+                상관식과 크게 달라 오기가 의심되지만, 계수만 바꾸면 되는지 등
+                원래 의도까지 확정할 수는 없습니다. 위 난류 카드는 출처가 확인된
+                별도 식으로 제시합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · CSUN ME 390 · Other Review Items II · 출처
+                  목록</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-08"
+          aria-labelledby="slide-08-title"
+        >
+          <p class="section-kicker">Source slide 08 · Head loss balance</p>
+          <h2 class="section-title" id="slide-08-title">
+            압력력과 벽 마찰을 손실수두로 연결하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-08.jpg"
+                alt="Chapter 6 Part 1 슬라이드 8: 압력력과 벽 마찰을 손실수두로 연결하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 8/16</span>
+              <span>Part 1 · 00:16:08–00:24:52</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>검사체적과 부호를 먼저 정합니다</h3>
+              <p>
+                지름 d, 길이 L의 관을 따라 아래쪽으로 x축을 잡습니다. 관이
+                수평면과 이루는 각은 φ이고, 입구를 1, 출구를 2로 둡니다. Δp = p₁
+                − p₂, Δz = z₁ − z₂ = L sinφ입니다. τ<sub>w</sub>는 유동을
+                방해하는 벽 전단응력의 양의 크기로 씁니다.
+              </p>
+              <span class="formula">A = πd²/4, ρAV₁ = ρAV₂ → V₁ = V₂ = V</span>
+              <p>
+                Steady(정상), incompressible(비압축성)이고 단면적이 같으므로
+                평균속도가 같습니다. 양 끝의 발달된 속도분포가 같으면 운동에너지
+                보정계수도 같아 양 끝 속도수두가 상쇄됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>에너지 방정식에서 h<sub>f</sub>를 구합니다</h3>
+              <span class="formula"
+                >p₁/(ρg) + αV²/(2g) + z₁ = p₂/(ρg) + αV²/(2g) + z₂ + h<sub
+                  >f</sub
+                ></span
+              ><span class="formula">h<sub>f</sub> = Δp/(ρg) + Δz</span>
+              <p>
+                펌프·터빈의 축일이 없는 관에서 h<sub>f</sub>는 마찰에 의한
+                mechanical energy(역학적 에너지)의 감소를 단위 중량당 에너지, 즉
+                길이로 표현한 값입니다. 수평관이면 Δz = 0이므로 h<sub>f</sub> =
+                Δp/(ρg)이지만, 경사진 관에서는 위치수두도 함께 계산해야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>운동량 방정식에서 τ<sub>w</sub>를 연결합니다</h3>
+              <span class="formula"
+                >Δp A + ρgAL sinφ − τ<sub>w</sub> πdL = 0</span
+              ><span class="formula">Δp/(ρg) + Δz = 4τ<sub>w</sub> L/(ρgd)</span
+              ><span class="formula"
+                >h<sub>f</sub> = 4τ<sub>w</sub> L/(ρgd)</span
+              >
+              <p>
+                압력력에는 단면적 A를 곱하고, 중력에는 체적 AL과 축 방향 성분
+                sinφ를 사용합니다. 벽 전단력에는 관의 젖은 둘레 πd와 길이 L을
+                곱합니다. 입구·출구의 운동량 유출입이 같아 우변은 0이며, 이
+                평형식을 에너지 방정식에 넣으면 손실수두와 벽 전단응력이 직접
+                연결됩니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-08">
+              <h3>마찰은 총에너지의 소멸이 아닙니다</h3>
+              <p>
+                h<sub>f</sub>는 역학적 에너지가 점성에 의해 내부에너지로
+                전환되는 효과를 모은 항입니다. 강의의 단순화에서
+                열전달·내부에너지 차를 생략한다는 말을 ‘마찰열도 전혀 생기지
+                않는다’로 해석하면 안 됩니다. 이 노트는 h<sub>f</sub>를 포함하는
+                역학적 에너지 수지로 사용합니다. 경사진 관에서는 p 자체보다
+                p/(ρg) + z의 감소가 손실수두에 대응합니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 역학적 에너지 수지의 의미</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-09"
+          aria-labelledby="slide-09-title"
+        >
+          <p class="section-kicker">Source slide 09 · Darcy friction factor</p>
+          <h2 class="section-title" id="slide-09-title">
+            Darcy 마찰계수로 손실수두를 표현하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-09.jpg"
+                alt="Chapter 6 Part 1 슬라이드 9: Darcy 마찰계수로 손실수두를 표현하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 9/16</span>
+              <span>Part 1 · 00:24:52–00:26:28</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>벽 전단응력을 무차원화합니다</h3>
+              <span class="formula">f = 8τ<sub>w</sub>/(ρV²)</span>
+              <p>
+                Darcy friction factor(다르시 마찰계수) f는 벽 전단응력을 유동의
+                속도 척도로 나눈 무차원 계수입니다. V는 중심의 최대속도가 아니라
+                단면 평균속도입니다. f를 알면 τ<sub>w</sub>를 직접 풀지 않고도
+                관 전체의 손실을 계산할 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Darcy–Weisbach equation(다르시–바이스바흐 식)</h3>
+              <span class="formula">τ<sub>w</sub> = fρV²/8</span
+              ><span class="formula"
+                >h<sub>f</sub> = (4L/ρgd)(fρV²/8) = f(L/d)V²/(2g)</span
+              >
+              <p>
+                L/d는 마찰이 누적되는 길이의 상대적 크기이고 V²/(2g)는 velocity
+                head(속도수두)입니다. 고정된 f라면 관이 길거나 유속이 클수록
+                손실이 커집니다. 다만 실제로 f도 유동 상태에 따라 달라지므로
+                모든 유동에서 h<sub>f</sub>가 V²에 비례한다고 결론 내리면 안
+                됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>마찰계수를 정하는 조건</h3>
+              <p>
+                슬라이드는 f가 Reynolds number(레이놀즈 수), relative
+                roughness(상대 거칠기) ε/d와 duct shape(관의 단면 형상)에
+                의존한다고 설명합니다. ε는 벽 거칠기의 높이 척도입니다. 이번
+                강의는 원관 층류의 경우를 직접 풀어 f = 64/Re<sub>d</sub>를
+                얻습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-09">
+              <h3>마찰계수의 정의를 확인합니다</h3>
+              <p>
+                다른 자료에서 Fanning friction factor를 사용하면 f<sub>F</sub> =
+                τ<sub>w</sub>/(ρV²/2)이므로 f<sub>Darcy</sub> =
+                4f<sub>F</sub>입니다. 원관 층류의 64/Re<sub>d</sub>는 이 노트의
+                Darcy 정의에 해당합니다. 정의가 다른 계수를 Darcy–Weisbach 식에
+                그대로 넣으면 손실수두가 네 배 차이 납니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 두 마찰계수 정의의 직접 비교</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-10"
+          aria-labelledby="slide-10-title"
+        >
+          <p class="section-kicker">Source slide 10 · Poiseuille assumptions</p>
+          <h2 class="section-title" id="slide-10-title">
+            원관의 Poiseuille 유동을 풀기 위한 가정
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-10.jpg"
+                alt="Chapter 6 Part 1 슬라이드 10: 원관의 Poiseuille 유동을 풀기 위한 가정"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 10/16</span>
+              <span>Part 1 · 00:26:28–00:29:12</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>무슨 유동을 계산합니까?</h3>
+              <p>
+                반지름 R인 곧은 원관에서 steady(정상), incompressible(비압축성),
+                laminar(층류), fully developed(완전발달)인 유동을 구합니다.
+                Newtonian fluid(뉴턴 유체)이며 μ가 일정하고 벽은 고정되어
+                있습니다. 이 유도에서는 중력을 무시하고, x를 관의 축, r을
+                중심에서의 거리, θ를 원주 방향 좌표로 둡니다.
+              </p>
+              <span class="formula"
+                >v<sub>r</sub> = 0, v<sub>θ</sub> = 0, v<sub>x</sub> =
+                u(r)</span
+              >
+              <p>
+                유체는 축 방향으로만 흐릅니다. 이 조건은 속도가 모든 곳에서
+                같다는 뜻이 아니라, 축 방향 속도의 크기가 r에 따라 달라질 수
+                있다는 뜻입니다. 관의 중심과 벽에서 다른 u(r)를 구하는 것이
+                목표입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Steady, axisymmetric, fully developed의 차이</h3>
+              <span class="formula">정상: ∂()/∂t = 0</span
+              ><span class="formula">축대칭: ∂()/∂θ = 0</span
+              ><span class="formula"
+                >완전발달: ∂u/∂x = 0, 단 p는 x에 따라 변할 수 있음</span
+              >
+              <p>
+                Axisymmetric(축대칭)은 같은 r에 있는 점들이 θ에 관계없이 같은
+                값을 갖는 조건입니다. Fully developed(완전발달)는 속도분포의 x
+                의존성을 없애지만, 유동을 밀어 주는 pressure gradient(압력
+                구배)까지 없애지 않습니다. 이 가정을 각각 적용해야 운동량
+                방정식에서 사라지는 항을 설명할 수 있습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-11"
+          aria-labelledby="slide-11-title"
+        >
+          <p class="section-kicker">Source slide 11 · Cylindrical momentum</p>
+          <h2 class="section-title" id="slide-11-title">
+            원통좌표 운동량 방정식을 두 번 적분하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-11.jpg"
+                alt="Chapter 6 Part 1 슬라이드 11: 원통좌표 운동량 방정식을 두 번 적분하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 11/16</span>
+              <span>Part 1 · 00:29:12–00:32:50</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>연속방정식과 압력의 방향성</h3>
+              <span class="formula"
+                >1/r · ∂(rv<sub>r</sub>)/∂r + 1/r · ∂v<sub>θ</sub>/∂θ +
+                ∂v<sub>x</sub>/∂x = 0</span
+              >
+              <p>
+                v<sub>r</sub> = v<sub>θ</sub> = 0이므로 연속방정식은
+                ∂v<sub>x</sub>/∂x = 0이 됩니다. 따라서 v<sub>x</sub>는 0일
+                필요가 없고, r에 따른 함수 u(r)일 수 있습니다. 중력이 없고
+                횡방향 운동도 없으므로 r·θ 방향 운동량식은 ∂p/∂r = ∂p/∂θ = 0을
+                주어 p = p(x)입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>축 방향에서는 압력과 점성이 균형을 이룹니다</h3>
+              <span class="formula">0 = −dp/dx + (μ/r)d/dr(r du/dr)</span
+              ><span class="formula">d/dr(r du/dr) = (r/μ)(dp/dx)</span>
+              <p>
+                Steady(정상)이므로 시간 가속도가 없고, ∂u/∂x = 0이므로 축 방향
+                대류 가속도도 없습니다. 남은 압력 구배가 점성항과 균형을
+                이룹니다. μ가 일정할 때 왼쪽의 반지름 의존식과 오른쪽의 x 의존
+                압력 구배가 모든 위치에서 같아야 하므로 dp/dx는 상수입니다. +x
+                방향 유동에는 dp/dx &lt; 0입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>적분상수를 남겨 두고 두 번 적분합니다</h3>
+              <span class="formula">r du/dr = (dp/dx)r²/(2μ) + C₁</span
+              ><span class="formula">du/dr = (dp/dx)r/(2μ) + C₁/r</span
+              ><span class="formula">u(r) = (dp/dx)r²/(4μ) + C₁ ln r + C₂</span>
+              <p>
+                첫 적분 뒤 r로 나누면 C₁/r이 남으므로, 두 번째 적분에서 로그항이
+                생깁니다. 적분상수를 미리 0으로 놓지 않습니다. 다음 페이지에서
+                벽과 중심의 boundary conditions(경계조건)으로 C₁과 C₂를
+                결정합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-12"
+          aria-labelledby="slide-12-title"
+        >
+          <p class="section-kicker">Source slide 12 · Boundary conditions</p>
+          <h2 class="section-title" id="slide-12-title">
+            점착조건과 중심의 유한성으로 속도분포 얻기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-12.jpg"
+                alt="Chapter 6 Part 1 슬라이드 12: 점착조건과 중심의 유한성으로 속도분포 얻기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 12/16</span>
+              <span>Part 1 · 00:32:50–00:35:38</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>중심의 속도는 유한해야 합니다</h3>
+              <p>
+                관 중심 r → 0에서 ln r은 발산합니다. 실제 속도는 유한해야 하므로
+                C₁ = 0이어야 합니다. 이는 ln 0을 유한한 수로 대입하는 계산이
+                아니라, 발산하는 항의 계수를 없애는 regularity condition(정칙성
+                조건)입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>고정된 벽에서 유체의 속도는 0입니다</h3>
+              <span class="formula">u(R) = 0 → C₂ = −(dp/dx)R²/(4μ)</span
+              ><span class="formula">u(r) = −(dp/dx)(R² − r²)/(4μ)</span>
+              <p>
+                No-slip condition(점착조건)에 따라 벽 r = R에서 u = 0입니다.
+                dp/dx &lt; 0이므로 관 내부 0 ≤ r &lt; R에서 u는 양수입니다. 압력
+                구배의 크기가 커질수록 유속이 커지고, 같은 구배에서 μ가 클수록
+                유속이 작아집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>최대속도는 centerline(중심선)에 있습니다</h3>
+              <span class="formula"
+                >u<sub>max</sub> = u(0) = −(dp/dx)R²/(4μ)</span
+              ><span class="formula">u(r)/u<sub>max</sub> = 1 − (r/R)²</span>
+              <p>
+                단면을 가로질러 그린 속도분포는 parabolic(포물선형)이고, 원관
+                전체의 속도분포 형상은 paraboloid(포물면)입니다. 중심에서는
+                du/dr = 0이고 속도가 최대입니다. 벽에서는 속도가 0이지만 속도
+                구배의 크기는 가장 큽니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-13"
+          aria-labelledby="slide-13-title"
+        >
+          <p class="section-kicker">Source slide 13 · Laminar pipe relations</p>
+          <h2 class="section-title" id="slide-13-title">
+            속도분포에서 유량·전단응력·손실수두까지
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-13.jpg"
+                alt="Chapter 6 Part 1 슬라이드 13: 속도분포에서 유량·전단응력·손실수두까지"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 13/16</span>
+              <span>Part 1 · 00:35:38–00:41:58</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>압력과 높이를 하나의 구동 구배로 묶습니다</h3>
+              <span class="formula">G = −d(p + ρgz)/dx = (Δp + ρgΔz)/L</span
+              ><span class="formula"
+                >u(r) = G(R² − r²)/(4μ), u<sub>max</sub> = GR²/(4μ)</span
+              >
+              <p>
+                G는 단위 길이당 압력·중력 구동력의 척도이며 단위는 Pa/m입니다.
+                Δp = p₁ − p₂, Δz = z₁ − z₂로 둡니다. 수평관이면 G = −dp/dx =
+                Δp/L입니다. 경사진 관에서는 높이 변화를 포함한 p + ρgz를
+                사용해야 같은 층류 관계식을 일관되게 쓸 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Volume flow rate(체적유량)는 원형 단면 전체의 적분입니다</h3>
+              <span class="formula">dA = 2πr dr</span
+              ><span class="formula">Q = ∫₀ᴿ u(r)2πr dr</span
+              ><span class="formula"
+                >Q = 2πu<sub>max</sub> [r²/2 − r⁴/(4R²)]₀ᴿ</span
+              ><span class="formula">Q = πR²u<sub>max</sub>/2 = πR⁴G/(8μ)</span>
+              <p>
+                반지름 r의 얇은 고리는 둘레 2πr에 두께 dr을 곱한 면적을
+                가집니다. 각 고리의 국소 속도에 그 면적을 곱해 합하면 Q입니다.
+                같은 유체·길이·구동 압력차에서 Q가 R⁴에 비례하므로, 모세관의
+                지름은 유량에 매우 민감하게 작용합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Average velocity(평균속도)는 최대속도의 절반입니다</h3>
+              <span class="formula"
+                >V = Q/(πR²) = u<sub>max</sub>/2 = GR²/(8μ)</span
+              >
+              <p>
+                원관의 포물선 속도분포를 면적 평균한 결과입니다. V =
+                u<sub>max</sub>/2는 모든 유동의 보편식이 아니므로 난류나 다른
+                단면 형상에 그대로 쓰지 않습니다. Reynolds number와 Darcy 식에는
+                이 평균속도 V를 넣습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Wall shear stress(벽면 전단응력)의 크기</h3>
+              <span class="formula">du/dr = −Gr/(2μ)</span
+              ><span class="formula"
+                >τ<sub>w</sub> = |μ du/dr|ᵣ₌ᴿ = GR/2 = 4μV/R = 8μV/d</span
+              >
+              <p>
+                μ du/dr는 부호가 있는 전단응력 성분이고, 여기서 τ<sub>w</sub>는
+                벽이 유동을 방해하는 응력의 크기입니다. 중심에서 속도 구배는
+                0이며 벽에서 그 크기가 최대입니다. 속도 자체가 작은 벽 근처에서
+                전단응력이 큰 이유가 여기에 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Head loss와 Darcy friction factor</h3>
+              <span class="formula"
+                >h<sub>f</sub> = 32μLV/(ρgd²) = 128μLQ/(πρgd⁴)</span
+              ><span class="formula"
+                >f = 8τ<sub>w</sub>/(ρV²) = 64μ/(ρVd) = 64/Re<sub>d</sub></span
+              >
+              <p>
+                첫 식은 h<sub>f</sub> = 4τ<sub>w</sub>L/(ρgd)에 τ<sub>w</sub> =
+                8μV/d를 넣은 결과입니다. 두 번째 Q 형태는 V = 4Q/(πd²)를
+                대입하면 얻습니다. 완전발달 층류에서는 f가 1/V에 비례하므로
+                Darcy 식의 V²와 합쳐져 h<sub>f</sub>가 V에 선형 비례합니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-13">
+              <h3>유량의 반지름 지수와 압력 구배 표기</h3>
+              <p>
+                원본 Q의 마지막 식에는 πR²G/(8μ)가 적혀 있지만, 바로 앞의 Q =
+                πR²u<sub>max</sub>/2에 u<sub>max</sub> = GR²/(4μ)를 대입하면
+                πR⁴G/(8μ)입니다. R²만 있으면 차원도 체적유량이 아닌 속도가
+                됩니다. 또한 경사진 관의 (Δp + ρgΔz)/L는 정압 구배 −dp/dx가
+                아니라 −d(p + ρgz)/dx에 해당합니다. 위 식은 이 두 관계를
+                일관되게 정리한 것입니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 단면적분·차원 검사·경사관 힘 평형</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-14"
+          aria-labelledby="slide-14-title"
+        >
+          <p class="section-kicker">Source slide 14 · Force equilibrium</p>
+          <h2 class="section-title" id="slide-14-title">
+            작은 유체 원기둥에 작용하는 힘의 평형
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-14.jpg"
+                alt="Chapter 6 Part 1 슬라이드 14: 작은 유체 원기둥에 작용하는 힘의 평형"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 14/16</span>
+              <span>Part 1 · 00:41:58–00:43:54</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>길이 dx인 유체 요소를 잘라 봅니다</h3>
+              <p>
+                수평 원관에서 반지름 R, 길이 dx인 원기둥을 잡습니다. 왼쪽 압력은
+                p(x), 오른쪽 압력은 p(x) + (dp/dx)dx입니다. 양 끝의 압력력
+                차이는 +x 방향이고, 벽의 viscous force(점성력)는 반대
+                방향입니다.
+              </p>
+              <span class="formula"
+                >F<sub>pressure,x</sub> = −(dp/dx)πR² dx</span
+              ><span class="formula"
+                >F<sub>viscous,x</sub> = −τ<sub>w</sub> 2πR dx</span
+              ><span class="formula"
+                >−(dp/dx)πR² dx − τ<sub>w</sub> 2πR dx = 0</span
+              >
+              <p>
+                압력력에는 단면적 πR²를, 점성력에는 옆면적 2πR dx를 사용합니다.
+                τ<sub>w</sub> = −(R/2)dp/dx를 대입하면 두 힘이 크기는 같고
+                방향은 반대가 됩니다. 따라서 유체가 계속 움직이면서도 가속도는
+                0일 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>반지름 r &lt; R인 가상의 원기둥도 같습니다</h3>
+              <span class="formula"
+                >τ(r) = −(r/2)dp/dx = Gr/2 (수평관, 응력의 크기)</span
+              >
+              <p>
+                벽 전체 대신 반지름 r의 원기둥을 잡으면 바깥 유체가 안쪽 유체에
+                전단력을 가합니다. 같은 힘 평형에서 τ(r)가 r에 선형 비례함을
+                얻습니다. 중심에서는 τ(0) = 0이고, 벽에서는 τ(R) =
+                τ<sub>w</sub>입니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-14">
+              <h3>힘 식에는 미소 길이 dx가 필요합니다</h3>
+              <p>
+                원본 압력력 식과 점성력의 마지막 압력 구배 표현에는 dx가 빠져
+                있습니다. (dp/dx)πR²의 단위는 N/m이므로 힘을 쓰려면 dx를 곱해야
+                합니다. 단위 길이당 힘으로 나눈 식이라면 양쪽에서 dx를 함께
+                생략할 수 있습니다. 위 카드는 미소체적에 작용하는 실제 힘으로
+                통일했습니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 미소 압력차 전개와 힘의 차원</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-15"
+          aria-labelledby="slide-15-title"
+        >
+          <p class="section-kicker">Source slide 15 · Capillary example</p>
+          <h2 class="section-title" id="slide-15-title">
+            탱크와 모세관의 유량으로 점성계수 구하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-15.jpg"
+                alt="Chapter 6 Part 1 슬라이드 15: 탱크와 모세관의 유량으로 점성계수 구하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 15/16</span>
+              <span>Part 1 · 00:43:54–00:44:58</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>주어진 값과 구할 값</h3>
+              <span class="formula">γ = ρg = 58 lbf/ft³, Q = 0.15 ft³/h</span
+              ><span class="formula"
+                >관 길이 L = 1 ft, 관 지름 d = 0.004 ft</span
+              >
+              <p>
+                탱크의 자유표면 1에서 모세관 입구까지 1 ft, 모세관 입구에서 출구
+                2까지 1 ft 아래로 내려갑니다. 자유표면과 출구는 atmospheric
+                pressure(대기압)에 노출됩니다. 주어진 유량 Q가 흐를 때 유체의
+                dynamic viscosity(점성계수) μ를 determine(구하라)는 문제입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>높이차와 마찰 길이를 구별합니다</h3>
+              <span class="formula"
+                >z₁ − z₂ = 2 ft, 마찰에 사용하는 L = 1 ft</span
+              >
+              <p>
+                출구를 높이 기준 z₂ = 0으로 잡으면 자유표면은 z₁ = 2 ft입니다.
+                에너지 수지에는 이 전체 높이차를 사용하지만, 관 마찰식의 L에는
+                가느다란 모세관 길이만 넣습니다. 큰 탱크의 단면적은 모세관보다
+                매우 커서 자유표면의 속도 V₁은 거의 0으로 둡니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>문제에서 요구한 모델을 적용합니다</h3>
+              <p>
+                Assume(가정하라) laminar, fully developed, incompressible
+                flow(층류·완전발달·비압축성 유동). Neglect(무시하라) entrance
+                effects(입구 효과)와 큰 탱크 내부의 마찰. 먼저 Q/A로 관 속도를
+                구하고, 자유표면과 출구의 에너지 수지로 h<sub>f</sub>를 구한 뒤
+                층류식으로 μ를 역산합니다. 마지막에 Re<sub>d</sub>를 계산해 층류
+                가정을 점검합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-16"
+          aria-labelledby="slide-16-title"
+        >
+          <p class="section-kicker">Source slide 16 · Capillary solution</p>
+          <h2 class="section-title" id="slide-16-title">
+            모세관 예제: μ ≈ 1.45 × 10⁻⁵ slug/(ft·s)
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture09/slide-16.jpg"
+                alt="Chapter 6 Part 1 슬라이드 16: 모세관 예제: μ ≈ 1.45 × 10⁻⁵ slug/(ft·s)"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 16/16</span>
+              <span>Part 1 · 00:44:58–00:50:02</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1. 시간 단위를 바꾸고 관 평균속도를 구합니다</h3>
+              <span class="formula">Q = 0.15/3,600 = 4.1667 × 10⁻⁵ ft³/s</span
+              ><span class="formula"
+                >A₂ = (π/4)(0.004 ft)² = 1.2566 × 10⁻⁵ ft²</span
+              ><span class="formula">V₂ = Q/A₂ = 3.3157 ft/s ≈ 3.32 ft/s</span>
+              <p>
+                초 단위로 계산하므로 시간당 유량을 3,600으로 나눕니다.
+                Continuity(연속방정식)는 Q = A₁V₁ = A₂V₂입니다. 큰 탱크와 작은
+                관의 면적이 다르므로 V₁과 V₂를 같게 놓지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 높이수두 중 출구 운동에너지를 제외합니다</h3>
+              <span class="formula"
+                >p₁/(ρg) + α₁V₁²/(2g) + z₁ = p₂/(ρg) + α₂V₂²/(2g) + z₂ + h<sub
+                  >f</sub
+                ></span
+              ><span class="formula"
+                >h<sub>f</sub> = 2 ft − 2(3.3157 ft/s)²/[2(32.2 ft/s²)]</span
+              ><span class="formula">h<sub>f</sub> = 1.6586 ft ≈ 1.66 ft</span>
+              <p>
+                p₁ = p₂ = p<sub>atm</sub>이므로 압력수두가 상쇄되고 V₁ ≈
+                0입니다. 출구의 완전발달 원관 층류에는 kinetic energy correction
+                factor(운동에너지 보정계수) α₂ = 2를 사용합니다. 따라서 전체
+                낙차 2 ft 중 약 0.3414 ft는 출구의 운동에너지로 남고, 약 1.6586
+                ft가 손실수두입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 층류 손실식에서 μ를 역산합니다</h3>
+              <span class="formula">h<sub>f</sub> = 32μLV₂/(γd²)</span
+              ><span class="formula">μ = h<sub>f</sub> γd²/(32LV₂)</span
+              ><span class="formula"
+                >μ = (1.6586)(58)(0.004)²/[32(1)(3.3157)]</span
+              ><span class="formula">μ ≈ 1.4506 × 10⁻⁵ slug/(ft·s)</span>
+              <p>
+                γ = ρg가 이미 주어졌으므로 분모의 ρg를 58 lbf/ft³로 대체합니다.
+                결과의 단위는 lbf·s/ft² = slug/(ft·s)입니다. 이는 dynamic
+                viscosity(점성계수)이며 동점성계수 ν와는 다릅니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>4. 구한 μ로 층류 가정을 확인합니다</h3>
+              <span class="formula">ρ = γ/g = 58/32.2 = 1.8012 slug/ft³</span
+              ><span class="formula"
+                >Re<sub>d</sub> = ρV₂d/μ ≈ 1,647 ≈ 1,650 &lt; 2,300</span
+              >
+              <p>
+                슬라이드의 반올림값 μ = 1.45 × 10⁻⁵와 V₂ = 3.32를 쓰면 Re<sub
+                  >d</sub
+                >
+                ≈ 1,650입니다. 원관의 임계 기준 2,300보다 작아 층류 계산과
+                일관됩니다. 계산 전의 가정을 계산 후의 결과로 확인하는
+                단계까지가 풀이입니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-16">
+              <h3>지름·높이 대입과 단위의 대조</h3>
+              <p>
+                원본 첫 속도 계산에는 지름 0.0004 ft가 적혀 있으나 문제 조건은
+                0.004 ft입니다. 3.32 ft/s라는 결과는 0.004 ft를 넣었을 때
+                나옵니다. 또한 원본의 ‘2 ft − 1 ft − 출구 속도수두’는 1.66 ft가
+                될 수 없습니다. 그림의 두 높이를 합친 Δz = 2 ft를 쓰면 인쇄된
+                h<sub>f</sub>와 μ의 최종값에 일치합니다. 위 풀이에는 문제 조건과
+                기하에 맞는 대입값을 사용했습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 15쪽 도면·단위 변환·에너지 수지 재계산</span
+                >
+              </div>
+            </div>
+            <div class="callout">
+              <h3>α = 2가 나오는 이유</h3>
+              <span class="formula">α = [∫<sub>A</sub> u³ dA]/(AV³)</span
+              ><span class="formula">u = 2V[1 − (r/R)²]</span
+              ><span class="formula"
+                >α = (16/R²)∫₀ᴿ [1 − (r/R)²]³ r dr = 2</span
+              >
+              <p>
+                Kinetic energy correction factor(운동에너지 보정계수)는 단면 내
+                속도가 균일하지 않을 때 실제 운동에너지 유량을 평균속도 V로
+                표현하기 위한 계수입니다. 유량 적분은 u에 비례하지만 운동에너지
+                유량은 u³에 비례하므로 단순히 V²/2만 사용하면 차이가 생깁니다. s
+                = (r/R)²로 치환하면 r dr = (R²/2)ds이며, 위 적분은 8∫₀¹(1 −
+                s)³ds = 2가 됩니다.
+              </p>
+              <p>
+                균일 분포이면 α = 1이고, 완전발달 원관 층류의 포물선 분포이면 α
+                = 2입니다. 전사와 필기에서 쓰인 ‘kinematic correction’은 이
+                에너지 식에서는 ‘kinetic energy correction factor’로 읽어야
+                합니다. 압력 측정 오차나 관경의 불일치를 임의로 보정하는
+                계수라는 뜻은 아닙니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · University of Iowa · Fred Stern 강의자료 p.27
+                  및 포물선 분포의 직접 적분</span
+                >
+              </div>
+            </div>
+            <div class="callout">
+              <h3>층류 확인과 입구 효과 무시는 서로 다른 가정입니다</h3>
+              <span class="formula"
+                >L<sub>e</sub> ≈ 0.06 Re<sub>d</sub> d ≈ 0.40 ft</span
+              >
+              <p>
+                Re<sub>d</sub> &lt; 2,300이라는 검사는 층류 가정과의 일관성을
+                확인할 뿐, 관 전체가 완전발달했다는 증명은 아닙니다. 입구길이
+                추정값은 모세관 길이 1 ft에 비해 아주 작지 않습니다. 따라서 이
+                예제의 μ는 문제에서 지정한 ‘입구 효과 무시’ 모델 아래의
+                추정값이며, 실제 장치의 정밀 측정값으로 해석하려면 입구 손실까지
+                검토해야 합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 7쪽의 층류 입구길이 상관식을 예제에 적용</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="exam-english"
+          aria-labelledby="exam-title"
+        >
+          <p class="section-kicker">Exam English</p>
+          <h2 class="section-title" id="exam-title">
+            관내유동의 가정과 유도를 영어로 설명하기
+          </h2>
+          <div class="note-stack">
+            <div class="exam-card">
+              <h3>What does fully developed pipe flow mean?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The velocity
+                profile no longer changes in the axial direction. The velocity
+                can still vary with radius, and a pressure gradient is needed to
+                balance wall friction.
+              </div>
+              <p style="margin-top: 12px">
+                Fully developed(완전발달)의 핵심은 ∂u/∂x = 0입니다. du/dr =
+                0이나 dp/dx = 0을 뜻하지 않습니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Derive the laminar circular-pipe velocity profile.</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>For steady,
+                incompressible, axisymmetric, fully developed flow of a
+                Newtonian fluid, the axial momentum equation reduces to μ/r ·
+                d/dr(r du/dr) = dp/dx. Integrating twice and imposing finite
+                velocity at the center and no slip at r = R gives u =
+                −(dp/dx)(R² − r²)/(4μ). Gravity is neglected here.
+              </div>
+              <p style="margin-top: 12px">
+                Derive(유도하라)에는 가정, 단순화된 방정식, 두 경계조건을
+                포함합니다. 결과만 적는 대신 C₁ ln r 항을 없앤 이유를
+                설명합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>How are mean velocity and maximum velocity related?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>For fully
+                developed laminar flow in a circular pipe, area integration of
+                the parabolic profile gives Q = πR²u<sub>max</sub>/2. Therefore
+                the mean velocity is V = Q/(πR²) = u<sub>max</sub>/2.
+              </div>
+              <p style="margin-top: 12px">
+                단순 반지름 평균이 아니라 면적요소 2πr dr을 이용한 area
+                average(면적 평균)입니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Why is laminar head loss proportional to mean velocity?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The Darcy factor
+                is f = 64/Re<sub>d</sub> and Re<sub>d</sub> is proportional to V
+                for fixed fluid properties and diameter. Substituting this
+                factor into h<sub>f</sub> = f(L/d)V²/(2g) gives h<sub>f</sub> =
+                32μLV/(ρgd²).
+              </div>
+              <p style="margin-top: 12px">
+                Darcy 식의 V²만 보지 않고 f 자체의 속도 의존성까지 대입합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Why is the kinetic energy correction factor equal to two?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The actual
+                kinetic energy flux depends on the integral of u³ over the
+                section. For the fully developed laminar circular-pipe profile,
+                α = ∫u³ dA/(AV³) = 2.
+              </div>
+              <p style="margin-top: 12px">
+                보강 해설에 따른 답안입니다. Kinetic energy(운동에너지)와
+                kinematic viscosity(동점성계수)를 혼동하지 않습니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>How is viscosity determined in the capillary example?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Compute the tube
+                mean velocity from the flow rate. Use the energy balance from
+                the free surface to the outlet to obtain head loss, then solve
+                the laminar head-loss relation for viscosity. Finally check the
+                diameter-based Reynolds number.
+              </div>
+              <p style="margin-top: 12px">
+                Determine(구하라)의 계산 순서는 유량 → 속도 → 손실수두 →
+                점성계수 → Re 검증입니다. 높이차 2 ft와 관 길이 1 ft를
+                구분합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Does Re<sub>d</sub> below 2300 prove that the entire tube is
+                fully developed?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>No. It supports a
+                laminar-flow assumption, but hydrodynamic development also
+                depends on entrance length and inlet conditions.
+              </div>
+              <p style="margin-top: 12px">
+                층류 여부와 완전발달 여부를 구별하는 보강 질문입니다. 예제는
+                입구 효과를 무시하도록 지정한 모델입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="glossary"
+          aria-labelledby="glossary-title"
+        >
+          <p class="section-kicker">Core glossary</p>
+          <h2 class="section-title" id="glossary-title">
+            Lecture 9 핵심 용어집
+          </h2>
+          <div class="table-wrap">
+            <table class="term-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">
+                    English(한국어)
+                  </th>
+                  <th scope="col" style="text-transform: none">
+                    이 강의에서의 의미
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    internal flow<br />내부유동
+                  </td>
+                  <td>관이나 덕트의 벽으로 둘러싸인 유동.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    laminar / turbulent flow<br />층류 / 난류
+                  </td>
+                  <td>층상 흐름과 불규칙한 속도 변동·혼합이 있는 흐름.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    transition / critical Reynolds number<br />전이 / 임계
+                    레이놀즈 수
+                  </td>
+                  <td>관유동의 층류 가정을 점검할 때 약 2,300을 사용.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    entrance region / entrance length<br />입구영역 / 입구길이
+                  </td>
+                  <td>속도분포가 발달하는 영역과 그 길이.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    boundary layer / inviscid core<br />경계층 / 비점성 중심부
+                    근사
+                  </td>
+                  <td>벽의 점성 영향이 큰 영역과 입구영역 중심의 근사.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    fully developed / steady<br />완전발달 / 정상
+                  </td>
+                  <td>속도분포의 축 방향 변화 없음 / 시간 변화 없음.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    axisymmetric / no slip<br />축대칭 / 점착
+                  </td>
+                  <td>원주 방향 변화 없음 / 고정 벽에서 유체 속도 0.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    pressure drop / pressure gradient<br />압력강하 / 압력 구배
+                  </td>
+                  <td>입출구 압력차 Pa / 거리당 압력 변화 Pa/m.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    head loss / wall shear stress<br />손실수두 / 벽 전단응력
+                  </td>
+                  <td>역학적 에너지 감소의 길이 표현 / 벽 마찰 응력.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    Darcy friction factor<br />다르시 마찰계수
+                  </td>
+                  <td>f = 8τ<sub>w</sub>/(ρV²), 이 강의의 마찰계수 정의.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    Poiseuille flow<br />푸아죄유 유동
+                  </td>
+                  <td>이번 강의에서는 압력·중력 구동의 원관 완전발달 층류.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    mean / maximum velocity<br />평균 / 최대속도
+                  </td>
+                  <td>원관 층류의 포물선 분포에서 V = u<sub>max</sub>/2.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    capillary tube / specific weight<br />모세관 / 비중량
+                  </td>
+                  <td>매우 가는 관 / γ = ρg, 단위 체적당 중량.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    kinetic energy correction factor<br />운동에너지 보정계수
+                  </td>
+                  <td>단면 속도분포를 반영하는 α, 원관 완전발달 층류에서 2.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    derive / determine / neglect<br />유도하라 / 구하라 /
+                    무시하라
+                  </td>
+                  <td>방정식 전개 / 미지량 계산 / 명시된 효과를 제외.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="asr-log"
+          aria-labelledby="asr-title"
+        >
+          <p class="section-kicker">Transcript audit</p>
+          <h2 class="section-title" id="asr-title">
+            슬라이드·화면 필기와 대조한 전사
+          </h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">대표 구간</th>
+                  <th scope="col" style="text-transform: none">
+                    전사·자료의 표현
+                  </th>
+                  <th scope="col" style="text-transform: none">대조 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>00:02–00:03</td>
+                  <td>vaccine changes / rho V E</td>
+                  <td>
+                    불명확한 발화는 보류하고 Re<sub>d</sub> = ρVd/μ의 기호는
+                    4쪽과 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:07–00:10</td>
+                  <td>high flow / terminate / in the set core</td>
+                  <td>
+                    pipe flow / permeate / inviscid core flow. 5–6쪽의
+                    관유동·경계층 문맥.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:14–00:16</td>
+                  <td>u is zero / 난류 입구길이</td>
+                  <td>
+                    화면 필기는 ∂u/∂x = ∂u/∂θ = 0. 난류 경험식의 대조는 7쪽 보강
+                    카드.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:19–00:24</td>
+                  <td>shift work / friction hat / delta G</td>
+                  <td>
+                    shaft work / friction head / Δz. 8쪽의 에너지·운동량 수지
+                    기호.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:26–00:32</td>
+                  <td>Poisson / Poisel / scatter rule</td>
+                  <td>
+                    Poiseuille / product rule. 연속방정식의 최종 필기는
+                    ∂v<sub>x</sub>/∂x = 0.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:33–00:41</td>
+                  <td>ln 0 / Vmax minus 2 / 유량 식</td>
+                  <td>
+                    중심 유한성으로 C₁ = 0. 평균속도는 u<sub>max</sub>/2. 유량식
+                    지수는 13쪽에서 별도 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:42–00:43</td>
+                  <td>미소체적의 힘</td>
+                  <td>
+                    압력차와 옆면적에 dx가 필요함. 14쪽에 단위가 일관된 힘 식을
+                    사용.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:45–00:49</td>
+                  <td>유량 수치 / kinematic correction</td>
+                  <td>
+                    유량은 0.15 ft³/h, 운동에너지 계수의 정식 명칭은 kinetic
+                    energy correction factor. 불명확한 숫자 발화는 편집자
+                    주석으로 구분.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="quiet-card">
+            <p>
+              영어 전사 111구간의 시작·종료 시각을 보존하고 55구간에 용어·기호
+              교정 또는 검수 주석을 반영했습니다. 전사 전체를 PDF와 대조하고
+              주제 전환 및 주요 유도·예제의 화면 필기를 확인했습니다. 전 구간의
+              축어 청취 검증을 뜻하지는 않습니다. [Review note: …]는 편집자
+              주석이며 강의 발화가 아닙니다.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="sources"
+          aria-labelledby="sources-title"
+        >
+          <p class="section-kicker">Sources</p>
+          <h2 class="section-title" id="sources-title">사용한 강의 자료</h2>
+          <div class="card">
+            <h3>PDF와 영어 강의</h3>
+            <ul class="plain-list">
+              <li>
+                Chapter 6 · Viscous Flow in Ducts, Part 1 · 16페이지.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture09_original.pdf"
+                  >원본 PDF</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture09_note.pdf"
+                  >가림막 제거 PDF</a
+                >
+              </li>
+              <li>
+                Week 9 Part 1 · 약 50분 35초.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture09/lecture.txt"
+                  >영어 스크립트 TXT</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture09/lecture.srt"
+                  >SRT 자막</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture09/lecture.json"
+                  >구간 JSON</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture09/slide-map.json"
+                  >슬라이드 대응표</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture09/corrections.json"
+                  >교정 이력</a
+                >
+              </li>
+              <li>
+                캡션은 Part 1 시작 기준의 대표 주제 구간입니다. 짧은 화면
+                전환·앞쪽 슬라이드 재방문은 모두 표시하지 않습니다. 말미에는
+                목차로 돌아가 Part 2를 예고합니다.
+              </li>
+            </ul>
+          </div>
+          <div class="quiet-card">
+            <h3>정의와 경험식 대조</h3>
+            <p>
+              <a
+                href="https://www.csun.edu/~lcaretto/me390/10-externalFlow.pdf#page=2"
+                >CSUN · Larry Caretto · ME 390, Other Review Items II</a
+              >에서 층류·난류 입구길이 상관식을 대조했습니다.
+              <a
+                href="https://stern.lab.uiowa.edu/sites/stern.lab.uiowa.edu/files/2024-11/Chapter5.pdf#page=27"
+                >University of Iowa · Fred Stern · Finite Control Volume
+                Analysis, p.27</a
+              >에서 운동에너지 보정계수의 정의와 원관 층류의 α = 2를
+              대조했습니다. 원자료의 적분·차원·수치 대입은 본문의 식으로 직접
+              검산했습니다.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="toc" aria-label="Lecture 9 목차">
+        <p class="toc__label">On this lecture</p>
+        <ol>
+          <li><a href="#overview">강의 개요</a></li>
+          <li><a href="#concept-map">개념 지도</a></li>
+          <li><a href="#concept-summary">핵심 개념 요약</a></li>
+          <li><a href="#slide-01">01 · 표지</a></li>
+          <li><a href="#slide-02">02 · 학습목표</a></li>
+          <li><a href="#slide-03">03 · 단원 구성</a></li>
+          <li><a href="#slide-04">04 · Reynolds 실험</a></li>
+          <li><a href="#slide-05">05 · 유동 영역과 임계 Re</a></li>
+          <li><a href="#slide-06">06 · 입구영역</a></li>
+          <li><a href="#slide-07">07 · 입구길이</a></li>
+          <li><a href="#slide-08">08 · 손실수두 유도</a></li>
+          <li><a href="#slide-09">09 · Darcy 마찰계수</a></li>
+          <li><a href="#slide-10">10 · Poiseuille 가정</a></li>
+          <li><a href="#slide-11">11 · 지배방정식과 적분</a></li>
+          <li><a href="#slide-12">12 · 경계조건과 포물선</a></li>
+          <li><a href="#slide-13">13 · 층류 관계식</a></li>
+          <li><a href="#slide-14">14 · 미소체적 힘 평형</a></li>
+          <li><a href="#slide-15">15 · 모세관 예제 조건</a></li>
+          <li><a href="#slide-16">16 · 모세관 예제 풀이</a></li>
+          <li><a href="#exam-english">시험 영어</a></li>
+          <li><a href="#glossary">용어집</a></li>
+          <li><a href="#asr-log">스크립트 교정</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="wordmark">MC2102 Fluid Mechanics</span>
+        <span>Lecture 9 · Viscous Flow in Ducts · Part 1 · 날짜 미기재</span>
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>

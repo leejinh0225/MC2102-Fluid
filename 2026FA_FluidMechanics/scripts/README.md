@@ -107,6 +107,18 @@ python .\test_pdf_masks.py
 node --test .\lecture07.test.mjs
 ```
 
+## Chapter 6 Part 1 / Lecture 9 가림막
+
+16쪽 중 8쪽의 답안 가림막 12개를 제거합니다. `lecture09_masks.json`은 원본 SHA-256에 연결되며, 확인한 채우기·테두리 연산 24개만 비활성화합니다. 배경과 원본 수식은 보존합니다. 원자료의 수식 대조는 HTML 해설에서 별도로 다룹니다.
+
+```powershell
+python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture09_original.pdf ..\lecture_notes\lecture09_note.pdf --interleaved-manifest .\lecture09_masks.json --manifest-only
+python .\test_pdf_masks.py
+node --test .\lecture09.test.mjs
+```
+
+Week 9 Part 1 전사는 기존 `transcribe_english.py`의 영어 `turbo` 모델과 `review_transcript.py`를 사용합니다. 원시 결과는 `private-materials/transcription-staging/lecture09/`, 검수본·교정 manifest·대응표는 `transcripts/lecture09/`에 둡니다.
+
 ## 검증기
 
 - `validate_site.mjs`: 읽기 버튼 우선순위, 중립색 PDF 두 버튼, 템플릿·섹션·카드 구조, 제목 연결, 이미지 순서, 링크와 공개 문구를 검사
