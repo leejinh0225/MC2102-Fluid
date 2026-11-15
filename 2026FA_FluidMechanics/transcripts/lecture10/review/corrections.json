@@ -1,0 +1,113 @@
+{
+  "title": "Lecture 10 · Chapter 6 Part 2 — review and quiz — reviewed English transcript",
+  "review_basis": "Chapter 6 Part 2 PDF, complete English ASR text, and sampled lecture frames including equations and quiz annotations",
+  "review_method": "All 74 segments were read against the slides and context. Sampled frames verify equations and quiz prompts. This is not a complete verbatim listening audit.",
+  "notes": [
+    "All source indices and start/end times are preserved, with no omitted segments. Each recording has its own zero-based time axis.",
+    "Identifiable technical terms were normalized. Bracketed Review notes are editorial comments, not lecturer speech. Unclear mathematical speech is not replaced by a fabricated quotation.",
+    "Source formula and conceptual issues are explained separately in the HTML note."
+  ],
+  "personal_information_removed": 0,
+  "corrections": [
+    {
+      "index": 1,
+      "text": "Hello everyone. This video is to review the part two of the chapter six and chapter six is about internal flow and we took the pipe flow as the representative internal flow and part one we looked into the head loss and then friction factor and also we saw what is the laminar duct laminar fully developed pipe flow"
+    },
+    {
+      "index": 5,
+      "text": "and also the local or minor head loss in addition to the major head loss as well. So I said turbulence flow is most well represented by the fluctuations and it consists of the many many different eddies of different size or vortices"
+    },
+    {
+      "index": 8,
+      "text": "and if this is a fully turbulent then you have a constant random fluctuation of the velocity so if we have a exact fluid solution then we can calculate those individual fluctuations but there is a very expensive in calculation and then we don't have any exact solutions for the Navier–Stokes so what we typically do is we are mostly"
+    },
+    {
+      "index": 13,
+      "text": "like direct numerical simulation DNS to resolve all the fluctuations but a lot of times it's very very expensive so we apply the Reynolds decomposition to the governing equation and then we are getting the equations in terms of the time average value time average variables like U bar P bar and rho bar and stuff like that so"
+    },
+    {
+      "index": 16,
+      "text": "you don't have any variations in velocity or pressure for the laminar flow so for the turbulent flow for the continuity [Review note: Here the discussion concerns steady laminar pipe flow. Laminar flow in general can be unsteady; absence of turbulent fluctuations is not a universal absence of time variation.]"
+    },
+    {
+      "index": 17,
+      "text": "uvw, replace that with the Reynolds decomposed variable and then you will have the mean equation for the continuity after we apply this one then we have that continuity equation for the fluctuation so we are going to utilize this one"
+    },
+    {
+      "index": 18,
+      "text": "equation two okay and then right then for the momentum equation, Navier–Stokes equation we take the average and substitute total variable to the mean and fluctuation then we have this is the RANS so in CFD we will you will hear a lot about RANS"
+    },
+    {
+      "index": 19,
+      "text": "and that is the Reynolds average Navier–Stokes equation, RANS equation in x-momentum so that is the shape and we have this additional term so question number two is what term is additionally generated in momentum equation after or in RANS after the Reynolds decomposition is applied that is the Reynolds stress term"
+    },
+    {
+      "index": 20,
+      "text": "that is the Reynolds stress term RST so that term is additionally added and this is all the average values of the multiplication of the fluctuation so the average time average of the multiplication of the fluctuation doesn't go to zero so this term has to be calculated and in fact the most difficult [Review note: The mean of a product of fluctuations is not generally zero, although particular cross correlations can be zero.]"
+    },
+    {
+      "index": 21,
+      "text": "thing about the Reynolds average Navier–Stokes is to resolve this RST term okay so we were trying to get the mean equation but then we have the additional term that has the average of the fluctuation the multiplication of the fluctuation so we define that as the the right hand side of the momentum equation there was original tau term so we define that as the right hand side of the momentum equation"
+    },
+    {
+      "index": 24,
+      "text": "or how total is it composed, composed. So your answer is tau total. So tau total is tau laminar plus tau turbulent. So flows with V bar W bar equals 0 and then partial x partial z equals 0. [Review note: Use tau_total = mu d(u_bar)/dy - rho mean(u prime v prime). The top printed expression on slide 6 is a stress divergence with units Pa/m, not shear stress itself.]"
+    },
+    {
+      "index": 26,
+      "text": "this shape is we saw the skin friction skin this is due to the skin friction right total viscous stress and that is due to the tau term due to the velocity gradient or velocity fluctuation term okay and in fact modeling mu_t is a mainstream of the turbulence model development so if you we go to Stanford University where I got my PhD from"
+    },
+    {
+      "index": 29,
+      "text": "And then in boundary layer, this Reynolds stress term is associated with the direction y, normal to the wall, is dominant."
+    },
+    {
+      "index": 31,
+      "text": "up to the U infinity so this region we call it as a boundary layer and boundary layer is a decomposed is a classified into three regions number one very near to the wall there is a viscous sublayer and then this one is the outer turbulent and then that is the overlap layer okay and this is the viscous sublayer corresponding to the velocity"
+    },
+    {
+      "index": 33,
+      "text": "bar of the fluctuation term is more dominant as we move away from the wall and the overlap layer there will be probably one-to-one variation between the laminar viscous and turbulent viscous and then as we move further away from the wall then turbulent viscous stress is more dominant [Review note: Viscous and Reynolds stress contributions are both significant in the buffer layer; they are not necessarily one-to-one throughout the logarithmic overlap region.]"
+    },
+    {
+      "index": 41,
+      "text": "and we have the 2.5 is 1 over k and we have this linear relation between the u and log y plus okay and then if we apply the Buckingham pi theorem among pressure drop, pressure drop is the main driving force for the fluid to flow inside duct flow from left to right"
+    },
+    {
+      "index": 46,
+      "text": "You can see that you have the one parameter is a Reynolds number and another parameter is a surface roughness in addition to the shape related [Review note: The dimensionless roughness variable in the friction-factor relation is epsilon/d.]"
+    },
+    {
+      "index": 49,
+      "text": "In case number seven, for laminar flow, friction factor F is dependent on the surface roughness. [Review note: This is the True/False question Q7, not an asserted result. The displayed answer and subsequent explanation say False: f = 64/Re is independent of roughness for the stated laminar circular-pipe model.]"
+    },
+    {
+      "index": 57,
+      "text": "someone made the moody the moody chart for turbulent pipe flow so they calculate they measured and they empirically refine the relationship between the friction factor and surface roughness and Reynolds number here so this moody chart in the x-axis is the Reynolds number and then there are y-axis is the surface roughness [Review note: The Moody chart horizontal axis is Re and its left vertical axis is the Darcy friction factor f. Relative roughness epsilon/d labels the curve family on the right.]"
+    },
+    {
+      "index": 59,
+      "text": "okay so question number eight in the Moody chart what are the two variables what are the two variables to estimate friction factor f for turbulent pipe flow your answer is Reynolds number right so that is the Reynolds number and surface roughness and then using that relation we can calculate the various problems in a pipe flow [Review note: Use Reynolds number and relative roughness epsilon/d, not the dimensional roughness height alone.]"
+    },
+    {
+      "index": 63,
+      "text": "so here pipe is inclined it's a turbulent pipe flow and once you calculate F then you can calculate the head loss here and from the energy equation you can relate delta P to F so you can calculate the pressure drop okay and then what if the flow is in the duct but the cross-section is not circle [Review note: The inclined-pipe example uses d = 0.2 m and z1-z2 = 500 sin(10 degrees) m; the note separates the printed substitution issues from the lecture explanation.]"
+    },
+    {
+      "index": 64,
+      "text": "flow in a non-circular duct, then we have the dH, we define hydraulic diameter, and we can calculate the friction factor with the hydraulic diameter here, Reynolds number based on the hydraulic diameter here and here with the laminar flow and turbulent flow, and in addition, so the head loss we calculate so far is"
+    },
+    {
+      "index": 67,
+      "text": "the straight section of a pipe so this is more related to the major head loss so this question is not very well defined but I just wanted to let you know the difference between the major head loss and then minor head loss so for convenience we divide those two loss system the head loss one is flat [Review note: The intended distinction is distributed straight-pipe friction versus local fitting losses. A straight pipe still has head loss.]"
+    },
+    {
+      "index": 68,
+      "text": "from the you know the straight section mostly due to the friction and then minor losses from all the others like the shape or changing velocity profile like that so it defines minor loss coefficient k as this one okay that one and that is related to the delta p over rho b scale dynamic [Review note: K relates head loss to a specified reference velocity head. The corresponding delta p is a loss pressure, not necessarily the measured static-pressure difference across unequal areas.]"
+    },
+    {
+      "index": 73,
+      "text": "some minor loss as well and then lastly we saw various different types of the fluid meters, velocity which measures the flow velocity in an air or in a water okay so this principle of the Pitot-static tube is quite important so look into this one okay guys that's all for the review"
+    }
+  ]
+}

@@ -1,0 +1,715 @@
+1
+00:00:00,560 --> 00:00:15,580
+Hello everyone, this is lecture recording for, part 2 of the chapter 6. Chapter 6 is about internal flow, and we are taking a duct flow or pipe flow out of a lot of internal flows.
+
+2
+00:00:15,580 --> 00:00:45,500
+the reason why in mechanical engineering application applications many systems include the pipes or it includes the systems of pipes so that's why we are looking into the two types of the flow so the last time we saw the laminar fully developed pipe flow where inside a pipe when the flow is coming in
+
+3
+00:00:45,580 --> 00:01:15,380
+the boundary layer is developing gradually and then at some point it merges at the point and this is a location where flow starts to fully develop so in at this location we say that is entrance length and at this location and beyond flow is entirely viscous here and we have the fixed shape of the
+
+4
+00:01:15,380 --> 00:01:45,740
+velocity profile which doesn't change so Vx is only a function of radius it doesn't change with respect to x or it doesn't change with respect to theta okay so we have only the axial direction of the velocity but it changes with respect to the radius and at the top and bottom where the fluid is adjusted
+
+5
+00:01:45,740 --> 00:02:15,620
+and right contacting the wall surface your velocity becomes a zero and then internally the velocity forms a parabolic profile where the center line in the center line we have the maximum velocity right so today we are going into the turbulent pipe flow so what makes the turbulent pipe flow for other than the laminar flow there are two
+
+6
+00:02:15,620 --> 00:02:45,500
+if the Reynolds number increases what is the Reynolds number Reynolds number is the rho Vd over mu here rho is the density v is the velocity of the free stream and d is the characteristic length and this is in here this is a unique to problem to problem and induct problem the characteristic length will be the diameter
+
+7
+00:02:45,500 --> 00:03:13,400
+of the pipe and mu is the fluid viscosity so if the Reynolds number increases if the medium doesn't change meaning the rho is a constant and shape is a fixed right then the only thing that increases the Reynolds number is a velocity so which means that if the incoming velocity is getting faster and faster then the internal flow transitions
+
+8
+00:03:13,400 --> 00:03:41,960
+I said transition internal flow transitioned from laminar to turbulent flow okay and then this shape is valid only for the laminar flow and this shape is no longer possible with the turbulent pipe flow okay and then we saw we define the HF
+
+9
+00:03:41,960 --> 00:04:09,820
+HF is the frictional head loss frictional head loss and this is the amount of the energy loss due to the wall skin friction represented in height in length height right so in a pipe so this is a major head a major energy loss due to the friction but there are other sources of the
+
+10
+00:04:11,550 --> 00:04:39,790
+sources which causes the energy loss and then we call it as a minor loss so sometimes you know the pipe has a bent shape or pipe is and the exit is a let's say if the pipe is a bent or if the pipe exit has this expanding shape or this pipe has some contracting shape
+
+11
+00:04:39,790 --> 00:04:53,530
+then there may be some separations at this location then due to those kind of local effects we also have to take into account the minor losses in the pipe systems
+
+12
+00:04:53,530 --> 00:05:01,870
+and then lastly I will look into what are the devices we call an anemometer
+
+13
+00:05:01,870 --> 00:05:30,480
+so what we call we look into what type of what types of the mechanical devices that measures experimentally measures the flow velocity okay so uh what is a turbulence flow so you say turbulence flow a lot for example if someone is smoking then smoke from the cigarette those are quite chaotic and that is a very good example of the turbulent flow or
+
+14
+00:05:31,820 --> 00:05:59,840
+if you think about the typhoon, the motion of the atmosphere in terms of the convection those can be highly turbulent as well okay but those examples that I have taken are like you know the cigarette smoke or the typhoon those are the example of the external flow but inside a pipe turbulent flow
+
+15
+00:05:59,840 --> 00:06:31,250
+is looking like this. So this is the flow near the wall. And the key definition of the turbulent flow is a 3D flow. So flow at any cross section here and another cross section here, flow here and flow here, let's say that this is a Z location and that location is a Z1 and that location is
+
+16
+00:06:31,250 --> 00:06:53,990
+at Z2. Flows at Z1 is different from the flows at Z2. So this is purely 3D. And then most important thing is it has the fluctuations or it has the vortices, vortices meaning the plural of the vortex flow, vortex. So we saw what is the vortex flows, right?
+
+17
+00:06:53,990 --> 00:07:20,690
+okay so there are different sizes of the vortex flow meaning some small is we often call it as an eddy eddies so may have some small size eddies or have a big size of eddies so that so we have a various size of the vortices and it is a quite fluctuating flow is a fluctuating and it is fully 3d so that is a key characteristics of the turbulent flow and then
+
+18
+00:07:20,690 --> 00:07:45,790
+these are the time and Reynolds number so what causes the transition from laminar flow to turbulent flow Reynolds number and also the surface roughness so if we ignore the surface roughness then Reynolds number is the key factor to cause the flow becomes turbulent
+
+19
+00:07:45,790 --> 00:08:15,770
+turbulent so the channel flow at a small time flow becomes laminar so this is a velocity so velocity is increasing but then it doesn't show any fluctuation but at a higher Reynolds number there are some turbulent bursts some fluctuations and it becomes more frequent as we keep increasing the Reynolds number right then at some point if we keep increasing the
+
+20
+00:08:15,770 --> 00:08:39,830
+Reynolds number, then flow becomes fully turbulent. Okay, so this Reynolds number, the regime from 0 to 2,000, flow is laminar, and then from 2,000 to 4,000, turbulent kicks in, and beyond the range of the Reynolds number of higher than 4,000, flow becomes fully turbulent.
+
+21
+00:08:39,830 --> 00:09:10,170
+it's full of smaller eddies and it's quite aided. So this is a velocity UT at a given location. So we are looking into a fixed one location and then we can see how the velocity changes at this location. So it becomes a very smooth and then there are some variation, fluctuation, and then this fluctuation becomes quite widespread at all.
+
+22
+00:09:10,370 --> 00:09:42,150
+all time at a given velocity again turbulence flow is featured with fluctuations and fluctuations meaning velocity u velocity or v velocity and also the pressure in the fluid flow is rapidly varying random functions over time and space so in a duct flow or if
+
+23
+00:09:42,150 --> 00:10:11,770
+of flat plates so location here and location here U is of course is quite different randomly different and also at a given location U is very randomly varying over the time as well okay so if we take into account all the vortices then it will be so expensive what I meant by expensive is our
+
+24
+00:10:11,770 --> 00:10:41,630
+target what's the purpose of the fluid mechanics is to solve our entire flow solutions right but if we focus on all small eddies which is quite small in micrometer size and another eddy is quite big like you know the kilometer size then calculation of the entire flow field have to be standard and have to be focused on the small eddies
+
+25
+00:10:41,630 --> 00:11:11,090
+timescale or space scales we have to be able to resolve the small scale but if we use the small scale to solve the larger scale then it will be very very expensive right it will take so long and then we need a lot of computation powers to solve those problems so we often focus on the time averages mean values of the velocity pressure and shear stress so you
+
+26
+00:11:11,090 --> 00:11:24,790
+and D and pressure and shear stress shear stress in a turbulent flow only in a mean mean values and then just for computational sake okay
+
+27
+00:11:25,400 --> 00:11:37,640
+so we mainly focus on the time averaged mean value of velocity pressure and shear stress in a turbulent flow so we introduce the Reynolds decomposition
+
+28
+00:11:37,640 --> 00:12:06,860
+so Osborne Reynolds he observed flow changes from laminar to transition to the turbulent flow so he figured out okay without being all the smaller areas maybe too much for us so why don't we we decompose the flow velocity it could be the pressure or it could be the tau flow velocity U in terms of the mean term U bar
+
+29
+00:12:06,860 --> 00:12:34,200
+and then the fluctuation prime. So this is a U and this is a pressure and this is the variation of the U term U, entire U but then what if we decompose into the U bar, mean, mean and then this smaller area like variation from the U bar defined as a U prime.
+
+30
+00:12:34,200 --> 00:12:49,770
+so how can we calculate the u bar? u bar will be time average 0 to t divided by the entire time and then integration of the velocity over time u bar
+
+31
+00:12:49,770 --> 00:12:54,750
+so that is the Reynolds averaging we often call it Reynolds averaging
+
+32
+00:12:54,750 --> 00:13:02,070
+then u prime will be the total velocity minus mean flow right
+
+33
+00:13:02,070 --> 00:13:32,250
+and then since we define the time average over the u so what if the time average of the fluctuations are so we define time average of the u bar will be time integration time integration of the u minus u bar so there will be the zeros right or the multiplication of the fluctuation term [Review note: The mean of the fluctuation is zero: mean(u prime) = 0. The mean velocity itself need not be zero.]
+
+34
+00:13:32,250 --> 00:13:45,880
+and then the average mean term if we take an average there will also be zero but the average of the multiplication of the fluctuation
+
+35
+00:13:45,880 --> 00:13:59,800
+so either u prime v prime bar or u prime square bar or v prime square bar the every time average of this one is not zero [Review note: Products of fluctuations need not have zero mean. Cross correlations can be zero in special cases; they are not all necessarily nonzero.]
+
+36
+00:13:59,800 --> 00:14:29,620
+okay so which means that Reynolds introduced a quite efficient decomposition method so that the time average term includes the fluctuation goes to zero but we have some complications where the average of the multiplication of the fluctuation doesn't go to zero and then we remember our governing equation of Navier–Stokes equations are highly
+
+37
+00:14:29,620 --> 00:14:58,340
+nonlinear we saw it in chapter 3 and 4 right so highly nonlinear meaning we have the multiplication of the unknown which means that we really have to think about how to resolve it so let's get back to our mean flow equation but since we are interested only in the mean velocity or mean pressure
+
+38
+00:14:58,340 --> 00:15:28,640
+mean viscous stress over time mean meaning over time okay so which means that you know flat plate it is quite turbulent at a given location I see the velocity changing from time z to t dt and then 1 over t so u bar so I'm interested mean flow equation meaning I'm only interested in the velocity
+
+39
+00:15:28,640 --> 00:15:56,960
+velocity component, U bar, V bar, P bar and stuff like that. So we will re-derive the governing equation in terms of the mean variables. So start from the continuity equation in incompressible form. That is the divergence-free equation, right? So start with the total velocity variable, dO dx plus dB dy plus dW dz.
+
+40
+00:15:56,960 --> 00:16:28,470
+So you can see here we replace u, b, w by the Reynolds-decomposed component and then if we take the average of the entire equation then this for example this can be du bar dx r plus du prime bar dx right so those will
+
+41
+00:16:29,370 --> 00:16:58,330
+and we only have that one right so average of the average will be the average so we have the u bar dx, dv bar dx and dw bar dz we have that term right then we have the original continuity equation and then we have the continuity equation for the mean velocity term so if we subtract those say the continuity equation of velocity fluctuation [Review note: The mean incompressible continuity equation is partial u_bar/partial x + partial v_bar/partial y + partial w_bar/partial z = 0.]
+
+42
+00:16:58,330 --> 00:17:22,650
+by subtracting this term equation 1 and equation 2. By subtracting the average velocity EQ2 from the EQ1, then we also have the fluctuation itself may satisfy the continuity equation.
+
+43
+00:17:22,650 --> 00:17:53,220
+prime dz equals 0. But we are more interested in these results, this equation, continuity, right? And then let's move on to the momentum equation. Here let's start with the total variable for the x-momentum. We can apply the same mechanics to the y-momentum and also the z-momentum as well. In x-momentum equation, this is the original one. And we will take the average for entire
+
+44
+00:17:53,220 --> 00:18:05,060
+term with a mean and fluctuation then also the average of the prime term becomes a zero right so
+
+45
+00:18:08,990 --> 00:18:14,970
+we have here so right hand side in the right hand side here right hand side here
+
+46
+00:18:14,970 --> 00:18:45,480
+if we rewrite rearrange oh sorry so this is a left hand side right hand side of this one right so if we think about the right hand side term and apply all the average of the fluctuation goes to zero then we have the um that one and then that one and we have this this results right so
+
+47
+00:18:46,100 --> 00:19:28,220
+so p bar and u bar u bar u bar we have that term x left hand side right so left hand side so there is a right hand side in the left hand side if we take the average then we have this term so this is the right hand side this is the right the left hand side here here this term this term okay so the in
+
+48
+00:19:28,220 --> 00:20:02,120
+in the left hand side probably a lot of bar term right there's nothing no terms going away in the left hand side so this term and those three are taken here and then the rest of the terms are moved to the right hand side here so this is the right hand side and that is moved into right hand side so that is sorry so that is
+
+49
+00:20:03,240 --> 00:20:26,560
+Rho partial u' u' bar partial x plus partial v' u' bar partial y plus partial w' u' bar over partial x [Review note: The last Reynolds-correlation derivative in the x-momentum equation is with respect to z: partial mean(u prime w prime)/partial z.]
+
+50
+00:20:26,560 --> 00:20:57,080
+so if we compare this equation so we call it as a Reynolds average Navier-Stokes equation call it as a RANS if you are interested in computational fluid dynamics you will hear a lot about RANS equation it is a Reynolds average Navier-Stokes equation so in a high Reynolds number fluid is quite turbulent
+
+51
+00:20:57,080 --> 00:21:26,960
+and in that turbulent flow it is very difficult to calculate the small eddies so small eddies and also the unsteady term the time variation of those small eddies so what we instead calculate is the mean we want to calculate the mean velocity, mean pressure and mean viscous stresses so we solve the Reynolds equation instead of the original Reynolds equation so these are the
+
+52
+00:21:27,080 --> 00:21:55,880
+on RANS equation and this is the Navier-Stokes equation and these are the RANS equation so if we compare RANS and Navier-Stokes and RANS everything in the left hand side is the same except U become U bar right in the right hand side P be turned into a P bar in the right hand this one
+
+53
+00:21:55,880 --> 00:22:26,030
+this cluster we have that that is also the same except u became u bar u became u bar right but we have one additional term this term okay so that is the purely numerical term and it didn't have it from the original Navier–Stokes equations right so here so no the additional term is generated [Review note: Reynolds stresses result from averaging nonlinear convection; they are not artifacts of numerical discretization.]
+
+54
+00:22:26,030 --> 00:22:55,390
+from the nonlinear convective term which means that from this term after we apply the Reynolds averaging we have that term so we call it as a Reynolds stress same after the Reynolds so he came up with Reynolds averaging to mainly focus on the mean variable
+
+55
+00:22:55,390 --> 00:23:24,530
+of mean values of the entire flow solutions and then we have Reynolds average and Stokes equation as well but then by applying the Reynolds averaging Reynolds decomposition we have additional stress term and we call it as a Reynolds stress or turbulent stress
+
+56
+00:23:25,770 --> 00:23:42,800
+and then that is the reason why turbulent flow is a highly nonlinear fluctuation term is also multiplied and then multiply and then it is we also have to take into the derivative terms as well
+
+57
+00:23:42,800 --> 00:24:19,800
+then we call this entire term as a total stress total shear stress so how total total viscous stress total viscous stress is we have two terms this is the original term from the Navier–Stokes equation these are the terms we got after the Reynolds [Review note: The top line of slide 6 has units Pa/m and represents a stress divergence, despite its tau_total label. The shear stress itself is mu d(u_bar)/dy - rho mean(u prime v prime).]
+
+58
+00:24:19,800 --> 00:24:45,080
+a Reynolds averaging right so this was originally included in the Navier–Stokes we say that is a laminar or laminar shear or viscous shear so we this another tau term we call it as a turbulent tau turbulent Reynolds stress or turbulence Reynolds turbulent stress
+
+59
+00:24:45,080 --> 00:25:19,300
+so for flow with v bar w bar equals zero meaning we don't have we have only a variable changing in the x directions only then partial partial and also there's no variations in the x direction and z direction like your our channel flows right so we don't have anything changes in the x direction and also no change [Review note: The fully developed mean velocity has no streamwise variation. The driving pressure gradient may remain nonzero.]
+
+60
+00:25:19,300 --> 00:25:49,280
+changes in the z direction that is the direction coming into your computer or coming out of the computer then this is or partial partial theta equals zero so that is the fully developed channel fluid so channel is a different from the dot okay so if we have the theta term that is the pi we have the rate we have the azimuth direction but channel which means that flat plates on the top and then flat plates on the top
+
+61
+00:25:49,280 --> 00:26:18,110
+plate in the bottom okay so this is x direction and that is the z direction so in that case no variations for flows we don't if we don't have any v bar and w bar so we have only the u infinity term so mean term is a zero of course we have a fluctuation term so this is fully 3d but in terms of the average term it becomes a zero it becomes a zero [Review note: For the stated parallel mean flow, u_bar = u_bar(y) can be nonzero while v_bar = w_bar = 0.]
+
+62
+00:26:18,970 --> 00:26:49,130
+and that is the case with the fully developed channel flow then in the right hand side can be further simplified right so right hand side of this one this one can be more simplified so in that case we'll have only the dp dx and then two terms this term and that term will go away so we have that term and then that term and that term
+
+63
+00:26:49,130 --> 00:27:20,560
+go away so we have only partial u prime v prime bar dy okay so this flows with no mean velocity mean cross flow and also mean normal flow right so in that mean axial and mean normal flow cross flow
+
+64
+00:27:20,560 --> 00:27:49,790
+so if that's the case then we get rid of some terms and then so we have only these terms right and also only this term and then if we take the derivative of the partial partial y in front then we have that term and we in a channel flow we define tau total is the laminar or viscous
+
+65
+00:27:49,790 --> 00:28:20,540
+is a stress and also turbulent stress so mu du dy is a tau lambda minus rho u prime v prime bar is a lambda tau turbulent turbulent shear stress and this is the laminar shear stress and then we often define as this entire term the nonlinear
+
+66
+00:28:20,540 --> 00:28:49,180
+nonlinear term comes from the convective in the convective term in the left hand side we model as a muti partial u bar partial y partial u bar partial y so that can be mu plus muti partial u bar partial y and then modeling of this muti so this muti is a turbulent viscosity or eddy viscosity
+
+67
+00:28:49,180 --> 00:29:18,980
+mu is the viscosity unique to the material like air or gas right this mu is turbulent viscosity or eddy viscosity so this is related to this term that is very difficult to calculate and then so here if you think about someone working on turbulent flow there are a lot of people working in turbulent flow
+
+68
+00:29:18,980 --> 00:29:49,560
+and most of their target is how to model muti and how to calculate muti is the mainstream of the turbulence model development okay okay guys then let's look further into what's happening near the wall okay so in a boundary layer flow I'll talk a lot about the boundary layer flow from now on and also in chapter 7
+
+69
+00:29:49,560 --> 00:30:20,570
+so in boundary layer flow the stress minus rho uv is associated with the direction y normal to the wall is a dominant like I said this one right so this is the momentum equation this is one dimensional no this is not one dimensional this is this case right so this
+
+70
+00:30:20,570 --> 00:30:50,020
+this is this example and then we also include the streamwise so this is a simpler we can approximate a simpler streamwise momentum equation okay and then probably we will disregard this gravity force term as well but then this partial tau partial y is quite complicated term because it includes the
+
+71
+00:30:51,360 --> 00:31:22,290
+the stress term from the flow viscosity meter but then this is a Reynolds stress term right so how did we divide this is a repeat of what I just explained in the previous slide this one and then these are the boundary layer velocity this is a boundary velocity profile we can do this one very well I
+
+72
+00:31:22,290 --> 00:31:57,070
+I already talked about many times this is the velocity profile in a boundary layer the boundary layer and this is a y direction and this is a u so this much will be your u this much will be your u so near the wall u becomes a zero and then here probably this is a ux probably this much will be the boundary layer
+
+73
+00:31:57,070 --> 00:32:26,250
+layer thickness which means that delta is the delta 99 which means that you are here your u becomes 0.99 u infinity outside let's assume outside is it infinity right I see so right so this is y equal delta x so sorry guys this is not quite
+
+74
+00:32:27,330 --> 00:32:57,280
+so this is delta x and delta 99 will be somewhere higher so not here sorry i think this was a little bit too much so u infinity let's assume it keeps this way and at some point there will be the 0.99 u infinity and then length of this one from here
+
+75
+00:32:57,280 --> 00:33:33,530
+here to here will be delta 99 so that is it from here to here will be delta 99 so boundary layer thing is where at the top edge it recovers a 99% of the free stream velocity okay so so this is a boundary layer profile shape
+
+76
+00:33:33,530 --> 00:34:03,450
+the velocity and then at the wall the velocity becomes a zero but it gradually increases gradually increases right and we inside so this is a near very very near the wall and we define three regions in the boundary layer flow so this region very near the wall we call it as a viscous sub layer so probably here
+
+77
+00:34:03,450 --> 00:34:15,830
+here the gradient du dy is quite high and then it gradually decreases and this one flow is quite laminar so this is a laminar reason
+
+78
+00:34:17,400 --> 00:34:32,700
+so no streamline mixing is observed all the streamlines are layered but flow velocity is quite changing a lot due to the viscosity
+
+79
+00:34:32,700 --> 00:35:02,200
+and then slightly away from the wall very slightly away from the wall we have the overlap layer so here probably so here if you think about the stress so this is a tau bar and you know viscous sub layer so we have the dashed line and then solid line right so solid line defines the entire viscous stress
+
+80
+00:35:02,200 --> 00:35:31,960
+in the viscous sub layer and tau bar is the summation of the tau lambda plus tau turbulent so where did we get it we got this one from the experiments so they figured out in the very near the viscous sub layer lambda turbulent is more dominant than Reynolds turbulent shear stress okay and then if you keep increasing [Review note: Near the wall the molecular viscous contribution dominates the Reynolds shear contribution; see the displayed stress distribution.]
+
+81
+00:35:31,960 --> 00:36:02,730
+see in the overlap reason if you look into this one this much will be the laminar shear and then this much will be the turbulent shear okay so even if we define tau I already gave you the autistic pieces right so near the wall viscous shear is proportional to the velocity gradient
+
+82
+00:36:02,730 --> 00:36:33,300
+but if we think about the mean term we broke that into a laminar shear and turbulent shear stress turbulent viscosity laminar viscous stress and then turbulent stress so near the wall you know viscous sub layer the Reynolds turbulent stress is negligible and the viscous stress is dominant
+
+83
+00:36:33,300 --> 00:37:03,020
+and then overlap layer if we move slightly away from the wall then probably those two are mixing so there is a reason where those two are mixed together but if we keep increasing then viscous stress is getting less and less and then Reynolds turbulence shear is getting larger and larger right so that is the characteristics of the velocity profile
+
+84
+00:37:03,020 --> 00:37:33,850
+while in the boundary layer and also the shear stress in the boundary layer okay so keep that in mind okay so there are three so here this slide is the recap of what we saw in the previous slide so there are three reasons in the turbulent flow near a wall so we are talking about the boundary layer flow so and then we define y plus value
+
+85
+00:37:34,370 --> 00:38:04,500
+if I think about boundary layer small flat plate or a huge area like your classroom floor so the dimension is different right so how thick your boundary layer flow on a small plate or small flat plate or you know entire classroom and also with the roughness also different so we include
+
+86
+00:38:04,500 --> 00:38:34,660
+the friction velocity u star that is that includes tau w okay so if we take the square root of the tau w over rho that has the velocity scale and we define that as a friction velocity and we use it to normalize the velocity so we say u plus as a non-dimensional mean velocity so this is a non-dimensional
+
+87
+00:38:36,680 --> 00:39:07,600
+mean velocity so why do we need a non-dimensional mean velocity because we want to have something general regardless of the size right whether it's a small small flat plate like your cell phone or it is you know the entire earth if we can think about a huge outside field right outdoor field and we want to look into the
+
+88
+00:39:07,600 --> 00:39:37,720
+boundary layer in that location or boundary layer right on top of your cell phone those should be different but when we apply the boundary layer analysis we want to have some non-dimensional quantity so we non-dimensionalize the mean velocity and we also non-dimensionalize the distance from the work so we also introduce the y plus y plus is the non-dimensional
+
+89
+00:39:39,740 --> 00:40:11,800
+dimensional distance distance from one okay so u plus is the u bar over u star friction velocity and also right so here u star is a friction velocity and then nu over u star so nu is the kinematic viscosity right so nu over u star
+
+90
+00:40:11,800 --> 00:40:41,680
+serves as the viscous length of scale and if we non-dimensionalize y by nu over u star we have the y plus so y plus is the distance from the wall but this is a non-dimensionalized so we are safe whether we are looking into the boundary layer over your cell phone or boundary layer on the earth right below the wind turbine for example so wind turbine is a quiet so let's say that you have a
+
+91
+00:40:41,680 --> 00:41:10,280
+wind turbine and if it when it rotates this is earth and then you have a very thick boundary layer in this location so we say that is an ABL atmospheric boundary layer so probably this atmospheric boundary layer will be different from the your flat plate right now we have the y plus
+
+92
+00:41:10,280 --> 00:41:40,550
+concept whether if you are solving the flow of the wind turbine or the small channel it's okay right so we have a non-dimensional distance from the wall and then we have the u plus we have the u plus in the here and u plus in this location we have the non-dimensional value so we are safe okay so when we are defining three regions in the boundary layer near the wall
+
+93
+00:41:40,550 --> 00:42:13,090
+and if y plus is smaller than 5 then the viscosity friction and viscous laminar viscous stress is quite dominant so we call it as a wall layer or viscous sub layer viscous sub layer okay so this viscous shear meaning tau lambda is dominant
+
+94
+00:42:14,860 --> 00:42:41,760
+or and then if we slightly away from the world where y plus are between 30 and 300 to 1000 that is the overlap layer and here both types of the shear which means that how lambda and how turbulent are both important [Review note: The standard buffer layer is approximately 5 < y_plus < 30. In the logarithmic overlap region Reynolds shear generally dominates; the two stresses need not be equal throughout that region.]
+
+95
+00:42:41,760 --> 00:43:11,080
+or your boundary layer this is y plus okay so y plus over delta is about 15 or 0.2 so you have an entire boundary layer but about 15 of the boundary layer flow is already turbulent okay tau turbulent so let's assume that this is your boundary layer boundary layer and this is outside [Review note: The slide uses y/delta > approximately 0.15 to 0.2 for the outer region, not y_plus/delta or 15.]
+
+96
+00:43:11,960 --> 00:43:44,060
+outside of the free stream region and then only up to here your flow becomes already turbulent so if we are talking if the Reynolds number is high enough then this is the outer turbulent layer so in that location there is no laminar shear physical shear
+
+97
+00:43:45,100 --> 00:44:15,260
+is there then this region in overlap layer the logarithmic overlap law we found so we some carried out a lot of experiment and they wanted to nail down the velocity profile in terms of the y plus and then u plus u plus is the non-dimensional velocity mean velocity
+
+98
+00:44:15,260 --> 00:44:45,540
+in the boundary layer and then they wanted to define the u plus in terms of the y plus and someone like who's this person oh yeah I didn't include his name I think it's a quote or something someone like that so he came up with this empirical model so he got this equation out of the experiment so this is a u plus u plus is a linear
+
+99
+00:44:45,540 --> 00:45:15,440
+function in a log scale so this is a y plus right this is y plus linear function of a linear meaning 1 over k of the log function where k is about 0.41 I believe k is von Kármán constant or something like that and then b is additive correction beta equal 0.5.0 you need to memorize it the only thing you want to memorize is so this is a y plus and this is a [Review note: The displayed constants are kappa approximately 0.41 and B approximately 5.0. The study note uses these printed values without reconstructing ambiguous number fragments as spoken equations.]
+
+100
+00:45:15,440 --> 00:45:44,600
+u plus so in terms of y plus is less than 3 so this is log scale right this is logarithmic scale and this one is a viscous sub layer from here to here is the viscous sub layer and in this region we have u plus equals y plus we have that relation and then [Review note: The viscous sublayer limit shown on slide 8 is y_plus < 5. The lecturer revisits the logarithmic-axis range in the following segments.]
+
+101
+00:45:44,600 --> 00:45:54,380
+and then from y plus of 300 from here to 30 not 300 from here to here
+
+102
+00:45:54,380 --> 00:46:11,600
+oh no not up to here about like 3000 up to here right 300 to 1000 sorry 30 to 300 or 1000 so 30 is about this is 10 30 is about here
+
+103
+00:46:11,600 --> 00:46:44,740
+and then 300 this is a hundred so 300 will be about like this one very near right so this reason so this reason for a thousand up to here right 300 this is 300 this is a thousand so probably this reason will be location so this is this so this is exactly the linear right so up to here so this equation holds very well so this is the
+
+104
+00:46:44,740 --> 00:47:13,220
+u plus y plus and this is a log function so this is the linear in the log scale of the y plus and u plus okay and where did we get this we got this one from the experimental data and then what is this what is a pipe flow mean velocity profile so this is a u plus one for several Reynolds number so several Reynolds number
+
+105
+00:47:13,220 --> 00:47:50,800
+and then you can see that this since this is a log scale we have the some viscous layer and then logarithmic layer and then turbulent layer so if you take any of the line we have a viscous sub layer and then overlap layer this is overlap layer right this is the overlap layer right so this one is
+
+106
+00:47:50,800 --> 00:48:23,680
+is u plus equals y plus that is holding at the viscous sub layer and the reason why it looks like a curve it is because y plus is taken in the log scales right so that's why okay then two major parameters for the pressure drop in the turbulent pile flow so
+
+107
+00:48:25,760 --> 00:48:54,950
+pressure drop in the first part of the chapter 6 I show you the velocity profile of the fully developed laminar flow so this is the fully developed laminar flow right so it has a parabolic curve where at the center center of the pipe it has the maximum velocity and then what causes this velocity profile meaning
+
+108
+00:48:54,950 --> 00:49:25,410
+p1 p2 we have some external delta p so this is a externally driven if we have the externally driven delta p then but this delta p is a very minor so your velocity or Reynolds number is not high then it is a fully developed laminar flow then you have the parabolic curve but if you have high Reynolds number
+
+109
+00:49:25,410 --> 00:49:59,240
+then you have a turbulent flow in here right your velocity profile will be looking something like that so here okay so this is a turbulent flow turbulent pipe flow and depending on how much our pressure drop sorry depending on what causes
+
+110
+00:49:59,240 --> 00:50:29,700
+this turbulent flow in a pipe from the laminar flow is the Reynolds number and also the surface roughness we know Reynolds number very well if we keep increasing the Reynolds number meaning if the incoming velocity is getting higher and higher we know the flow inside the pipe doesn't is not laminar anymore and it turns into a turbulent flow but in addition to the Reynolds number we also have to consider the surface
+
+111
+00:50:29,700 --> 00:50:59,180
+this roughness so this is nothing to do with the flow and this is more to do with the pipe itself so let's apply the Buckingham Pi theorem to find out what are the two independent non-dimensional variables in a pipe flow so let's consider the pressure drop delta P over the length L for the pipe flow so in this case we have the delta P is output velocity
+
+112
+00:50:59,180 --> 00:51:24,320
+density, diameter, length, roughness, surface roughness, and flow viscosity, flow density. So we have N equals how many? 7 parameters including 1, 2, 3, 4, 5, 6, 7. And then MLT of the three reference dimensions. Then how many pi variables?
+
+113
+00:51:24,320 --> 00:51:54,520
+n minus j will be we have four dimensional parameter and then I will omit the Buckingham pi theorem but you will have this relation so this is a pi 1 this can be a pi 2 this is a pi 3 and this is a pi 4 and here pi 1 is nothing but the delta output right and the pi 2 is nothing but a Reynolds number
+
+114
+00:51:54,520 --> 00:52:25,040
+and then epsilon d is the material property and l over d is simply the geometric variable so we can take that out in front of the phi function so pi 1 is the l over d into function of Reynolds number and roughness and then do you remember what was it that was the [Review note: The L/d proportionality additionally uses fully developed uniform-pipe flow. Dimensional analysis alone does not fix the functional dependence on L/d.]
+
+115
+00:52:25,260 --> 00:52:55,660
+because actually the Darcy functions right f was a function of Reynolds number and epsilon over d so if we define that as a friction factor f this whole entire function friction factor then we have l over d so do you remember the head loss due to the friction hf is delta p over rho g
+
+116
+00:52:56,540 --> 00:53:27,060
+and here delta P is from this relation from the Buckingham Pi theorem delta P is L over D half rho V scale right so we can have that form and then for a laminar flow in a duct of flow in chapter 6 we already have developed
+
+117
+00:53:27,060 --> 00:54:07,290
+give me one second yes yes we already developed the tau w right tau w for the laminar fully laminar flow so tau w in terms of the delta p right so in terms of the delta p so I think delta p delta p so if we use that relation we can show f is 64 over Reynolds number
+
+118
+00:54:07,290 --> 00:54:58,080
+so that is D independent of the epsilon over D okay so if so sorry there was some disruption someone just knocked the door so I had to talk to him give one sec so here so for the laminar flow so laminar flow HF sorry for the F is do you remember F was in a laminar flow so I don't go
+
+119
+00:54:58,080 --> 00:55:11,020
+over this derivation. We already derived it in part 1 of the chapter 6. For laminar flow, we have that one. And we saw that it is independent of epsilon over d.
+
+120
+00:55:11,380 --> 00:55:26,920
+But for the turbulent flow, f is a function of Reynolds number and epsilon over d. And Simon made a Moody chart to calculate the friction factor
+
+121
+00:55:26,920 --> 00:55:52,920
+depending on the Reynolds number and the shape of the diameter of the pipe and also the how rough is the pipe whether there is iron or you know stainless steel or this is a full stone depending on the flow roughness and also Reynolds number and then pipe diameter you can calculate the friction factor
+
+122
+00:55:52,920 --> 00:56:22,900
+so friction factor so surface roughness epsilon so this slide shows the effect of the rough wall so surface roughness has an effect on the friction resistance for a laminar pipe flow it is negligible for laminar pipe flow so friction factor F was the 64 over Reynolds number right
+
+123
+00:56:22,900 --> 00:56:53,180
+64 over Reynolds number but for the turbulent flow strongly affected by the roughness so friction factor is a function of Reynolds number and roughness okay so this is the experiment to calculate to measure the F as a function of the Reynolds number and also the surface
+
+124
+00:56:53,180 --> 00:57:23,970
+this roughness so it shows that at a small Reynolds number here so this is the laminar region, laminar region at a very low, laminar region for a low Reynolds number you don't have to worry about different, so this different curve represents a different roughness we don't have to worry about the roughness but in a small Reynolds number in a laminar flow
+
+125
+00:57:23,970 --> 00:57:53,410
+we have only a single F that is 60 over so your friction factor is only dependent on the Reynolds number but if the flow becomes so this is transition area friction factor suddenly increases and if your flow is getting turning into a turbulence then you have different variation you have different friction factor depending on the roughness [Review note: The laminar circular-pipe Darcy factor on the slide is 64/Re.]
+
+126
+00:57:53,410 --> 00:58:28,320
+the individual value represents some types of the material and this reason regardless of your Reynolds number your friction factor doesn't change it is only affected by the roughness right so we say that is the fully rough glow so that is the independent of the Reynolds number so that's what it means for fully rough
+
+127
+00:58:28,320 --> 00:59:01,750
+flow viscous sublayer is a totally broken up and friction F which means that F is no longer dependent on the Reynolds number it is not dependent on the Reynolds number it is only dependent on the surface roughness so this experiment with the sand grain roughness shows systematic increase of the F turbulent friction factor with the [Review note: Fully rough means roughness dominates the friction-factor correlation; molecular viscosity and no slip do not cease to exist.]
+
+128
+00:59:01,750 --> 00:59:37,270
+roughness ratio and roughness ratio where epsilon is the roughness height of the wall and d is the diameter of the pipe and then this is important this is the Moody chart for turbulent high flow so someone Colebrook combined the smooth wall and fully rough relation into an interpolation formula
+
+129
+00:59:37,270 --> 01:00:07,250
+so this is so it is similar to this one but he carried out more systematic experiment depending on different roughness than Reynolds number so this region is for the laminar okay so this is a laminar and it is not independent it is not dependent on the roughness but in this range of the Reynolds number
+
+130
+01:00:08,710 --> 01:00:38,880
+depending on the roughness this is very smooth and this is a very rough one right so as some Reynolds number your friction factor is a function of the Reynolds number and the surface but for a fully completely turbulent regime or fully rough turbulent flow is not depend on the Reynolds number it is only depend on the surface roughness so using the
+
+131
+01:00:38,880 --> 01:01:09,740
+in Moody chart we can calculate the pipe flow four types we define we class by four types of the pipe flow for a given fluid the types of the pipe flow problems given pipe velocity and volume flow rate calculate the skin friction friction head loss HF
+
+132
+01:01:09,740 --> 01:01:39,580
+we know the Reynolds number, if we know the f, we know the epsilon over d, types of epsilon d is given, then epsilon d, Reynolds number, if we know it, then given Reynolds number, given epsilon d, we can calculate, we can find what is the corresponding f, right, so we can calculate f
+
+133
+01:01:39,580 --> 01:02:03,680
+then we can we use the HF formula we can calculate the HF or given HF calculate velocity or Q given this one calculate size or given this one compute the length of the duct
+
+134
+01:02:03,680 --> 01:02:34,320
+so problem 1 and 4 are well suited to the Moody chart so head loss and then pipe length L can be directly from the Moody chart and the head loss of equation here so this is a head loss equation developed by Colebrook so he claims that you know using this interpolation formula you can if you know the epsilon over d and Reynolds number
+
+135
+01:02:34,320 --> 01:03:06,590
+then you can calculate the friction so 1 and 4 is quite easy but 2 and 3 require some iteration so in our homer and also the example following through we will only focus on the easiest one problem type the type 1 of the pipe flow problem so for the problem 1 friction factor problem
+
+136
+01:03:06,590 --> 01:03:36,030
+so given d, l, v, rho, mu, and g find the friction factor and then head loss hf we have that formulation right so like I said given the variable calculate the Reynolds number and then epsilon over d is a given so decide whether the flow is laminar or turbulent so this is the laminar reason
+
+137
+01:03:36,030 --> 01:04:07,040
+right and then this is the transition and turbulent region so if it's a laminar then you don't have to worry about the roughness so f is 64 over Reynolds number if turbulent then find f based on the Reynolds number and epsilon and then calculate find what is the f value and if you calculate the f value then find the head loss
+
+138
+01:04:07,040 --> 01:04:36,430
+okay so that is the how we calculate the head loss of the given pipe so example oil with a density and kinematic viscosity oil flows in a duct circular duct volume flow rate V Q and then the geometry L and D
+
+139
+01:04:36,430 --> 01:04:57,100
+20 centimeter diameter and then cast iron which means that you can calculate epsilon over D for the cast iron right so determine the head loss HF and then B pressure drop Dpdx [Review note: The requested pressure drop is delta p = p1 - p2, not the pressure gradient dp/dx.]
+
+140
+01:04:57,460 --> 01:05:07,280
+there's the P if the pipe slopes down and also it has some inclination so pipe is inclined by a 10 degree in
+
+141
+01:05:07,280 --> 01:05:41,280
+okay solution from the continuity equation v is q over a we can calculate then Reynolds number is vd over nu or rho vd over mu so that is 128,000 so that is the turbulence law right then use the moody chart with the Reynolds number and epsilon d and then find the interaction then f is point [Review note: The problem diameter is 0.2 m. The printed 0.02 m in the Reynolds-number substitution is inconsistent with the given diameter and the stated 128000 result.]
+
+142
+01:05:41,280 --> 01:06:10,340
+in O2 to 5 then head loss is this much and then energy equation for the inclined pipe we developed it from the chapter part 1 of the chapter 6 so we have that delta P over rho G plus L sin theta so we know that we know that we know that we can calculate delta P okay so this is exactly the type 1 problem [Review note: Use z1-z2 = 500 sin(10 degrees) m. The last printed numeric substitution omits sin(10 degrees); h_f = 117 m gives delta p approximately 266000 Pa. The chart-based result is approximate.]
+
+143
+01:06:12,280 --> 01:06:40,380
+type 1 pipe flow problem using the Moody chart okay so you may wonder getting this Moody chart is a quite convenient handy but this is a possible only for the pipe right and then if you think about all the system in our real world pipe is just a you know very very minor size and then even that
+
+144
+01:06:40,380 --> 01:07:11,490
+minor size for the calculation of the flow the flow velocity flow flow problems some people have been working quite hard right so for flow solution around aircraft or a car it is more difficult and we don't have very well calculated Moody chart okay okay then what if if we have a non-circular duct then
+
+145
+01:07:11,490 --> 01:07:41,270
+then we define the hydraulic diameter dH that is the 4a over p for area divided by the wetted perimeter, wetted perimeter meaning area which is contacted by the medium air or air and water liquid so for the internal flow probably the perimeter right where the tau_wall exists that is the p [Review note: The wetted perimeter is a length of solid-fluid contact, not an area.]
+
+146
+01:07:41,270 --> 01:08:11,600
+and how can you calculate friction factor for the non-circular duct people have did some experiment and they figure out they correlate the Reynolds number and roughness ratio based on the hydraulic diameter so friction factor is a function of Reynolds number and epsilon at the roughness ratio based on the hydraulic diameter
+
+147
+01:08:11,600 --> 01:08:23,220
+and then surprisingly Moody chart is working quite well for the non-circular duct but that D is replaced by the D sub H
+
+148
+01:08:24,140 --> 01:08:36,060
+you can still use this relation with the plus minus 40% laminar flow plus minus 15% turbulence [Review note: The listed plus/minus percentages are source estimates, not guaranteed errors for every duct shape. The laminar coefficient is shape dependent.]
+
+149
+01:08:36,060 --> 01:09:12,120
+then we have to think about the minor loss or local loss friction loss we consider that as a major energy loss but then if the pipe has a
+
+150
+01:09:12,120 --> 01:09:41,690
+so we saw just simple duct or this duct is inclined right we saw two cases but then if you think about the pipe system in the world it may have some bends it may have some elbows, tees, t-shape or other fittings and also it suddenly expands
+
+151
+01:09:41,690 --> 01:10:11,870
+expands or is suddenly contracting right gradual expansion or contraction or sudden expansion or contraction or pipe entrance and exit condition can be different so all those causes the energy loss in your pipe system so that we call it as a minor loss HM or local loss due to the geometry
+
+152
+01:10:11,870 --> 01:10:40,720
+geometry, and flow condition okay so losses are commonly measured experimentally and correlated with the pipe flow parameters the minor loss coefficient k is given as a ratio of the head loss through the device hm we saw it and then velocity head f square of 2g the ratio of that is defined as the minor loss coefficient [Review note: Define delta p_loss = rho g h_m. Actual static-pressure difference also includes velocity-head and elevation changes when those do not cancel.]
+
+153
+01:10:40,720 --> 01:11:09,940
+then the total loss will be HF plus sigma of the HM that is the minor loss so HF we already got the formula and HM is simply the V square over 2G multiplied by the K
+
+154
+01:11:09,940 --> 01:11:41,970
+okay so that is the total loss formula and that's the k values you don't have to worry too much about the exact calculation of the k so people have already tabulated in table so k is the loss coefficient that is a function of the geometry and the Reynolds number so hf is associated with the straight section and then minor had to
+
+155
+01:11:41,970 --> 01:12:13,150
+loss HM is associated with additional components like bends, elbows or sudden contraction or sudden expansion so these are a couple of examples of the minor or local loss HM so if you have the bends so this is the loss coefficient as a function of the curvature over diameter right so if the curvature is a small
+
+156
+01:12:13,810 --> 01:12:49,160
+yeah sorry so if your curvature is a large so if you have a this type of bent right then your curvature will be small small right if r is a small if r is a small your k will be smaller because you know your bent is a bent is not bent area bent region is not quite a large right [Review note: The graph plots R/d, the bend-radius ratio, not curvature 1/R. Its curves are not monotonic over the complete range.]
+
+157
+01:12:49,160 --> 01:13:26,860
+if the theta is large so if r is large meaning your bent region is large then your k increases the theta theta is whether your this is a one this shape will be 180 if your height is bent by 180 then your friction minor loss will be quite high right and then theta is and this is a theta of 9
+
+158
+01:13:26,860 --> 01:13:55,680
+90 degrees and if your bent angle is a slight like this one like 45 degrees then this is even less right so the geometry changes in bends affects the minor loss and then so what are the why do we have the minor loss so if the q volume flow is entering the bend then it flows
+
+159
+01:13:55,680 --> 01:14:24,880
+it takes a curve but then this corner we have some secondary separation flow secondary separation then we have some reverse flow here so we have our due to the reverse flow our mass flow rate coming out can be slightly less which means that we have some energy loss right so KL is 1.1 due to this separate flow it acts as if it is a [Review note: For steady incompressible flow without leakage, inlet and outlet volume flow rates remain equal. Losses can reduce the common flow rate for a specified driving pressure.]
+
+160
+01:14:24,880 --> 01:14:54,480
+So, separated reason, so that's full of liquid, the fluid, but it doesn't move, it just stays there, so the flowing fluid sees this area as a solid region, so we have the less area to move around, right, so that's why we have some loss in this curvature, so KL is, K value is 1.1, so if you include the guide vane, so this blue,
+
+161
+01:14:55,550 --> 01:15:25,390
+it is called the guide vanes meaning they don't allow the mixing of the streamlines so flow becomes laminar and we have less separation so k was reduced substantially right or if we have the diffuser so this is a diffuser d1 this d1 and d2 the diameter of a d1 and d2 depending on the [Review note: Guide vanes can reduce large-scale separation and loss; their presence alone does not establish laminar flow.]
+
+162
+01:15:25,390 --> 01:15:55,730
+the ratio d1 over d2 d1 over d2 and also the total cone angle 2 theta d1 d2 is a function of the cone angles right so you can see that there is a optimal so smallest we want to minimize the k values right so at the minimum there is optimum value of the 2 theta range probably 5 to
+
+163
+01:15:59,670 --> 01:16:25,400
+around 5 to 10 so that is optimal range so if the 2 theta is too small which means that theta is smaller your k increases why is that it is because if the 2 theta is small then you have a very long if the 2 theta is smaller than 5 then
+
+164
+01:16:25,400 --> 01:16:53,520
+then due to the reduced one you have a longer length so k becomes high or 2 theta is too large like this one then you have some separations in these areas okay so that's why your k may increase so there is a optimal theta value in geometry to minimize the minor loss
+
+165
+01:16:53,520 --> 01:17:24,670
+okay here too this is a primary flow coming in and outflow there may be some secondary flow secondary flow in their region so this is another example where your entrance flow conditions changes so if you have this shape or this rectangular shape round shape further rounded then K value
+
+166
+01:17:24,670 --> 01:17:54,570
+can be different so if you have this appendage then there is a large separation so if you remove it then smaller separation if you round then this separation region is further moved to the reduced and there is a some curvature where you can fully eliminate the separated area so that's why the optimization
+
+167
+01:17:54,570 --> 01:18:20,100
+and I changed the design of the pipe shape is quite important because we can reduce the K values here. And then exit flow condition as well. So there was the entrance and the same with the exit flow conditions as well. So this shows how much the turbulent flow intensity.
+
+168
+01:18:20,860 --> 01:18:50,900
+so finally I want to talk about the flow meters which measures the flow velocity it is called the velocimetry or anemometer so for the A through D this is the rotating sensor so you can see when we measure the wind speed we have a small cup, 3 cup, 3 cup anemometer and due to the differences in drag force inside and outside
+
+169
+01:18:50,900 --> 01:19:21,380
+it rotates right so we can change the velocity we can relate the angular velocity to the free stream velocity and underwater we have this type of rotating sensor so it is also rotating to regulate the velocity, the liquid velocity in the water and inside a duct you can put
+
+170
+01:19:21,380 --> 01:19:51,300
+propeller and this is a propeller outside no duct so in that case flow is coming into your computer monitor and it rotates right same thing here so those are the devices that measure the free stream velocity by having some rotating sensors and E and F are the hot-wire
+
+171
+01:19:51,300 --> 01:20:21,280
+E is a hot wire velocity velocity and F is a hot film velocity velocity velocity and I think you have learned the king's principle or king's law so if you put a power then if you push through the current then there is this hot wire is heated but if there is a flow is moving through due to the current
+
+172
+01:20:21,280 --> 01:20:51,890
+convection there is a heat convection right so there is a heat conducted from the hot-wire due to the flow movement so using the king's law you can relate the how much of the heat is generated around the hot-wire and you can relate that with the free stream velocity but this is a little since it is a single
+
+173
+01:20:51,890 --> 01:21:17,930
+wire, this is not very robust in terms of the mechanics, so if you put a film using the steam, still the same principle, you can measure the rho velocity, and then this is a pitot tube, right, pitot tube is, if you think about Bernoulli equation, you're going to have rho, your square is a constant, so this is very implicit case, so constant meaning there is the total velocity, [Review note: Use p0 = p + rho V squared/2 at equal elevation for the ideal incompressible Pitot-static relation. Dynamic pressure is p0-p, not static pressure p.]
+
+174
+01:21:30,680 --> 01:21:51,400
+So if the velocity is gradually down to zero, then you have the stagnation or total pressure. So at the pitot tube, flow is coming into here, but they become
+
+175
+01:21:51,400 --> 01:22:20,020
+velocity becomes zero. This hole is very small. So your velocity is almost reduced to zero. Then pressure at the entrance of the pitot tube, that is the total pressure, P0. And then there's another hole here. So flow doesn't get reduced down to zero in terms of velocity. They still have the V. So measure the pressure measured on the side of the pitot tube is this P,
+
+176
+01:22:20,020 --> 01:22:50,000
+static pressure okay so you have the p naught or p naught and p so this is a p here and this is a p naught here by measuring those two you can calculate the v right so that is the principle of the Pitot-static tube and then we have the laser Doppler velocity metric and this is a two laser beam here and here two beam and here and here and here and flow is
+
+177
+01:22:50,000 --> 01:23:17,980
+is coming here and then if two beams intersect there is a Doppler shift right so there is some like pattern there is some Doppler shift of the laser and if you have the moving fluid particle then you can look into the this moving pattern moving pattern
+
+178
+01:23:17,980 --> 01:23:49,290
+due to caused by the Doppler shift but then move the fluid particle can be visible on top of the moving pattern of the Doppler shift so using that one we can calculate the fluid velocity okay guys that's all for chapter 2 of the part 2 of the chapter 2 so the contents here I talked about very very important concepts in throughout the chapter [Review note: This closing refers to Chapter 6 Part 2. The ambiguous repeated chapter numbers are left distinguishable from this editorial identification.]
+
+179
+01:23:49,290 --> 01:24:07,850
+so I strongly recommend you watch the video of course you will do but at the same time you go to the textbook and read through some content that so that you know you can fully further understand the content okay okay guys I'll see you in chapter 7

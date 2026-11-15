@@ -1,0 +1,295 @@
+1
+00:00:01,070 --> 00:00:30,870
+Hello everyone. This video is to review the part two of the chapter six and chapter six is about internal flow and we took the pipe flow as the representative internal flow and part one we looked into the head loss and then friction factor and also we saw what is the laminar duct laminar fully developed pipe flow
+
+2
+00:00:30,870 --> 00:01:01,210
+in part one of the chapter six and then today I'm going to review what how is the characteristics of the turbulent flow and how can we model the mean equation after we divide the total velocity or total pressure into the mean term and then fluctuation term and
+
+3
+00:01:02,090 --> 00:01:13,760
+if we saw the laminar pipe flow in the previous chapter in the previous part we will look into the turbulence pipe flow here
+
+4
+00:01:17,300 --> 00:01:25,680
+and in pipe flow problems how we calculate the loss, friction loss, friction head loss
+
+5
+00:01:25,680 --> 00:01:54,260
+and also the local or minor head loss in addition to the major head loss as well. So I said turbulence flow is most well represented by the fluctuations and it consists of the many many different eddies of different size or vortices
+
+6
+00:01:56,260 --> 00:02:24,500
+it's naturally three-dimensional it is highly related with the Reynolds number and in a given Reynolds number which is not low enough so which is not low so at a certain Reynolds number critical Reynolds number and turbulent Reynolds number if you look into if you see if you are sitting at one location there is a variation
+
+7
+00:02:24,500 --> 00:02:53,580
+at a single location, and if you see how the velocities of the fluid can vary over time, then you can see that the velocity is gradually increasing under the turbulent condition, and then turbulent bursts, more of the fluctuation, and random turbulent fluctuation,
+
+8
+00:02:53,580 --> 00:03:23,930
+and if this is a fully turbulent then you have a constant random fluctuation of the velocity so if we have a exact fluid solution then we can calculate those individual fluctuations but there is a very expensive in calculation and then we don't have any exact solutions for the Navier–Stokes so what we typically do is we are mostly
+
+9
+00:03:23,930 --> 00:03:53,890
+we are really interested in the time variation, time average solution of the velocity and also the pressure as well so let's say that this is a true velocity variation then we will be probably this is time variation we will be looking only into the u bar and then u bar plus u prime u prime is the fluctuation so this much is the
+
+10
+00:03:55,270 --> 00:04:23,230
+fluctuation pressure as well so most of the time in CFD if Reynolds number is very very high like 10 to 6 million we are mostly interested in the mean flow only and in CFD computational fluid dynamics that is that is probably the most practical so this idea was proposed by the Osborne Reynolds
+
+11
+00:04:23,230 --> 00:04:52,970
+and he proposed a Reynolds decomposition. So we will decompose the u equals u bar plus u prime. So question number one asks you about Reynolds decomposition. And then if we apply this Reynolds decomposition into our governing equation, which is the continuity equation and momentum equation, then we will be
+
+12
+00:04:52,970 --> 00:05:21,730
+we obtain the mean flow equation so our original Navier Stokes equation is targeting to resolve the entire fluctuation, fluctuation time variation but if like I said this is very very expensive you have a better time unless you have an exact solution with a computer it is very very difficult to resolve all the small fluctuations this is not impossible some people are still using
+
+13
+00:05:21,730 --> 00:05:49,630
+like direct numerical simulation DNS to resolve all the fluctuations but a lot of times it's very very expensive so we apply the Reynolds decomposition to the governing equation and then we are getting the equations in terms of the time average value time average variables like U bar P bar and rho bar and stuff like that so
+
+14
+00:05:49,630 --> 00:05:59,150
+so this slide and next slide shows what are the results of the mean flow equations for turbulent flow for the laminar you don't have to worry about it
+
+15
+00:05:59,150 --> 00:06:09,110
+you don't have to worry about mean flow in laminar flow the fluctuation is not there so it is very very well it's smooth
+
+16
+00:06:09,110 --> 00:06:18,390
+you don't have any variations in velocity or pressure for the laminar flow so for the turbulent flow for the continuity [Review note: Here the discussion concerns steady laminar pipe flow. Laminar flow in general can be unsteady; absence of turbulent fluctuations is not a universal absence of time variation.]
+
+17
+00:06:22,880 --> 00:06:53,800
+uvw, replace that with the Reynolds decomposed variable and then you will have the mean equation for the continuity after we apply this one then we have that continuity equation for the fluctuation so we are going to utilize this one
+
+18
+00:06:53,800 --> 00:07:24,680
+equation two okay and then right then for the momentum equation, Navier–Stokes equation we take the average and substitute total variable to the mean and fluctuation then we have this is the RANS so in CFD we will you will hear a lot about RANS
+
+19
+00:07:24,680 --> 00:07:55,020
+and that is the Reynolds average Navier–Stokes equation, RANS equation in x-momentum so that is the shape and we have this additional term so question number two is what term is additionally generated in momentum equation after or in RANS after the Reynolds decomposition is applied that is the Reynolds stress term
+
+20
+00:07:56,160 --> 00:08:22,760
+that is the Reynolds stress term RST so that term is additionally added and this is all the average values of the multiplication of the fluctuation so the average time average of the multiplication of the fluctuation doesn't go to zero so this term has to be calculated and in fact the most difficult [Review note: The mean of a product of fluctuations is not generally zero, although particular cross correlations can be zero.]
+
+21
+00:08:22,760 --> 00:08:53,310
+thing about the Reynolds average Navier–Stokes is to resolve this RST term okay so we were trying to get the mean equation but then we have the additional term that has the average of the fluctuation the multiplication of the fluctuation so we define that as the the right hand side of the momentum equation there was original tau term so we define that as the right hand side of the momentum equation
+
+22
+00:08:53,310 --> 00:09:06,190
+we define that as a tau laminar that is the viscous stress and then this one is the we define that as a turbulent shear of viscous stress
+
+23
+00:09:06,190 --> 00:09:20,090
+our term and this term is very difficult to calculate so question number three in RANS how is a tau total is defined
+
+24
+00:09:20,090 --> 00:09:54,050
+or how total is it composed, composed. So your answer is tau total. So tau total is tau laminar plus tau turbulent. So flows with V bar W bar equals 0 and then partial x partial z equals 0. [Review note: Use tau_total = mu d(u_bar)/dy - rho mean(u prime v prime). The top printed expression on slide 6 is a stress divergence with units Pa/m, not shear stress itself.]
+
+25
+00:09:54,050 --> 00:10:23,930
+so this is the same thing okay so we will have for the this is channel flow so this was the range for any arbitrary shape but if we simplify our equation into a channel flow then this is the total viscous stress okay so again total viscous stress is the laminar stress and then turbulent stress and
+
+26
+00:10:23,930 --> 00:10:52,470
+this shape is we saw the skin friction skin this is due to the skin friction right total viscous stress and that is due to the tau term due to the velocity gradient or velocity fluctuation term okay and in fact modeling mu_t is a mainstream of the turbulence model development so if you we go to Stanford University where I got my PhD from
+
+27
+00:10:52,470 --> 00:11:21,810
+there are a center called the CTR, Center for Turbulence Research and there is about 50 top PhD students 50 I guess probably like 100 researchers doctors and postdocs working only on the turbulent research so that's very the reason why there is such a prestigious center is turbulence research is quite difficult
+
+28
+00:11:21,810 --> 00:11:31,590
+and we don't so far have exact solution. So people have developed numerical approaches to resolve the turbulence solutions.
+
+29
+00:11:34,480 --> 00:11:49,880
+And then in boundary layer, this Reynolds stress term is associated with the direction y, normal to the wall, is dominant.
+
+30
+00:11:49,880 --> 00:12:20,970
+we can approximate a simpler streamwise momentum equation here right where tau is defined here for the channel flow and then this is the velocity profile near the wall and then at the wall velocity becomes a zero and velocity is gradually recovering
+
+31
+00:12:20,970 --> 00:12:50,790
+up to the U infinity so this region we call it as a boundary layer and boundary layer is a decomposed is a classified into three regions number one very near to the wall there is a viscous sublayer and then this one is the outer turbulent and then that is the overlap layer okay and this is the viscous sublayer corresponding to the velocity
+
+32
+00:12:50,790 --> 00:13:20,400
+So in the viscous sublayer viscous turbulent viscous shear stress is very dominant but as we move away from the wall viscous stress is getting small and small and then turbulent viscous stress is more dominant which means that the fluctuation term
+
+33
+00:13:20,400 --> 00:13:45,060
+bar of the fluctuation term is more dominant as we move away from the wall and the overlap layer there will be probably one-to-one variation between the laminar viscous and turbulent viscous and then as we move further away from the wall then turbulent viscous stress is more dominant [Review note: Viscous and Reynolds stress contributions are both significant in the buffer layer; they are not necessarily one-to-one throughout the logarithmic overlap region.]
+
+34
+00:13:47,560 --> 00:14:15,370
+their total amount is getting smaller and smaller it's important so the classification of those three regions in the boundary layer is quite important so wall layer, viscous sub layer, overlap layer and then outer turbulent layer so here goes the question number four
+
+35
+00:14:15,370 --> 00:14:47,920
+what are the three regions in turbulent flows near the wall I'm talking about the boundary layer so number one is the viscous sub layer second is overlap layer third is outer turbulent layer and then to better represent those three sub layers in many different flow types like you know turbulent flows near your cell phone or turbulent flow over our
+
+36
+00:14:47,920 --> 00:15:19,800
+you know outdoor fields, soccer field although the total boundary layer thickness is different the definition should be the same right so we want to have the non-dimensional variables in terms of the distance from the wall, distance from the distance from the wall, wall and then
+
+37
+00:15:19,800 --> 00:15:49,780
+and what is the velocity profile along the non-dimensional variable so non-dimensional velocity mean velocity profile so we are introducing the friction velocity variable to scale so this is the velocity scale in viscous sublayer in your wall so using this u star we are defining y plus that is the non-dimensional
+
+38
+00:15:49,780 --> 00:16:21,270
+dimensional distance from the wall, and also we define u plus, that is the non-dimensional mean velocity, so what are the q5, q5 is which type of the shear stress is dominant in the viscous sub-layer, that is the viscous shear stress, viscous shear, or viscous laminar stress, right, we define as a tau lam,
+
+39
+00:16:21,270 --> 00:16:51,470
+and then this one in the overlap layer there is some mathematical relation between the y plus and u plus and it is a linear in log scale so u plus is 1 over k ln y plus plus b so we call it as a logarithmic law or logarithmic overlap law
+
+40
+00:16:51,470 --> 00:17:24,540
+so this is the log scale this is a log scale this is log y plus and then yx is u plus and in the viscous sub layer u plus is the same as the y plus and then overlap region we see probably from around like this one right here we have the overlap layer
+
+41
+00:17:24,540 --> 00:17:56,630
+and we have the 2.5 is 1 over k and we have this linear relation between the u and log y plus okay and then if we apply the Buckingham pi theorem among pressure drop, pressure drop is the main driving force for the fluid to flow inside duct flow from left to right
+
+42
+00:17:56,630 --> 00:18:23,060
+and there is a function of the velocity, duct diameter, duct length, duct roughness on the wall, viscosity and density so we have a total of seven parameters and with three MLT references then we can define the four dimensionless parameters, pi parameters.
+
+43
+00:18:23,060 --> 00:18:29,980
+so question number six is what are the major parameters for the pressure drop in turbulent pipe flow
+
+44
+00:18:31,320 --> 00:18:33,700
+if you see in this
+
+45
+00:18:34,380 --> 00:18:36,960
+there is a hidden below the question
+
+46
+00:18:36,960 --> 00:18:45,740
+You can see that you have the one parameter is a Reynolds number and another parameter is a surface roughness in addition to the shape related [Review note: The dimensionless roughness variable in the friction-factor relation is epsilon/d.]
+
+47
+00:18:46,420 --> 00:18:49,780
+so this is the pressure and you have the
+
+48
+00:18:50,820 --> 00:18:54,680
+and we have the surface roughness. And this is the geometry.
+
+49
+00:18:55,880 --> 00:19:03,620
+In case number seven, for laminar flow, friction factor F is dependent on the surface roughness. [Review note: This is the True/False question Q7, not an asserted result. The displayed answer and subsequent explanation say False: f = 64/Re is independent of roughness for the stated laminar circular-pipe model.]
+
+50
+00:19:06,280 --> 00:19:16,460
+Friction factor defines how much of the energy can be lost from the wall friction in a given flow.
+
+51
+00:19:16,460 --> 00:19:30,590
+so that is the friction factor that relates the energy loss on your fluid flow due to the friction
+
+52
+00:19:30,590 --> 00:19:36,650
+and for the laminar flow this friction factor is independent of the surface roughness
+
+53
+00:19:36,650 --> 00:19:39,970
+so this is only dependent on the Reynolds number
+
+54
+00:19:39,970 --> 00:19:47,240
+so 64 divided by the Reynolds number is the friction factor for the laminar
+
+55
+00:19:47,240 --> 00:20:18,650
+for turbulent flow we have the graph that relates Reynolds number and surface roughness in terms of the friction factor and if we know the friction factor then we can calculate the head friction loss as well right so this is the experiment this is the sand grain roughness experiment shows the
+
+56
+00:20:18,650 --> 00:20:46,690
+how the F turbulent friction factor varies so this is a laminar right laminar friction factor here linear and independent only on the Reynolds number but once it is a Reynolds number in further increases then friction this becomes a turbulent friction factor and that depends on the Reynolds number and also the rough surface roughness as well so
+
+57
+00:20:50,090 --> 00:21:19,130
+someone made the moody the moody chart for turbulent pipe flow so they calculate they measured and they empirically refine the relationship between the friction factor and surface roughness and Reynolds number here so this moody chart in the x-axis is the Reynolds number and then there are y-axis is the surface roughness [Review note: The Moody chart horizontal axis is Re and its left vertical axis is the Darcy friction factor f. Relative roughness epsilon/d labels the curve family on the right.]
+
+58
+00:21:19,130 --> 00:21:42,220
+and output response that we are interested is the friction factor. So this friction factor is a function of Reynolds number and surface roughness. So given Reynolds number and the given surface roughness, we can calculate the friction factor.
+
+59
+00:21:42,220 --> 00:22:18,320
+okay so question number eight in the Moody chart what are the two variables what are the two variables to estimate friction factor f for turbulent pipe flow your answer is Reynolds number right so that is the Reynolds number and surface roughness and then using that relation we can calculate the various problems in a pipe flow [Review note: Use Reynolds number and relative roughness epsilon/d, not the dimensional roughness height alone.]
+
+60
+00:22:18,320 --> 00:22:36,280
+So this type one is the easiest one. Given duct geometry and velocity or volume flow rate, calculate the head loss. So how much of the energy is lost due to the wall skin friction?
+
+61
+00:22:36,280 --> 00:23:05,500
+okay so this is the problem one once this is given a variable then how can you calculate friction factor F and further how can you calculate the head loss here so this relation I want you to remember HF so if you calculate a Reynolds number and decide whether the flow is laminar or turbulent if the laminar just use this one
+
+62
+00:23:05,500 --> 00:23:35,390
+use the formula to calculate friction and then use this formula to calculate head loss if the Reynolds number is turbulent then consider the surface roughness ratio and go to Moody chart and obtain the friction factor and then calculate the head loss here as well so this is an example for an inclined pipe
+
+63
+00:23:35,390 --> 00:24:09,920
+so here pipe is inclined it's a turbulent pipe flow and once you calculate F then you can calculate the head loss here and from the energy equation you can relate delta P to F so you can calculate the pressure drop okay and then what if the flow is in the duct but the cross-section is not circle [Review note: The inclined-pipe example uses d = 0.2 m and z1-z2 = 500 sin(10 degrees) m; the note separates the printed substitution issues from the lecture explanation.]
+
+64
+00:24:09,920 --> 00:24:41,980
+flow in a non-circular duct, then we have the dH, we define hydraulic diameter, and we can calculate the friction factor with the hydraulic diameter here, Reynolds number based on the hydraulic diameter here and here with the laminar flow and turbulent flow, and in addition, so the head loss we calculate so far is
+
+65
+00:24:41,980 --> 00:25:12,520
+is the major head loss and then their major head loss this is mostly due to the friction loss and then it's due to the friction but this value is accurate if our duct has a straight section but in reality our pipe system has a bend or difference in the circular area in inlet and outlet which means
+
+66
+00:25:12,520 --> 00:25:42,250
+means sudden expansion or contraction or gradual expansion or contraction or the shape differences, bend, elbows, tees and other fittings so in that case we have to consider the energy loss due to the geometry due to those kind of changes so question number nine which does not causes minor head loss in a pipe system so the answer
+
+67
+00:25:43,410 --> 00:26:14,380
+the straight section of a pipe so this is more related to the major head loss so this question is not very well defined but I just wanted to let you know the difference between the major head loss and then minor head loss so for convenience we divide those two loss system the head loss one is flat [Review note: The intended distinction is distributed straight-pipe friction versus local fitting losses. A straight pipe still has head loss.]
+
+68
+00:26:14,380 --> 00:26:50,660
+from the you know the straight section mostly due to the friction and then minor losses from all the others like the shape or changing velocity profile like that so it defines minor loss coefficient k as this one okay that one and that is related to the delta p over rho b scale dynamic [Review note: K relates head loss to a specified reference velocity head. The corresponding delta p is a loss pressure, not necessarily the measured static-pressure difference across unequal areas.]
+
+69
+00:26:50,660 --> 00:27:25,230
+pressure and once we calculate this K then we define the total head loss H total is friction head loss plus minor head loss where there is the friction head loss and then HM is this one so the minor head loss so H total is HF plus HM and this is
+
+70
+00:27:25,230 --> 00:28:01,750
+is the minor loss coefficient and HM is defined into K multiplied by the V square to G. Okay then I was listing up the minor or local losses in pipes with the bands and you know there is a separated flow, secondary flow inside
+
+71
+00:28:02,450 --> 00:28:31,920
+so because of that we have this this works as an effective body so it is equivalent to have only this much of the duct area so we have we may have some energy loss here so that is it exactly the loss type of the loss that we are looking into by the geometrical shape bands and then if we have a changes in the entrance flow
+
+72
+00:28:33,040 --> 00:29:02,190
+condition to the shape right so we may have some flow separation as well so the ideally if we have the smooth bend that we can guide the flow move through this shape without any separation that will be the best and then even at the exit as well if we have this geometry there one and there one and there one we have
+
+73
+00:29:02,190 --> 00:29:32,650
+some minor loss as well and then lastly we saw various different types of the fluid meters, velocity which measures the flow velocity in an air or in a water okay so this principle of the Pitot-static tube is quite important so look into this one okay guys that's all for the review
+
+74
+00:29:33,350 --> 00:29:46,190
+lecture for the chapter part two of the chapter six. So I will post the attention quiz for a week. So I hope you can watch all the videos and submit your questions on time. Okay. Thank you.

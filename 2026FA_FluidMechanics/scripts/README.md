@@ -119,6 +119,18 @@ node --test .\lecture09.test.mjs
 
 Week 9 Part 1 전사는 기존 `transcribe_english.py`의 영어 `turbo` 모델과 `review_transcript.py`를 사용합니다. 원시 결과는 `private-materials/transcription-staging/lecture09/`, 검수본·교정 manifest·대응표는 `transcripts/lecture09/`에 둡니다.
 
+## Chapter 6 Part 2 / Lecture 10 가림막
+
+24쪽 중 8쪽에서 답안 가림막 18개를 제거합니다. `lecture10_masks.json`의 원본 SHA-256과 지정된 채우기·테두리 연산 36개만 변경하며, 그림 배경과 원본 수식은 보존합니다. 원본·제거본 전체 페이지를 렌더링하여 확인했습니다.
+
+```powershell
+python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture10_original.pdf ..\lecture_notes\lecture10_note.pdf --interleaved-manifest .\lecture10_masks.json --manifest-only
+python .\test_pdf_masks.py
+node --test .\lecture10.test.mjs
+```
+
+Week 10 본강의·복습의 원시 전사는 `private-materials/transcription-staging/lecture10/part02/`와 `review/`에 보관합니다. 기존 영어 `turbo` 전사 및 manifest 기반 교정 절차를 사용하며, 공개 전사 두 편의 시간축을 각각 보존합니다. 검증은 24쪽의 템플릿, PDF 지정 연산, 전사 253구간의 시각·인덱스, 퀴즈 9문항, 경사관 예제의 에너지 수지와 Colebrook 잔차를 포함합니다.
+
 ## 검증기
 
 - `validate_site.mjs`: 읽기 버튼 우선순위, 중립색 PDF 두 버튼, 템플릿·섹션·카드 구조, 제목 연결, 이미지 순서, 링크와 공개 문구를 검사

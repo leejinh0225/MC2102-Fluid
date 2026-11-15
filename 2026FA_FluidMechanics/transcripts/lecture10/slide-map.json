@@ -1,0 +1,308 @@
+{
+  "lecture": 10,
+  "chapter": 6,
+  "part": 2,
+  "recordings": {
+    "part02": {
+      "label": "Week 10 Part 2",
+      "duration_seconds": 5051.466
+    },
+    "review": {
+      "label": "Week 10 Review & quiz",
+      "duration_seconds": 1789.066
+    }
+  },
+  "range_basis": "Representative main-lecture topic ranges from ASR and sampled frames; not frame-exact transitions. Slide 24 is PDF-only. Review quiz references use their independent recording time axis.",
+  "slides": [
+    {
+      "slide": 1,
+      "topic": "Viscous Flow in Ducts · Part 2",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 0,
+      "end_seconds": 314,
+      "range": "00:00:00–00:05:14"
+    },
+    {
+      "slide": 2,
+      "topic": "난류는 평균 주위의 불규칙한 변동을 가집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 314,
+      "end_seconds": 556,
+      "range": "00:05:14–00:09:16"
+    },
+    {
+      "slide": 3,
+      "topic": "순간값을 평균과 변동으로 나누기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 556,
+      "end_seconds": 884,
+      "range": "00:09:16–00:14:44"
+    },
+    {
+      "slide": 4,
+      "topic": "평균장과 변동장 모두 연속방정식을 만족합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 884,
+      "end_seconds": 1054,
+      "range": "00:14:44–00:17:34"
+    },
+    {
+      "slide": 5,
+      "topic": "평균 운동량식에는 변동의 곱이 남습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1054,
+      "end_seconds": 1438,
+      "range": "00:17:34–00:23:58"
+    },
+    {
+      "slide": 6,
+      "topic": "분자 점성과 난류 혼합이 함께 운동량을 운반합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1438,
+      "end_seconds": 1774,
+      "range": "00:23:58–00:29:34"
+    },
+    {
+      "slide": 7,
+      "topic": "벽에서 멀어지면 지배적인 전단응력이 달라집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1774,
+      "end_seconds": 2232,
+      "range": "00:29:34–00:37:12"
+    },
+    {
+      "slide": 8,
+      "topic": "마찰속도로 벽 근처 좌표를 무차원화하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2232,
+      "end_seconds": 2712,
+      "range": "00:37:12–00:45:12"
+    },
+    {
+      "slide": 9,
+      "topic": "선형 벽 법칙과 로그 법칙을 그래프에서 읽기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2712,
+      "end_seconds": 2894,
+      "range": "00:45:12–00:48:14"
+    },
+    {
+      "slide": 10,
+      "topic": "난류의 마찰계수는 Re와 상대 거칠기에 의존합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2894,
+      "end_seconds": 3354,
+      "range": "00:48:14–00:55:54"
+    },
+    {
+      "slide": 11,
+      "topic": "Fully rough는 마찰이 사라진 상태가 아닙니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3354,
+      "end_seconds": 3554,
+      "range": "00:55:54–00:59:14"
+    },
+    {
+      "slide": 12,
+      "topic": "Moody 선도와 Colebrook 식으로 f 구하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3554,
+      "end_seconds": 3636,
+      "range": "00:59:14–01:00:36"
+    },
+    {
+      "slide": 13,
+      "topic": "무엇이 미지수인지에 따라 계산 순서가 달라집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3636,
+      "end_seconds": 3780,
+      "range": "01:00:36–01:03:00"
+    },
+    {
+      "slide": 14,
+      "topic": "주어진 유량에서 손실수두까지 계산하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3780,
+      "end_seconds": 3856,
+      "range": "01:03:00–01:04:16"
+    },
+    {
+      "slide": 15,
+      "topic": "기름이 흐르는 경사진 관: 유속과 Reynolds 수",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3856,
+      "end_seconds": 3934,
+      "range": "01:04:16–01:05:34"
+    },
+    {
+      "slide": 16,
+      "topic": "마찰 손실과 높이차를 함께 넣어 압력차 구하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3934,
+      "end_seconds": 4026,
+      "range": "01:05:34–01:07:06"
+    },
+    {
+      "slide": 17,
+      "topic": "원형이 아닌 덕트의 Hydraulic diameter(수력지름)",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4026,
+      "end_seconds": 4118,
+      "range": "01:07:06–01:08:38"
+    },
+    {
+      "slide": 18,
+      "topic": "직관의 마찰 외에 생기는 국부 손실",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4118,
+      "end_seconds": 4214,
+      "range": "01:08:38–01:10:14"
+    },
+    {
+      "slide": 19,
+      "topic": "K로 국부 손실을 나타내고 전체 손실에 더하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4214,
+      "end_seconds": 4314,
+      "range": "01:10:14–01:11:54"
+    },
+    {
+      "slide": 20,
+      "topic": "굽힘과 디퓨저: 완만하기만 하면 손실이 작을까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4314,
+      "end_seconds": 4628,
+      "range": "01:11:54–01:17:08"
+    },
+    {
+      "slide": 21,
+      "topic": "입구를 둥글게 만들면 왜 도움이 될까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4628,
+      "end_seconds": 4684,
+      "range": "01:17:08–01:18:04"
+    },
+    {
+      "slide": 22,
+      "topic": "출구 제트가 저수조에서 섞이며 잃는 에너지",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4684,
+      "end_seconds": 4702,
+      "range": "01:18:04–01:18:22"
+    },
+    {
+      "slide": 23,
+      "topic": "속도를 회전·열전달·압력·빛으로 측정하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 4702,
+      "end_seconds": 5048,
+      "range": "01:18:22–01:24:08"
+    },
+    {
+      "slide": 24,
+      "topic": "관내유동 해석을 하나의 계산 흐름으로 연결하기",
+      "evidence": "slide_only",
+      "recording": null,
+      "start_seconds": null,
+      "end_seconds": null,
+      "range": null
+    }
+  ],
+  "quiz": [
+    {
+      "question": 1,
+      "slide": 3,
+      "recording": "review",
+      "start_seconds": 263,
+      "end_seconds": 293,
+      "range": "00:04:23–00:04:53"
+    },
+    {
+      "question": 2,
+      "slide": 5,
+      "recording": "review",
+      "start_seconds": 445,
+      "end_seconds": 503,
+      "range": "00:07:25–00:08:23"
+    },
+    {
+      "question": 3,
+      "slide": 6,
+      "recording": "review",
+      "start_seconds": 546,
+      "end_seconds": 624,
+      "range": "00:09:06–00:10:24"
+    },
+    {
+      "question": 4,
+      "slide": 8,
+      "recording": "review",
+      "start_seconds": 828,
+      "end_seconds": 920,
+      "range": "00:13:48–00:15:20"
+    },
+    {
+      "question": 5,
+      "slide": 8,
+      "recording": "review",
+      "start_seconds": 949,
+      "end_seconds": 981,
+      "range": "00:15:49–00:16:21"
+    },
+    {
+      "question": 6,
+      "slide": 10,
+      "recording": "review",
+      "start_seconds": 1103,
+      "end_seconds": 1135,
+      "range": "00:18:23–00:18:55"
+    },
+    {
+      "question": 7,
+      "slide": 10,
+      "recording": "review",
+      "start_seconds": 1135,
+      "end_seconds": 1187,
+      "range": "00:18:55–00:19:47"
+    },
+    {
+      "question": 8,
+      "slide": 12,
+      "recording": "review",
+      "start_seconds": 1302,
+      "end_seconds": 1338,
+      "range": "00:21:42–00:22:18"
+    },
+    {
+      "question": 9,
+      "slide": 18,
+      "recording": "review",
+      "start_seconds": 1512,
+      "end_seconds": 1574,
+      "range": "00:25:12–00:26:14"
+    }
+  ]
+}

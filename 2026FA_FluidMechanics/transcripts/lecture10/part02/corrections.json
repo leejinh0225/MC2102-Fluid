@@ -1,0 +1,249 @@
+{
+  "title": "Lecture 10 · Chapter 6 Part 2 — main lecture — reviewed English transcript",
+  "review_basis": "Chapter 6 Part 2 PDF, complete English ASR text, and sampled lecture frames including equations and quiz annotations",
+  "review_method": "All 179 segments were read against the slides and context. Sampled frames verify equations and quiz prompts. This is not a complete verbatim listening audit.",
+  "notes": [
+    "All source indices and start/end times are preserved, with no omitted segments. Each recording has its own zero-based time axis.",
+    "Identifiable technical terms were normalized. Bracketed Review notes are editorial comments, not lecturer speech. Unclear mathematical speech is not replaced by a fabricated quotation.",
+    "Source formula and conceptual issues are explained separately in the HTML note."
+  ],
+  "personal_information_removed": 0,
+  "corrections": [
+    {
+      "index": 1,
+      "text": "Hello everyone, this is lecture recording for, part 2 of the chapter 6. Chapter 6 is about internal flow, and we are taking a duct flow or pipe flow out of a lot of internal flows."
+    },
+    {
+      "index": 23,
+      "text": "of flat plates so location here and location here U is of course is quite different randomly different and also at a given location U is very randomly varying over the time as well okay so if we take into account all the vortices then it will be so expensive what I meant by expensive is our"
+    },
+    {
+      "index": 25,
+      "text": "timescale or space scales we have to be able to resolve the small scale but if we use the small scale to solve the larger scale then it will be very very expensive right it will take so long and then we need a lot of computation powers to solve those problems so we often focus on the time averages mean values of the velocity pressure and shear stress so you"
+    },
+    {
+      "index": 27,
+      "text": "so we mainly focus on the time averaged mean value of velocity pressure and shear stress in a turbulent flow so we introduce the Reynolds decomposition"
+    },
+    {
+      "index": 28,
+      "text": "so Osborne Reynolds he observed flow changes from laminar to transition to the turbulent flow so he figured out okay without being all the smaller areas maybe too much for us so why don't we we decompose the flow velocity it could be the pressure or it could be the tau flow velocity U in terms of the mean term U bar"
+    },
+    {
+      "index": 29,
+      "text": "and then the fluctuation prime. So this is a U and this is a pressure and this is the variation of the U term U, entire U but then what if we decompose into the U bar, mean, mean and then this smaller area like variation from the U bar defined as a U prime."
+    },
+    {
+      "index": 33,
+      "text": "and then since we define the time average over the u so what if the time average of the fluctuations are so we define time average of the u bar will be time integration time integration of the u minus u bar so there will be the zeros right or the multiplication of the fluctuation term [Review note: The mean of the fluctuation is zero: mean(u prime) = 0. The mean velocity itself need not be zero.]"
+    },
+    {
+      "index": 35,
+      "text": "so either u prime v prime bar or u prime square bar or v prime square bar the every time average of this one is not zero [Review note: Products of fluctuations need not have zero mean. Cross correlations can be zero in special cases; they are not all necessarily nonzero.]"
+    },
+    {
+      "index": 36,
+      "text": "okay so which means that Reynolds introduced a quite efficient decomposition method so that the time average term includes the fluctuation goes to zero but we have some complications where the average of the multiplication of the fluctuation doesn't go to zero and then we remember our governing equation of Navier–Stokes equations are highly"
+    },
+    {
+      "index": 37,
+      "text": "nonlinear we saw it in chapter 3 and 4 right so highly nonlinear meaning we have the multiplication of the unknown which means that we really have to think about how to resolve it so let's get back to our mean flow equation but since we are interested only in the mean velocity or mean pressure"
+    },
+    {
+      "index": 38,
+      "text": "mean viscous stress over time mean meaning over time okay so which means that you know flat plate it is quite turbulent at a given location I see the velocity changing from time z to t dt and then 1 over t so u bar so I'm interested mean flow equation meaning I'm only interested in the velocity"
+    },
+    {
+      "index": 40,
+      "text": "So you can see here we replace u, b, w by the Reynolds-decomposed component and then if we take the average of the entire equation then this for example this can be du bar dx r plus du prime bar dx right so those will"
+    },
+    {
+      "index": 41,
+      "text": "and we only have that one right so average of the average will be the average so we have the u bar dx, dv bar dx and dw bar dz we have that term right then we have the original continuity equation and then we have the continuity equation for the mean velocity term so if we subtract those say the continuity equation of velocity fluctuation [Review note: The mean incompressible continuity equation is partial u_bar/partial x + partial v_bar/partial y + partial w_bar/partial z = 0.]"
+    },
+    {
+      "index": 49,
+      "text": "Rho partial u' u' bar partial x plus partial v' u' bar partial y plus partial w' u' bar over partial x [Review note: The last Reynolds-correlation derivative in the x-momentum equation is with respect to z: partial mean(u prime w prime)/partial z.]"
+    },
+    {
+      "index": 50,
+      "text": "so if we compare this equation so we call it as a Reynolds average Navier-Stokes equation call it as a RANS if you are interested in computational fluid dynamics you will hear a lot about RANS equation it is a Reynolds average Navier-Stokes equation so in a high Reynolds number fluid is quite turbulent"
+    },
+    {
+      "index": 52,
+      "text": "on RANS equation and this is the Navier-Stokes equation and these are the RANS equation so if we compare RANS and Navier-Stokes and RANS everything in the left hand side is the same except U become U bar right in the right hand side P be turned into a P bar in the right hand this one"
+    },
+    {
+      "index": 53,
+      "text": "this cluster we have that that is also the same except u became u bar u became u bar right but we have one additional term this term okay so that is the purely numerical term and it didn't have it from the original Navier–Stokes equations right so here so no the additional term is generated [Review note: Reynolds stresses result from averaging nonlinear convection; they are not artifacts of numerical discretization.]"
+    },
+    {
+      "index": 57,
+      "text": "then we call this entire term as a total stress total shear stress so how total total viscous stress total viscous stress is we have two terms this is the original term from the Navier–Stokes equation these are the terms we got after the Reynolds [Review note: The top line of slide 6 has units Pa/m and represents a stress divergence, despite its tau_total label. The shear stress itself is mu d(u_bar)/dy - rho mean(u prime v prime).]"
+    },
+    {
+      "index": 58,
+      "text": "a Reynolds averaging right so this was originally included in the Navier–Stokes we say that is a laminar or laminar shear or viscous shear so we this another tau term we call it as a turbulent tau turbulent Reynolds stress or turbulence Reynolds turbulent stress"
+    },
+    {
+      "index": 59,
+      "text": "so for flow with v bar w bar equals zero meaning we don't have we have only a variable changing in the x directions only then partial partial and also there's no variations in the x direction and z direction like your our channel flows right so we don't have anything changes in the x direction and also no change [Review note: The fully developed mean velocity has no streamwise variation. The driving pressure gradient may remain nonzero.]"
+    },
+    {
+      "index": 61,
+      "text": "plate in the bottom okay so this is x direction and that is the z direction so in that case no variations for flows we don't if we don't have any v bar and w bar so we have only the u infinity term so mean term is a zero of course we have a fluctuation term so this is fully 3d but in terms of the average term it becomes a zero it becomes a zero [Review note: For the stated parallel mean flow, u_bar = u_bar(y) can be nonzero while v_bar = w_bar = 0.]"
+    },
+    {
+      "index": 62,
+      "text": "and that is the case with the fully developed channel flow then in the right hand side can be further simplified right so right hand side of this one this one can be more simplified so in that case we'll have only the dp dx and then two terms this term and that term will go away so we have that term and then that term and that term"
+    },
+    {
+      "index": 64,
+      "text": "so if that's the case then we get rid of some terms and then so we have only these terms right and also only this term and then if we take the derivative of the partial partial y in front then we have that term and we in a channel flow we define tau total is the laminar or viscous"
+    },
+    {
+      "index": 66,
+      "text": "nonlinear term comes from the convective in the convective term in the left hand side we model as a muti partial u bar partial y partial u bar partial y so that can be mu plus muti partial u bar partial y and then modeling of this muti so this muti is a turbulent viscosity or eddy viscosity"
+    },
+    {
+      "index": 67,
+      "text": "mu is the viscosity unique to the material like air or gas right this mu is turbulent viscosity or eddy viscosity so this is related to this term that is very difficult to calculate and then so here if you think about someone working on turbulent flow there are a lot of people working in turbulent flow"
+    },
+    {
+      "index": 80,
+      "text": "in the viscous sub layer and tau bar is the summation of the tau lambda plus tau turbulent so where did we get it we got this one from the experiments so they figured out in the very near the viscous sub layer lambda turbulent is more dominant than Reynolds turbulent shear stress okay and then if you keep increasing [Review note: Near the wall the molecular viscous contribution dominates the Reynolds shear contribution; see the displayed stress distribution.]"
+    },
+    {
+      "index": 84,
+      "text": "while in the boundary layer and also the shear stress in the boundary layer okay so keep that in mind okay so there are three so here this slide is the recap of what we saw in the previous slide so there are three reasons in the turbulent flow near a wall so we are talking about the boundary layer flow so and then we define y plus value"
+    },
+    {
+      "index": 91,
+      "text": "wind turbine and if it when it rotates this is earth and then you have a very thick boundary layer in this location so we say that is an ABL atmospheric boundary layer so probably this atmospheric boundary layer will be different from the your flat plate right now we have the y plus"
+    },
+    {
+      "index": 94,
+      "text": "or and then if we slightly away from the world where y plus are between 30 and 300 to 1000 that is the overlap layer and here both types of the shear which means that how lambda and how turbulent are both important [Review note: The standard buffer layer is approximately 5 < y_plus < 30. In the logarithmic overlap region Reynolds shear generally dominates; the two stresses need not be equal throughout that region.]"
+    },
+    {
+      "index": 95,
+      "text": "or your boundary layer this is y plus okay so y plus over delta is about 15 or 0.2 so you have an entire boundary layer but about 15 of the boundary layer flow is already turbulent okay tau turbulent so let's assume that this is your boundary layer boundary layer and this is outside [Review note: The slide uses y/delta > approximately 0.15 to 0.2 for the outer region, not y_plus/delta or 15.]"
+    },
+    {
+      "index": 99,
+      "text": "function in a log scale so this is a y plus right this is y plus linear function of a linear meaning 1 over k of the log function where k is about 0.41 I believe k is von Kármán constant or something like that and then b is additive correction beta equal 0.5.0 you need to memorize it the only thing you want to memorize is so this is a y plus and this is a [Review note: The displayed constants are kappa approximately 0.41 and B approximately 5.0. The study note uses these printed values without reconstructing ambiguous number fragments as spoken equations.]"
+    },
+    {
+      "index": 100,
+      "text": "u plus so in terms of y plus is less than 3 so this is log scale right this is logarithmic scale and this one is a viscous sub layer from here to here is the viscous sub layer and in this region we have u plus equals y plus we have that relation and then [Review note: The viscous sublayer limit shown on slide 8 is y_plus < 5. The lecturer revisits the logarithmic-axis range in the following segments.]"
+    },
+    {
+      "index": 114,
+      "text": "and then epsilon d is the material property and l over d is simply the geometric variable so we can take that out in front of the phi function so pi 1 is the l over d into function of Reynolds number and roughness and then do you remember what was it that was the [Review note: The L/d proportionality additionally uses fully developed uniform-pipe flow. Dimensional analysis alone does not fix the functional dependence on L/d.]"
+    },
+    {
+      "index": 115,
+      "text": "because actually the Darcy functions right f was a function of Reynolds number and epsilon over d so if we define that as a friction factor f this whole entire function friction factor then we have l over d so do you remember the head loss due to the friction hf is delta p over rho g"
+    },
+    {
+      "index": 120,
+      "text": "But for the turbulent flow, f is a function of Reynolds number and epsilon over d. And Simon made a Moody chart to calculate the friction factor"
+    },
+    {
+      "index": 125,
+      "text": "we have only a single F that is 60 over so your friction factor is only dependent on the Reynolds number but if the flow becomes so this is transition area friction factor suddenly increases and if your flow is getting turning into a turbulence then you have different variation you have different friction factor depending on the roughness [Review note: The laminar circular-pipe Darcy factor on the slide is 64/Re.]"
+    },
+    {
+      "index": 127,
+      "text": "flow viscous sublayer is a totally broken up and friction F which means that F is no longer dependent on the Reynolds number it is not dependent on the Reynolds number it is only dependent on the surface roughness so this experiment with the sand grain roughness shows systematic increase of the F turbulent friction factor with the [Review note: Fully rough means roughness dominates the friction-factor correlation; molecular viscosity and no slip do not cease to exist.]"
+    },
+    {
+      "index": 128,
+      "text": "roughness ratio and roughness ratio where epsilon is the roughness height of the wall and d is the diameter of the pipe and then this is important this is the Moody chart for turbulent high flow so someone Colebrook combined the smooth wall and fully rough relation into an interpolation formula"
+    },
+    {
+      "index": 134,
+      "text": "so problem 1 and 4 are well suited to the Moody chart so head loss and then pipe length L can be directly from the Moody chart and the head loss of equation here so this is a head loss equation developed by Colebrook so he claims that you know using this interpolation formula you can if you know the epsilon over d and Reynolds number"
+    },
+    {
+      "index": 139,
+      "text": "20 centimeter diameter and then cast iron which means that you can calculate epsilon over D for the cast iron right so determine the head loss HF and then B pressure drop Dpdx [Review note: The requested pressure drop is delta p = p1 - p2, not the pressure gradient dp/dx.]"
+    },
+    {
+      "index": 141,
+      "text": "okay solution from the continuity equation v is q over a we can calculate then Reynolds number is vd over nu or rho vd over mu so that is 128,000 so that is the turbulence law right then use the moody chart with the Reynolds number and epsilon d and then find the interaction then f is point [Review note: The problem diameter is 0.2 m. The printed 0.02 m in the Reynolds-number substitution is inconsistent with the given diameter and the stated 128000 result.]"
+    },
+    {
+      "index": 142,
+      "text": "in O2 to 5 then head loss is this much and then energy equation for the inclined pipe we developed it from the chapter part 1 of the chapter 6 so we have that delta P over rho G plus L sin theta so we know that we know that we know that we can calculate delta P okay so this is exactly the type 1 problem [Review note: Use z1-z2 = 500 sin(10 degrees) m. The last printed numeric substitution omits sin(10 degrees); h_f = 117 m gives delta p approximately 266000 Pa. The chart-based result is approximate.]"
+    },
+    {
+      "index": 144,
+      "text": "minor size for the calculation of the flow the flow velocity flow flow problems some people have been working quite hard right so for flow solution around aircraft or a car it is more difficult and we don't have very well calculated Moody chart okay okay then what if if we have a non-circular duct then"
+    },
+    {
+      "index": 145,
+      "text": "then we define the hydraulic diameter dH that is the 4a over p for area divided by the wetted perimeter, wetted perimeter meaning area which is contacted by the medium air or air and water liquid so for the internal flow probably the perimeter right where the tau_wall exists that is the p [Review note: The wetted perimeter is a length of solid-fluid contact, not an area.]"
+    },
+    {
+      "index": 147,
+      "text": "and then surprisingly Moody chart is working quite well for the non-circular duct but that D is replaced by the D sub H"
+    },
+    {
+      "index": 148,
+      "text": "you can still use this relation with the plus minus 40% laminar flow plus minus 15% turbulence [Review note: The listed plus/minus percentages are source estimates, not guaranteed errors for every duct shape. The laminar coefficient is shape dependent.]"
+    },
+    {
+      "index": 150,
+      "text": "so we saw just simple duct or this duct is inclined right we saw two cases but then if you think about the pipe system in the world it may have some bends it may have some elbows, tees, t-shape or other fittings and also it suddenly expands"
+    },
+    {
+      "index": 152,
+      "text": "geometry, and flow condition okay so losses are commonly measured experimentally and correlated with the pipe flow parameters the minor loss coefficient k is given as a ratio of the head loss through the device hm we saw it and then velocity head f square of 2g the ratio of that is defined as the minor loss coefficient [Review note: Define delta p_loss = rho g h_m. Actual static-pressure difference also includes velocity-head and elevation changes when those do not cancel.]"
+    },
+    {
+      "index": 154,
+      "text": "okay so that is the total loss formula and that's the k values you don't have to worry too much about the exact calculation of the k so people have already tabulated in table so k is the loss coefficient that is a function of the geometry and the Reynolds number so hf is associated with the straight section and then minor had to"
+    },
+    {
+      "index": 156,
+      "text": "yeah sorry so if your curvature is a large so if you have a this type of bent right then your curvature will be small small right if r is a small if r is a small your k will be smaller because you know your bent is a bent is not bent area bent region is not quite a large right [Review note: The graph plots R/d, the bend-radius ratio, not curvature 1/R. Its curves are not monotonic over the complete range.]"
+    },
+    {
+      "index": 159,
+      "text": "it takes a curve but then this corner we have some secondary separation flow secondary separation then we have some reverse flow here so we have our due to the reverse flow our mass flow rate coming out can be slightly less which means that we have some energy loss right so KL is 1.1 due to this separate flow it acts as if it is a [Review note: For steady incompressible flow without leakage, inlet and outlet volume flow rates remain equal. Losses can reduce the common flow rate for a specified driving pressure.]"
+    },
+    {
+      "index": 160,
+      "text": "So, separated reason, so that's full of liquid, the fluid, but it doesn't move, it just stays there, so the flowing fluid sees this area as a solid region, so we have the less area to move around, right, so that's why we have some loss in this curvature, so KL is, K value is 1.1, so if you include the guide vane, so this blue,"
+    },
+    {
+      "index": 161,
+      "text": "it is called the guide vanes meaning they don't allow the mixing of the streamlines so flow becomes laminar and we have less separation so k was reduced substantially right or if we have the diffuser so this is a diffuser d1 this d1 and d2 the diameter of a d1 and d2 depending on the [Review note: Guide vanes can reduce large-scale separation and loss; their presence alone does not establish laminar flow.]"
+    },
+    {
+      "index": 168,
+      "text": "so finally I want to talk about the flow meters which measures the flow velocity it is called the velocimetry or anemometer so for the A through D this is the rotating sensor so you can see when we measure the wind speed we have a small cup, 3 cup, 3 cup anemometer and due to the differences in drag force inside and outside"
+    },
+    {
+      "index": 170,
+      "text": "propeller and this is a propeller outside no duct so in that case flow is coming into your computer monitor and it rotates right same thing here so those are the devices that measure the free stream velocity by having some rotating sensors and E and F are the hot-wire"
+    },
+    {
+      "index": 172,
+      "text": "convection there is a heat convection right so there is a heat conducted from the hot-wire due to the flow movement so using the king's law you can relate the how much of the heat is generated around the hot-wire and you can relate that with the free stream velocity but this is a little since it is a single"
+    },
+    {
+      "index": 173,
+      "text": "wire, this is not very robust in terms of the mechanics, so if you put a film using the steam, still the same principle, you can measure the rho velocity, and then this is a pitot tube, right, pitot tube is, if you think about Bernoulli equation, you're going to have rho, your square is a constant, so this is very implicit case, so constant meaning there is the total velocity, [Review note: Use p0 = p + rho V squared/2 at equal elevation for the ideal incompressible Pitot-static relation. Dynamic pressure is p0-p, not static pressure p.]"
+    },
+    {
+      "index": 176,
+      "text": "static pressure okay so you have the p naught or p naught and p so this is a p here and this is a p naught here by measuring those two you can calculate the v right so that is the principle of the Pitot-static tube and then we have the laser Doppler velocity metric and this is a two laser beam here and here two beam and here and here and here and flow is"
+    },
+    {
+      "index": 178,
+      "text": "due to caused by the Doppler shift but then move the fluid particle can be visible on top of the moving pattern of the Doppler shift so using that one we can calculate the fluid velocity okay guys that's all for chapter 2 of the part 2 of the chapter 2 so the contents here I talked about very very important concepts in throughout the chapter [Review note: This closing refers to Chapter 6 Part 2. The ambiguous repeated chapter numbers are left distinguishable from this editorial identification.]"
+    }
+  ]
+}
