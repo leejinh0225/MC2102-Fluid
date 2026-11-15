@@ -1,0 +1,2538 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lecture 11 · Flow Past Immersed Bodies · Part 1 | MC2102</title>
+    <meta
+      name="description"
+      content="Week 11 · Chapter 7 Part 1: 외부유동, 경계층 두께·마찰 항력, Blasius 해와 압력구배에 따른 박리를 29장으로 읽는 한국어 학습 노트"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="index.html">MC2102 Fluid Mechanics</a>
+        <div class="header-actions">
+          <a class="header-link" href="downloads.html">PDF 다운로드</a>
+          <span class="header-meta"
+            >Lecture 11 · Flow Past Immersed Bodies · Part 1</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">Week 11 · Lecture 11</p>
+        <h1>Flow Past Immersed Bodies · Part 1.</h1>
+        <p class="hero__lead">
+          벽 근처의 얇은 유동이 물체 전체의 항력을 바꿉니다. 운동량 결손과
+          Blasius 해로 평판 경계층을 계산하고, 압력구배가 유동을 박리시키는
+          과정을 읽습니다.
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">날짜 미기재</span>
+          <span class="meta-chip">원본 슬라이드 29장</span>
+          <span class="meta-chip">영어 강의 스크립트 대조</span>
+          <span class="meta-chip">수업 대체 + 시험 대비</span>
+        </div>
+        <div class="button-row">
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture11_note.pdf"
+            download="lecture11_note.pdf"
+            type="application/pdf"
+            >가림막 제거 PDF 다운로드</a
+          >
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture11_original.pdf"
+            download="lecture11_original.pdf"
+            type="application/pdf"
+            >원본 PDF 다운로드</a
+          >
+          <a class="button" href="index.html">강의 목록</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <main id="main" class="content">
+        <section
+          class="editorial-section section-divider"
+          id="overview"
+          aria-labelledby="overview-title"
+        >
+          <p class="section-kicker">Lecture overview</p>
+          <h2 class="section-title" id="overview-title">
+            벽 근처의 속도분포가 항력과 박리를 결정합니다.
+          </h2>
+          <p class="section-lead">
+            같은 자유류에서도 물체 형상과 압력구배에 따라 경계층이 붙어 있거나
+            떨어집니다. 얇은 점성층의 속도 결손을 적분하면 전체 마찰 항력을
+            얻고, 벽의 속도 기울기를 보면 박리 시작을 판단할 수 있습니다.
+          </p>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-map"
+          aria-labelledby="map-title"
+        >
+          <p class="section-kicker">Concept map</p>
+          <h2 class="section-title" id="map-title">
+            물체 형상에서 경계층 해와 박리까지
+          </h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. 형상과 경계층</h3>
+              <p>
+                날씬한 물체와 둔한 물체를 비교하고, 점성층과 외부유동을 연결할
+                조건을 살핍니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 속도분포와 항력</h3>
+              <p>
+                운동량 수지와 Blasius 해로 두께·전단응력·마찰 항력을 계산합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 압력구배와 박리</h3>
+              <p>
+                외부 압력의 변화가 벽 근처의 속도 기울기와 역류에 어떻게
+                연결되는지 읽습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-summary"
+          aria-labelledby="concept-summary-title"
+        >
+          <p class="section-kicker">Content summary</p>
+          <h2 class="section-title" id="concept-summary-title">
+            Lecture 11 핵심 개념 요약
+          </h2>
+          <p class="section-lead">
+            δ·δ*·θ의 정의를 구별하고, 속도분포를 마찰 항력으로 연결한 뒤
+            압력구배에 따른 변화를 살핍니다.
+          </p>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1. 고 Re에서도 벽 근처 점성은 중요합니다</h3>
+              <span class="formula">Re<sub>x</sub> = Ux/ν, δ ≪ x</span>
+              <p>
+                경계층 밖에서는 점성 효과가 작아 비점성 근사를 쓸 수 있지만, 벽
+                가까이에서는 점착조건 때문에 속도가 짧은 거리 안에 크게
+                변합니다. 얇고 붙어 있는 층에서는 내부·외부 해의 연결이
+                유용하며, 큰 박리와 후류가 생기면 그 단순한 연결이 어려워집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 세 두께는 서로 다른 결손을 나타냅니다</h3>
+              <span class="formula"
+                >δ* = ∫(1 − u/U)dy, θ = ∫(u/U)(1 − u/U)dy</span
+              >
+              <p>
+                δ는 유속이 바깥 U의 99%에 이르는 높이입니다. δ*는 유량 결손을,
+                θ는 운동량 결손을 길이로 나타냅니다. 같은 속도분포를
+                적분하더라도 적분함수가 달라 서로 다른 값이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 운동량 결손으로 마찰 항력을 구합니다</h3>
+              <span class="formula"
+                >D(x) = ρbU²θ(x), τ<sub>w</sub> = ρU² dθ/dx</span
+              >
+              <p>
+                외부 유속 U가 일정한 평판에서 출구의 운동량 결손은 평판이 받는
+                항력과 연결됩니다. 앞전부터 x까지의 항력을 미분하면 국소
+                전단응력을 얻습니다. 유체에 작용하는 힘과 평판이 받는 힘은 반대
+                방향입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>4. Blasius 해는 층류의 공통 속도분포를 줍니다</h3>
+              <span class="formula">η = y√[U/(νx)], 2f‴ + ff″ = 0</span>
+              <p>
+                정상·2차원·비압축성 평판 층류와 압력구배 0을 가정합니다. η로
+                높이를 무차원화하면 속도분포가 f′(η) 하나로 묶입니다. 벽의 두
+                조건과 바깥 유속 조건을 만족하도록 3계 비선형 ODE를 수치적으로
+                풉니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>5. 국소 마찰계수와 전체 항력계수는 다릅니다</h3>
+              <span class="formula"
+                >c<sub>f</sub>(x) ≈ 0.664/√Re<sub>x</sub>, C<sub>D</sub>(L) ≈
+                1.328/√Re<sub>L</sub></span
+              >
+              <p>
+                층류 평판의 c<sub>f</sub>는 해당 x의 전단응력으로,
+                C<sub>D</sub>는 길이 L까지 적분한 항력으로 정의합니다. 난류에는
+                별도의 경험식을 사용합니다. 수중익 예제는 앞전부터 난류인 양면을
+                합하여 약 80 lbf의 마찰 항력을 얻습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>6. 역압력구배와 박리는 같은 말이 아닙니다</h3>
+              <span class="formula"
+                >dp/dx = −ρU dU/dx, 박리 시작: τ<sub>w</sub> = μ(∂u/∂y)|₀ =
+                0</span
+              >
+              <p>
+                외부에서 압력이 하류로 증가하면 유동은 감속합니다. 충분히 불리한
+                압력 변화 아래 벽 기울기가 0이 되고 이후 벽 근처 역류가 생길 수
+                있습니다. 내부 변곡점은 2차 미분의 조건이므로, 약한
+                역압력구배에서 변곡점이 있다는 사실만으로 박리라고 하지
+                않습니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <p>
+                외부유동·형상(4–11쪽), 운동량 수지·두께(12–15쪽), 평판 경계층
+                해·예제(16–24쪽), 압력구배·박리(25–28쪽)를 연결한 요약입니다.
+                강의의 대표 주제 구간은 각 원본 슬라이드 아래에 표시하고, 추가
+                유도와 원자료 대조는 해당 설명 아래의 편집자 보강 카드로
+                구분합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="source-section"
+          id="slide-01"
+          aria-labelledby="slide-01-title"
+        >
+          <p class="section-kicker">Source slide 01 · Chapter introduction</p>
+          <h2 class="section-title" id="slide-01-title">
+            Flow Past Immersed Bodies · Part 1
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-01.jpg"
+                alt="Chapter 7 Part 1 슬라이드 1: Flow Past Immersed Bodies · Part 1"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 1/29</span>
+              <span>Part 1 · 00:00:00–00:00:48</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>물체 주위의 유동을 배우는 장입니다</h3>
+              <p>
+                Chapter 7은 유체 속 물체 주위의 external flow(외부유동)를
+                다룹니다. 이번 Part 1에서는 벽 가까운 boundary layer(경계층)의
+                성장, 마찰 항력, 압력구배와 separation(박리)을 연결합니다.
+                표지의 비행기는 이런 외부유동의 응용을 보여 줍니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-02"
+          aria-labelledby="slide-02-title"
+        >
+          <p class="section-kicker">Source slide 02 · Learning objectives</p>
+          <h2 class="section-title" id="slide-02-title">
+            형상·경계층·힘을 함께 읽기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-02.jpg"
+                alt="Chapter 7 Part 1 슬라이드 2: 형상·경계층·힘을 함께 읽기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 2/29</span>
+              <span>Part 1 · 00:00:48–00:04:04</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>무엇을 설명하고 계산해야 할까요?</h3>
+              <p>
+                외부유동의 특징과 slender body(날씬한 물체)·blunt body(둔한
+                물체)의 차이를 설명하고,
+                laminar(층류)·transitional(전이)·turbulent(난류) 경계층을
+                구별하는 것이 출발점입니다. 이어서 평판의 경계층 두께와 마찰
+                항력을 계산하고, 압력구배가 속도분포와 박리에 미치는 영향을
+                읽습니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <h3>장 전체 목표와 이번 범위</h3>
+              <p>
+                슬라이드의 lift(양력), 여러 2차원·3차원 물체의 총항력과 항력
+                저감은 Chapter 7 전체의 목표입니다. 이 Part 1의 구체적인 힘
+                계산은 주로 평판의 friction drag(마찰 항력)이며, 이후 내용의
+                목표를 이미 유도한 공식처럼 취급하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-03"
+          aria-labelledby="slide-03-title"
+        >
+          <p class="section-kicker">Source slide 03 · Part 1 roadmap</p>
+          <h2 class="section-title" id="slide-03-title">
+            관성·점성의 경쟁에서 박리까지
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-03.jpg"
+                alt="Chapter 7 Part 1 슬라이드 3: 관성·점성의 경쟁에서 박리까지"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 3/29</span>
+              <span>Part 1 · 00:04:04–00:06:32</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>이번 강의의 세 연결</h3>
+              <p>
+                7.1절은 Reynolds number(레이놀즈 수)와 형상의 영향, 7.2절은
+                검사체적의 운동량 수지로 구하는 항력입니다. 7.3–7.4절에서는 얇은
+                경계층 방정식과 Blasius 해, 층류·난류 평판의 두께·마찰계수를
+                살핍니다. 7.5절은 압력구배가 있는 경계층과 박리입니다. 목차의
+                7.6절 양력·항력은 다음 범위의 예고입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-04"
+          aria-labelledby="slide-04-title"
+        >
+          <p class="section-kicker">Source slide 04 · External flow</p>
+          <h2 class="section-title" id="slide-04-title">
+            외부유동의 경계층은 바깥으로 성장할 수 있습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-04.jpg"
+                alt="Chapter 7 Part 1 슬라이드 4: 외부유동의 경계층은 바깥으로 성장할 수 있습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 4/29</span>
+              <span>Part 1 · 00:06:32–00:08:30</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Unconfined flow(구속되지 않은 유동)</h3>
+              <p>
+                관의 내부유동은 벽으로 둘러싸여 있어 양쪽 경계층이 만나 전체
+                단면에 영향을 줍니다. 외부유동에서는 물체 표면에 생긴 점성층이
+                주위의 넓은 유체 영역으로 자랄 수 있습니다. 물체 주위 전체를
+                관의 완전발달 속도분포로 다룰 수 없는 이유입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>계산 이론과 실험의 역할</h3>
+              <p>
+                Boundary-layer theory(경계층 이론)는 고 Reynolds 수에서 벽
+                근처의 얇은 점성층을 간단한 방정식으로 다룹니다. Computational
+                fluid dynamics, CFD(전산유체역학)는 더 복잡한 유동을 계산하지만,
+                형상·박리·난류의 영향 때문에 실제 물체의 힘과 모멘트에는 실험
+                자료도 중요합니다. 계산이 존재한다는 것과 그 조건에서 정확성이
+                확인되었다는 것은 구별합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-05"
+          aria-labelledby="slide-05-title"
+        >
+          <p class="section-kicker">
+            Source slide 05 · Engineering applications
+          </p>
+          <h2 class="section-title" id="slide-05-title">
+            표면의 압력과 전단응력이 물체의 힘이 됩니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-05.jpg"
+                alt="Chapter 7 Part 1 슬라이드 5: 표면의 압력과 전단응력이 물체의 힘이 됩니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 5/29</span>
+              <span>Part 1 · 00:08:30–00:10:52</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>같은 원리가 여러 공학 분야에 쓰입니다</h3>
+              <p>
+                Aerodynamics(공기역학)의 항공기·로켓, hydrodynamics(유체역학)의
+                선박·잠수함, 자동차, 건물·교량·풍력터빈, 해양 구조물이 예입니다.
+                사진의 항공기 와류, 자동차 주변 유동, 풍력터빈의 wake(후류)는
+                물체가 주위 유동을 바꾸고 그 영향을 받는 모습을 보여 줍니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>국소 분포를 전체 힘과 연결합니다</h3>
+              <p>
+                Pressure(압력)는 표면에 수직으로, shear stress(전단응력)는 접선
+                방향으로 작용합니다. 표면 전체의 작용을 합하면 유동 방향의
+                drag(항력)와 그에 수직인 lift(양력), 그리고 모멘트를 얻습니다.
+                이번 강의에서는 boundary layer(경계층), pressure
+                gradient(압력구배), separation(박리)이 이 힘을 어떻게 바꾸는지
+                먼저 이해합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-06"
+          aria-labelledby="slide-06-title"
+        >
+          <p class="section-kicker">
+            Source slide 06 · Slender and blunt bodies
+          </p>
+          <h2 class="section-title" id="slide-06-title">
+            얇은 점성층과 바깥 유동을 연결하는 조건
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-06.jpg"
+                alt="Chapter 7 Part 1 슬라이드 6: 얇은 점성층과 바깥 유동을 연결하는 조건"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 6/29</span>
+              <span>Part 1 · 00:10:52–00:17:22</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Slender body(날씬한 물체)와 Blunt body(둔한 물체)</h3>
+              <p>
+                얇은 평판·익형처럼 유동 방향으로 완만한 물체와 원기둥·구처럼
+                유동이 크게 돌아야 하는 물체를 대비합니다. 단순히 물체가 작거나
+                가늘어 보인다는 분류가 아니라, 해당 자세와 유동 조건에서 큰
+                박리가 생기는지와 관련된 구별입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Viscous–inviscid patching(점성·비점성 해의 연결)</h3>
+              <p>
+                벽 가까이에는 viscous boundary layer(점성 경계층)를, 그 바깥에는
+                inviscid outer flow(비점성 외부유동)를 둡니다. 외부유동에서 얻은
+                압력과 속도를 경계층 해의 바깥 조건으로 주고, 두 해가 맞도록
+                연결합니다. 얇고 붙어 있는 경계층에서는 바깥 압력장에 대한 변위
+                효과가 작은 근사가 가능합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>높은 Re만으로 충분한 것은 아닙니다</h3>
+              <p>
+                High Reynolds number(높은 레이놀즈 수)에서는 관성에 비해 점성이
+                지배적인 영역이 얇아질 수 있습니다. 그러나 큰 박리가 생기면 넓은
+                후류가 바깥 유동을 바꾸므로 단순 연결이 실패합니다. ‘고 Re → 전
+                영역에서 점성 무시’ 또는 ‘날씬한 물체 → 모든 받음각에서 박리
+                없음’으로 해석하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>강의에서 언급한 Transpiration velocity(등가 유출입 속도)</h3>
+              <span class="formula">V<sub>n</sub> = d(Uδ*)/dx</span>
+              <p>
+                교수님은 경계층의 배제 효과를 외부 비점성 해에 전달하는 조건으로
+                이 식을 짧게 소개합니다. δ*는 15쪽에서 정의할 배제 두께입니다.
+                경계층 해와 외부 해가 서로 맞아야 한다는 연결 방법의 예입니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>실제 벽을 통과하는 유동은 아닙니다</h3>
+              <p>
+                여기의 V<sub>n</sub>은 외부 비점성 해를 위한 등가
+                경계조건입니다. 실제 고정된 불투과성 벽의 정상방향 속도 v = 0과
+                모순되지 않습니다. 물리적인 벽에서 유체가 새어 나온다고 해석하지
+                않습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · Part 1 약 00:15–00:16의 화면 필기와 점착·불투과
+                  조건 구별</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-07"
+          aria-labelledby="slide-07-title"
+        >
+          <p class="section-kicker">
+            Source slide 07 · Boundary-layer thickness
+          </p>
+          <h2 class="section-title" id="slide-07-title">
+            δ는 유속이 바깥 유속의 99%에 도달하는 높이입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-07.jpg"
+                alt="Chapter 7 Part 1 슬라이드 7: δ는 유속이 바깥 유속의 99%에 도달하는 높이입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 7/29</span>
+              <span>Part 1 · 00:17:22–00:21:54</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Boundary-layer thickness(경계층 두께)의 관례</h3>
+              <span class="formula">u(x, δ₉₉) = 0.99U</span>
+              <p>
+                고정된 벽에서 u = 0으로 시작한 접선속도가 바깥 유속 U에
+                가까워지는 높이를 δ로 잡습니다. U에 정확히 도달하는 수학적
+                경계를 찾기 어려우므로 99%라는 관례를 씁니다. 그림의 점선은
+                유체가 통과하지 못하는 벽이 아니라 이렇게 정의한 두께의
+                위치입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>δ/L이 크면 바깥 유동도 크게 밀립니다</h3>
+              <p>
+                낮은 Re의 그림은 점성의 영향이 물체 길이 L에 비해 넓게 퍼진
+                경우입니다. 높은 Re의 그림은 δ ≪ L인 얇은 층과 그 바깥의 비점성
+                영역을 비교합니다. 경계층이 층류인지 난류인지와, 물체 길이에
+                비해 충분히 얇은지는 서로 관련되지만 같은 판정은 아닙니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-08"
+          aria-labelledby="slide-08-title"
+        >
+          <p class="section-kicker">Source slide 08 · Thickness estimates</p>
+          <h2 class="section-title" id="slide-08-title">
+            공기와 물에서 평판 경계층 두께 계산하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-08.jpg"
+                alt="Chapter 7 Part 1 슬라이드 8: 공기와 물에서 평판 경계층 두께 계산하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 8/29</span>
+              <span>Part 1 · 00:21:54–00:27:32</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Local Reynolds number(국소 레이놀즈 수)</h3>
+              <span class="formula">Re<sub>x</sub> = Ux/ν</span
+              ><span class="formula">층류: δ/x ≈ 5/√Re<sub>x</sub></span
+              ><span class="formula"
+                >난류: δ/x ≈ 0.16/Re<sub>x</sub><sup>1/7</sup></span
+              >
+              <p>
+                x는 leading edge(앞전)에서 잰 거리이며, 끝점에서는 x = L입니다.
+                ν는 kinematic viscosity(동점성계수)입니다. 슬라이드는 층류 식에
+                대략 10³–10⁶, 난류 식에 10⁶ 이상의 범위를 제시합니다. 실제
+                전이는 표면 거칠기·주위 교란 등에 영향을 받으므로 하나의
+                Re만으로 모든 실험 조건의 상태를 확정하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>길이 1 m, 자유류 속도 1 m/s인 예제</h3>
+              <span class="formula"
+                >ν<sub>air</sub> = 1.5 × 10⁻⁵ m²/s → Re<sub>L</sub> ≈ 6.67 ×
+                10⁴</span
+              ><span class="formula"
+                >ν<sub>water</sub> = 1.0 × 10⁻⁶ m²/s → Re<sub>L</sub> = 1.0 ×
+                10⁶</span
+              >
+              <p>
+                층류 식을 적용하면 공기는 δ ≈ 0.0194 m, 물은 δ ≈ 0.0050 m입니다.
+                난류 식에 같은 값을 대입하면 각각 약 0.0327 m, 0.0222 m가
+                나옵니다. 같은 유체의 동일 조건에서 층류와 난류가 동시에
+                존재한다는 뜻이 아니라, 채택한 유동 상태에 따라 두께 추정이
+                달라짐을 비교한 수치입니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-08">
+              <h3>상관식 대입과 실제 유동 상태</h3>
+              <p>
+                공기 예제의 Re<sub>L</sub> ≈ 6.67 × 10⁴는 원자료가 제시한 난류
+                식의 적용 범위보다 작습니다. 따라서 0.033 m를 이 공기 유동의
+                확정적인 난류 두께로 채택하지 않습니다. 물의 Re = 10⁶도 경계
+                부근이므로 실제 전이 조건을 확인해야 합니다. 계산값과 상관식의
+                적용 범위를 함께 읽습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 8쪽에 명시된 Re 범위와 예제 입력의 직접
+                  대조</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-09"
+          aria-labelledby="slide-09-title"
+        >
+          <p class="section-kicker">Source slide 09 · Blunt-body wake</p>
+          <h2 class="section-title" id="slide-09-title">
+            큰 박리가 생기면 얇은 후류 가정이 깨집니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-09.jpg"
+                alt="Chapter 7 Part 1 슬라이드 9: 큰 박리가 생기면 얇은 후류 가정이 깨집니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 9/29</span>
+              <span>Part 1 · 00:27:32–00:30:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>이상화한 그림과 실제 그림의 차이</h3>
+              <p>
+                위 그림은 원기둥 전체에 얇은 경계층이 붙어 있고 뒤에도 아주 좁은
+                wake(후류)만 남는 모습입니다. 아래 그림은 앞쪽의 얇은 경계층이
+                뒤쪽에서 떨어져 넓고 요동하는 후류를 만드는 현실적인 경우입니다.
+                같은 높은 Re에서도 물체 형상 때문에 유동 구조가 크게 달라집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>바깥 유동을 먼저 고정할 수 없는 이유</h3>
+              <p>
+                넓은 박리 영역은 주류의 경로와 압력분포를 바꿉니다. 비점성
+                유동을 먼저 풀고 표면에 아주 얇은 층만 덧붙이는 방법으로는 이
+                상호작용을 담기 어렵습니다. 따라서 blunt-body flow(둔한 물체
+                주위 유동)에서는 박리·후류를 포함한 해석과 실험이 중요합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-10"
+          aria-labelledby="slide-10-title"
+        >
+          <p class="section-kicker">
+            Source slide 10 · Pressure gradient and separation
+          </p>
+          <h2 class="section-title" id="slide-10-title">
+            앞쪽에서는 가속되고 뒤쪽에서는 압력 상승을 만납니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-10.jpg"
+                alt="Chapter 7 Part 1 슬라이드 10: 앞쪽에서는 가속되고 뒤쪽에서는 압력 상승을 만납니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 10/29</span>
+              <span>Part 1 · 00:30:40–00:34:56</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Favorable pressure gradient(순압력구배)</h3>
+              <span class="formula">dp/dx &lt; 0</span>
+              <p>
+                표면을 따라 유동 방향으로 압력이 감소하면 압력력이 유동을
+                돕습니다. 원기둥 앞쪽·옆쪽의 경계층이 비교적 얇게 붙어 있는
+                모습을 이 구간과 연결합니다. 여기서 x는 국소적으로 표면을 따라
+                잡은 방향입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Adverse pressure gradient(역압력구배)</h3>
+              <span class="formula">dp/dx &gt; 0</span>
+              <p>
+                뒤쪽에서는 유동 방향으로 압력이 증가하여 유체가 높은 압력에 맞서
+                진행합니다. 벽 근처의 느린 유체는 이미 운동량이 작으므로 먼저
+                감속하고, 충분히 강한 역압력구배 아래에서 박리와 넓은 후류가
+                나타날 수 있습니다. ‘압력이 높다’라는 한 지점의 값보다 진행
+                방향의 압력 변화가 중요합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-11"
+          aria-labelledby="slide-11-title"
+        >
+          <p class="section-kicker">
+            Source slide 11 · Inside and outside the layer
+          </p>
+          <h2 class="section-title" id="slide-11-title">
+            점성계수는 같아도 속도 구배의 크기가 다릅니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-11.jpg"
+                alt="Chapter 7 Part 1 슬라이드 11: 점성계수는 같아도 속도 구배의 크기가 다릅니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 11/29</span>
+              <span>Part 1 · 00:34:56–00:37:56</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>경계층 안: 강한 속도 구배</h3>
+              <span class="formula">τ<sub>xy</sub> ≈ μ ∂u/∂y</span>
+              <p>
+                No-slip condition(점착조건)의 u = 0에서 바깥 유속까지 짧은 거리
+                안에 변하므로 벽 수직방향 속도 구배가 큽니다. μ가 작은 유체라도
+                μ∂u/∂y를 무시하기 어려운 이유입니다. 그림의 유체 요소는 서로
+                다른 속도 때문에 변형됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>경계층 밖: 점성 효과를 작은 항으로 취급합니다</h3>
+              <p>
+                Inviscid approximation(비점성 근사)은 실제 μ = 0이라는 뜻이
+                아닙니다. 바깥쪽에서는 속도 구배와 그에 따른 점성력의 영향이
+                작아, 관성·압력을 중심으로 해석할 수 있다는 뜻입니다. 흐름의
+                층류·난류 여부와 이 근사를 혼동하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-12"
+          aria-labelledby="slide-12-title"
+        >
+          <p class="section-kicker">
+            Source slide 12 · Momentum control volume
+          </p>
+          <h2 class="section-title" id="slide-12-title">
+            속도 결손으로 평판 항력을 구할 준비
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-12.jpg"
+                alt="Chapter 7 Part 1 슬라이드 12: 속도 결손으로 평판 항력을 구할 준비"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 12/29</span>
+              <span>Part 1 · 00:37:56–00:40:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>설정: 균일한 외부 유속과 평판</h3>
+              <p>
+                Steady(정상), incompressible(비압축성) 유동이 폭 b의 평판을 따라
+                흐르며, 외부 유속 U는 일정하다고 둡니다. 따라서 외부 압력구배는
+                0입니다. 벽 전단응력 τ<sub>w</sub>(x)가 유체를 느리게 하여
+                속도분포 u(x,y)와 경계층 두께 δ(x)가 하류로 발달합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>검사체적을 택하면 미지의 힘을 유속으로 바꿀 수 있습니다</h3>
+              <p>
+                입구의 균일한 유속과 출구의 속도분포를 비교하여 momentum
+                flux(운동량 유량)의 차이를 구합니다. 압력 작용이 상쇄되는
+                조건에서는 그 차이가 평판이 유체에 가한 힘이며, 반작용이 평판의
+                friction drag(마찰 항력)입니다. 다음 페이지는 이 수지를 식으로
+                전개합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-13"
+          aria-labelledby="slide-13-title"
+        >
+          <p class="section-kicker">
+            Source slide 13 · Drag from momentum deficit
+          </p>
+          <h2 class="section-title" id="slide-13-title">
+            항력은 빠져나간 운동량의 결손과 같습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-13.jpg"
+                alt="Chapter 7 Part 1 슬라이드 13: 항력은 빠져나간 운동량의 결손과 같습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 13/29</span>
+              <span>Part 1 · 00:40:40–00:46:44</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>상부 경계를 유선으로 잡은 질량 수지</h3>
+              <span class="formula"
+                >ρbUh = ρb∫₀<sup>δ</sup> u(y) dy → Uh = ∫₀<sup>δ</sup> u(y)
+                dy</span
+              >
+              <p>
+                상부 경계 2는 streamline(유선)이므로 정상 유동에서 이를
+                가로지르는 질량 유량이 없습니다. 아래 경계 4는 불투과성
+                평판입니다. 따라서 질량은 입구 1로 들어와 출구 3으로 나갑니다.
+                출구의 속도 결손 때문에 같은 유량을 담는 출구 높이 δ는 입구 높이
+                h보다 큽니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>유체에 작용하는 힘을 먼저 구합니다</h3>
+              <span class="formula"
+                >F<sub>x</sub> = ρb[∫₀<sup>δ</sup> u² dy − U²h]</span
+              ><span class="formula"
+                >F<sub>x</sub> = ρb∫₀<sup>δ</sup> [u² − Uu]dy = −ρb∫₀<sup
+                  >δ</sup
+                >
+                u(U − u)dy</span
+              >
+              <p>
+                평판은 유체에 왼쪽 방향의 전단력을 가하므로 F<sub>x</sub> &lt;
+                0입니다. 입구의 운동량 유량은 ρbU²h, 출구는 ρb∫u²dy입니다. 질량
+                수지 Uh = ∫u dy를 대입하면 두 항을 하나의 적분으로 묶을 수
+                있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>평판이 받는 항력은 반작용입니다</h3>
+              <span class="formula"
+                >D = −F<sub>x</sub> = ρb∫₀<sup>δ</sup> u(U − u)dy</span
+              >
+              <p>
+                Drag(항력)는 유동과 같은 +x 방향으로 평판에 작용합니다.
+                ρbu(U−u)dy의 단위는 N이며, u가 U보다 작을수록 운동량 결손이
+                생깁니다. 힘의 대상이 유체인지 평판인지 먼저 구분하면 마이너스
+                부호를 놓치지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-14"
+          aria-labelledby="slide-14-title"
+        >
+          <p class="section-kicker">Source slide 14 · Momentum thickness</p>
+          <h2 class="section-title" id="slide-14-title">
+            θ로 속도분포의 운동량 결손을 압축하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-14.jpg"
+                alt="Chapter 7 Part 1 슬라이드 14: θ로 속도분포의 운동량 결손을 압축하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 14/29</span>
+              <span>Part 1 · 00:46:44–00:50:02</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Momentum thickness(운동량 두께)의 정의</h3>
+              <span class="formula">θ = ∫₀<sup>δ</sup> (u/U)(1 − u/U)dy</span
+              ><span class="formula">D(x) = ρbU²θ(x)</span>
+              <p>
+                θ는 실제 경계층의 기하학적 끝 높이가 아니라, 속도분포의 운동량
+                결손을 길이 하나로 표현한 값입니다. 분포 u(y)를 알고 있으면
+                적분으로 θ를, 이어서 앞전부터 x까지 누적된 항력을 얻습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>국소 전단응력과 누적 항력의 연결</h3>
+              <span class="formula">D(x) = b∫₀ˣ τ<sub>w</sub>(ξ)dξ</span
+              ><span class="formula">τ<sub>w</sub>(x) = ρU² dθ/dx</span>
+              <p>
+                첫 식을 x로 미분하면 dD/dx = bτ<sub>w</sub>입니다. U와 ρ가
+                일정한 두 번째 항력 표현을 미분하면 dD/dx = ρbU²dθ/dx이므로 두
+                식을 같게 놓습니다. 따라서 θ의 하류 방향 증가율이 해당 위치의 벽
+                전단응력을 나타냅니다. 외부 유속 U가 x에 따라 변하면 추가 항이
+                필요합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-15"
+          aria-labelledby="slide-15-title"
+        >
+          <p class="section-kicker">Source slide 15 · Displacement thickness</p>
+          <h2 class="section-title" id="slide-15-title">
+            δ*는 질량유량 결손을 나타냅니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-15.jpg"
+                alt="Chapter 7 Part 1 슬라이드 15: δ*는 질량유량 결손을 나타냅니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 15/29</span>
+              <span>Part 1 · 00:50:02–00:53:32</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Displacement thickness(배제 두께)</h3>
+              <span class="formula">δ* = ∫₀<sup>δ</sup> (1 − u/U)dy</span
+              ><span class="formula">Uδ* = ∫₀<sup>δ</sup> (U − u)dy</span>
+              <p>
+                실제 경계층의 유량은 같은 높이에 균일한 U가 흐를 때보다
+                작습니다. 이 결손과 같은 양을 없애도록 벽을 δ*만큼 바깥으로 밀어
+                놓았다고 생각한 길이입니다. 유체가 사라지는 것이 아니라 외부
+                유선이 밀려나는 효과를 표현합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>δ, δ*, θ는 서로 다른 질문에 답합니다</h3>
+              <p>
+                δ는 u ≈ 0.99U가 되는 높이, δ*는 체적유량의 결손, θ는 운동량의
+                결손을 나타냅니다. θ의 적분에는 u/U가 한 번 더 곱해집니다.
+                따라서 같은 속도분포에서 구한 길이들이어도 서로 바꿔 쓰면 안
+                됩니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-15">
+              <h3>배제 두께의 기호</h3>
+              <p>
+                PDF 첫 줄에는 displacement thickness θ라고 쓰여 있으나, 영상의
+                필기에서는 δ*로 바꾸어 표시합니다. 정의식과 앞 페이지를 함께
+                대조하면 배제 두께는 δ*, 운동량 두께는 θ입니다. 본문은 이 두
+                기호를 구별하여 사용합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 14–15쪽 정의식 및 Part 1 00:51:40의 화면
+                  필기</span
+                >
+              </div>
+            </div>
+            <div class="callout">
+              <h3>상부 유선의 이동을 질량 수지로 확인하기</h3>
+              <span class="formula"
+                >Uh = ∫₀<sup>δ</sup> u dy = U(δ − δ*) → δ* = δ − h</span
+              >
+              <p>
+                13쪽의 검사체적에서 동일한 유선이 입구 높이 h와 출구 높이 δ를
+                연결합니다. 두 높이의 차이가 배제 두께라는 관계로 그림의 ‘유선이
+                바깥으로 밀림’을 이해할 수 있습니다. 적분 상한을 무한대로 쓰는
+                정의에서는 외부에서 u/U가 1로 수렴하므로 결손 적분이 유한하게
+                남습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 13쪽 질량 수지와 배제 두께 정의의 직접
+                  결합</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-16"
+          aria-labelledby="slide-16-title"
+        >
+          <p class="section-kicker">Source slide 16 · Thin-layer assumptions</p>
+          <h2 class="section-title" id="slide-16-title">
+            얇은 경계층에서는 변화의 길이척도가 다릅니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-16.jpg"
+                alt="Chapter 7 Part 1 슬라이드 16: 얇은 경계층에서는 변화의 길이척도가 다릅니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 16/29</span>
+              <span>Part 1 · 00:53:32–00:55:38</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Blasius 해를 적용하는 조건</h3>
+              <p>
+                Steady(정상), two-dimensional(2차원), incompressible(비압축성)인
+                뉴턴 유체의 평판 층류를 다룹니다. 물성은 일정하고, 중력·부력
+                효과는 무시합니다. 외부 유속 U는 일정하여 zero pressure
+                gradient(압력구배 0)입니다. 이 조건들이 다음의 유사해를 가능하게
+                합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>작은 수직속도와 큰 수직방향 변화</h3>
+              <span class="formula">δ ≪ x, v ≪ u, Re<sub>x</sub> ≫ 1</span>
+              <p>
+                유속이 벽 수직방향 y로는 짧은 거리 δ 안에서 크게 변하지만, 판을
+                따른 x 방향으로는 더 긴 거리에서 변합니다. 따라서 y 방향 점성
+                확산을 남기고 x 방향 점성 확산은 작은 항으로 취급합니다. v가
+                작다는 사실만으로 v∂u/∂y까지 지우면 안 됩니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-16">
+              <h3>2차원 유동과 미분방정식의 차수</h3>
+              <p>
+                첫 줄의 ‘2D ODE’에서 2D는 물리적 유동이 2차원이라는 조건입니다.
+                17쪽의 Prandtl 방정식은 편미분방정식(PDE)이고, 유사변환 뒤
+                19쪽에서 얻는 Blasius 방정식은 3계 비선형
+                상미분방정식(ODE)입니다. 2계 ODE라는 뜻으로 읽지 않습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 16–19쪽의 방정식과 Part 1 00:59:02–01:03:47의
+                  설명 대조</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-17"
+          aria-labelledby="slide-17-title"
+        >
+          <p class="section-kicker">Source slide 17 · Prandtl equations</p>
+          <h2 class="section-title" id="slide-17-title">
+            대류와 벽 수직방향 점성 확산을 남기기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-17.jpg"
+                alt="Chapter 7 Part 1 슬라이드 17: 대류와 벽 수직방향 점성 확산을 남기기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 17/29</span>
+              <span>Part 1 · 00:55:38–00:59:12</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>연속방정식은 그대로 만족해야 합니다</h3>
+              <span class="formula">∂u/∂x + ∂v/∂y = 0</span>
+              <p>
+                이 식은 2차원 비압축성 유동의 질량 보존입니다. 경계층이 하류로
+                자랄 때 유선은 바깥으로 이동하므로 벽 밖의 v를 전부 0으로 두지
+                않습니다. 고정된 불투과성 벽에서만 u = v = 0입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>압력구배가 0인 x 방향 운동량식</h3>
+              <span class="formula">u∂u/∂x + v∂u/∂y = ν∂²u/∂y²</span>
+              <p>
+                전체 Navier–Stokes 식에서 ν∂²u/∂x²는 수직방향 점성항보다 작고,
+                이 평판 조건의 dp/dx는 0입니다. 얇은 층의 y 방향 운동량 수지는
+                ∂p/∂y ≈ 0을 주어, 압력이 경계층 두께 방향으로 거의 같음을
+                나타냅니다. 강의도 중간 설명을 바로잡아 v∂u/∂y 항을 최종 식에
+                남깁니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>v가 작아도 대류항을 버릴 수 없는 이유</h3>
+              <span class="formula">연속식: v/δ ∼ U/x → v ∼ Uδ/x</span
+              ><span class="formula">v∂u/∂y ∼ (Uδ/x)(U/δ) = U²/x ∼ u∂u/∂x</span
+              ><span class="formula"
+                >U²/x ∼ νU/δ² → δ/x ∼ Re<sub>x</sub>⁻¹ᐟ²</span
+              >
+              <p>
+                작은 v에는 큰 y 방향 속도 구배가 곱해집니다. 두 대류항은 같은
+                크기 수준이므로 함께 남겨야 합니다. 마지막 균형은 두께가
+                Reynolds 수의 제곱근에 반비례하는 이유를 설명하며 계수 5까지
+                정해 주지는 않습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 17쪽 식의 크기 비교; MIT Marine Hydrodynamics
+                  Lecture 16의 boundary-layer scaling과 대조</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-18"
+          aria-labelledby="slide-18-title"
+        >
+          <p class="section-kicker">
+            Source slide 18 · Similarity transformation
+          </p>
+          <h2 class="section-title" id="slide-18-title">
+            서로 다른 x의 분포를 하나의 η로 겹치기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-18.jpg"
+                alt="Chapter 7 Part 1 슬라이드 18: 서로 다른 x의 분포를 하나의 η로 겹치기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 18/29</span>
+              <span>Part 1 · 00:59:12–01:01:46</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Similarity variable(유사변수)와 Stream function(유선함수)</h3>
+              <span class="formula">η = y√[U/(νx)], ψ = √(νUx) f(η)</span>
+              <p>
+                δ ∼ √(νx/U)이므로 y를 이 두께 척도로 나누면 η가 됩니다. x가
+                달라도 무차원 속도분포가 같은 f′(η)로 표현되는 것이
+                similarity(유사성)입니다. f와 η는 무차원, ψ의 단위는 m²/s입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>유선함수에서 두 속도 성분을 얻습니다</h3>
+              <span class="formula">u = ∂ψ/∂y = Uf′(η)</span
+              ><span class="formula">v = −∂ψ/∂x = ½√(νU/x)[ηf′(η) − f(η)]</span>
+              <p>
+                프라임은 η에 대한 미분입니다. ψ를 사용하면 ∂u/∂x + ∂v/∂y = 0이
+                혼합 편미분의 상쇄로 자동 만족됩니다. u/U가 f 자체가 아니라
+                f′라는 점이 다음 표를 읽는 핵심입니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>생략된 연쇄법칙을 전개하기</h3>
+              <span class="formula">∂η/∂y = √[U/(νx)], ∂η/∂x = −η/(2x)</span
+              ><span class="formula"
+                >∂ψ/∂x = ½√(νU/x)f + √(νUx)f′[−η/(2x)]</span
+              >
+              <p>
+                u는 ψ의 앞 계수와 ∂η/∂y를 곱하면 U가 됩니다. v는 √x의 미분과
+                f(η(x,y))의 미분을 모두 계산한 뒤 전체에 마이너스를 붙입니다.
+                η도 x에 의존한다는 사실을 빠뜨리지 않습니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 18쪽 유사변환식의 연쇄법칙 전개</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-19"
+          aria-labelledby="slide-19-title"
+        >
+          <p class="section-kicker">Source slide 19 · Blasius equation</p>
+          <h2 class="section-title" id="slide-19-title">
+            PDE를 3계 비선형 ODE로 바꾸기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-19.jpg"
+                alt="Chapter 7 Part 1 슬라이드 19: PDE를 3계 비선형 ODE로 바꾸기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 19/29</span>
+              <span>Part 1 · 01:01:46–01:04:04</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Blasius equation(블라지우스 방정식)</h3>
+              <span class="formula">2f‴ + ff″ = 0</span>
+              <p>
+                18쪽의 u와 v를 Prandtl 운동량식에 대입하면 x, y를 별도로
+                미분하던 문제가 η 하나에 대한 상미분 문제로 바뀝니다. 유동이
+                층류라는 조건 아래 얻은 결과로, 난류 속도분포에 이 ODE를 그대로
+                적용하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>세 경계조건의 물리적 뜻</h3>
+              <span class="formula">f(0) = 0, f′(0) = 0, f′(∞) = 1</span>
+              <p>
+                벽에서 v = 0은 f(0) = 0, 점착조건 u = 0은 f′(0) = 0을 줍니다.
+                경계층 바깥에서 u → U이므로 f′ → 1입니다. 3계 식이므로 이 세
+                조건으로 해를 정합니다. 바깥 유속이 0으로 가는 조건이 아닙니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Shooting method(사격법)의 역할</h3>
+              <p>
+                벽에서의 미지 기울기 f″(0)를 가정하여 ODE를 적분하고, 멀리서
+                f′가 1에 도달하도록 그 가정을 조정합니다. 강의의 ‘해’는 이
+                경계값 문제를 수치적으로 푼 결과이며, 간단한 초등함수 식으로
+                닫힌 해를 얻었다는 뜻은 아닙니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>대입 과정에서 상쇄되는 항</h3>
+              <span class="formula">u∂u/∂x = −[U²/(2x)]ηf′f″</span
+              ><span class="formula">v∂u/∂y = [U²/(2x)](ηf′ − f)f″</span
+              ><span class="formula">ν∂²u/∂y² = (U²/x)f‴</span>
+              <p>
+                왼쪽 두 항의 ηf′f″가 상쇄되어 −ff″/2 = f‴가 됩니다. 따라서 2f‴ +
+                ff″ = 0입니다. 유사변수에 √2 등을 포함하는 다른 관례에서는
+                계수가 달라질 수 있으므로 η 정의와 ODE를 한 묶음으로 사용합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 18–19쪽 속도식을 Prandtl 운동량식에 직접
+                  대입</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-20"
+          aria-labelledby="slide-20-title"
+        >
+          <p class="section-kicker">Source slide 20 · Velocity-profile table</p>
+          <h2 class="section-title" id="slide-20-title">
+            표에서 읽는 값은 f가 아니라 f′입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-20.jpg"
+                alt="Chapter 7 Part 1 슬라이드 20: 표에서 읽는 값은 f가 아니라 f′입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 20/29</span>
+              <span>Part 1 · 01:04:04–01:05:38</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>층류 해와 난류 근사를 비교합니다</h3>
+              <p>
+                그래프 가로축은 u/U, 세로축은 y/δ입니다. 같은 y/δ에서 난류
+                분포는 층류 분포보다 u/U가 큰, 더 꽉 찬 형태를 보입니다. 1/7승
+                곡선은 난류의 근사이며 Blasius 해는 층류에 해당합니다. 축을
+                바꾸어 상상할 때도 ‘어느 높이에서 어느 속도인가’를 먼저
+                읽습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>99% 두께를 유사변수로 찾기</h3>
+              <span class="formula"
+                >u/U = f′(η), f′(η₉₉) = 0.99, η₉₉ ≈ 4.91</span
+              ><span class="formula">δ₉₉ ≈ 4.91√(νx/U) ≈ 5√(νx/U)</span>
+              <p>
+                표에서 η = 4.8일 때 약 0.98779, η = 5일 때 약 0.99155입니다.
+                따라서 99%에 정확히 해당하는 값은 그 사이이며, 강의는 간단한
+                계산을 위해 η ≈ 5를 사용합니다. 뒤의 계수 5는 반올림한 두께
+                근사입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-21"
+          aria-labelledby="slide-21-title"
+        >
+          <p class="section-kicker">
+            Source slide 21 · Laminar flat-plate results
+          </p>
+          <h2 class="section-title" id="slide-21-title">
+            국소 마찰과 판 전체 항력을 구별하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-21.jpg"
+                alt="Chapter 7 Part 1 슬라이드 21: 국소 마찰과 판 전체 항력을 구별하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 21/29</span>
+              <span>Part 1 · 01:05:38–01:10:08</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Blasius 해에서 얻는 세 두께</h3>
+              <span class="formula"
+                >δ/x ≈ 5/√Re<sub>x</sub>, δ*/x ≈ 1.721/√Re<sub>x</sub></span
+              ><span class="formula"
+                >θ/x ≈ 0.664/√Re<sub>x</sub>, H = δ*/θ ≈ 2.59</span
+              >
+              <p>
+                U와 ν가 일정하면 δ, δ*, θ는 모두 √x에 비례합니다. H는 shape
+                factor(형상계수)로, 두께들의 비를 통해 속도분포의 형태를
+                비교합니다. H가 커지는 경향은 박리 가능성을 살필 단서이지만,
+                2.59 자체를 보편적인 박리 임계값으로 쓰지는 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Local skin-friction coefficient(국소 표면마찰계수)</h3>
+              <span class="formula"
+                >τ<sub>w</sub> = μ(∂u/∂y)|₀ = μU√[U/(νx)] f″(0)</span
+              ><span class="formula"
+                >c<sub>f</sub>(x) = τ<sub>w</sub>/(½ρU²) ≈ 0.664/√Re<sub
+                  >x</sub
+                ></span
+              >
+              <p>
+                f″(0) ≈ 0.332인 수치해를 사용합니다. c<sub>f</sub>는 특정
+                x에서의 전단응력을 동압으로 나눈 계수이며, 벽 전단응력은 x가
+                커질수록 감소합니다. x = 0 바로 근처의 발산은 이상화된 얇은
+                경계층 해의 앞전 한계입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Drag coefficient(전체 항력계수)</h3>
+              <span class="formula"
+                >C<sub>D</sub> = D/(½ρU²bL) = (1/L)∫₀ᴸ c<sub>f</sub>(x)dx</span
+              ><span class="formula"
+                >C<sub>D</sub> ≈ 1.328/√Re<sub>L</sub> = 2c<sub>f</sub>(L)</span
+              >
+              <p>
+                전체 항력은 앞전부터 L까지 국소 전단력을 적분한 값입니다.
+                c<sub>f</sub>(x) ∝ x⁻¹ᐟ²이므로 길이 평균은 끝점 값의 두
+                배입니다. 여기의 기준면적 bL은 평판 한 면이며, 같은 조건의 양면
+                항력은 두 면을 합합니다. 이 C<sub>D</sub>를 관의 Darcy
+                마찰계수와 혼동하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-22"
+          aria-labelledby="slide-22-title"
+        >
+          <p class="section-kicker">Source slide 22 · Turbulent correlations</p>
+          <h2 class="section-title" id="slide-22-title">
+            난류 평판의 경험식과 적용 범위
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-22.jpg"
+                alt="Chapter 7 Part 1 슬라이드 22: 난류 평판의 경험식과 적용 범위"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 22/29</span>
+              <span>Part 1 · 01:10:08–01:14:12</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1/7승 속도분포와 두께</h3>
+              <span class="formula"
+                >ū/U ≈ (y/δ)¹ᐟ⁷, δ/x ≈ 0.16/Re<sub>x</sub><sup>1/7</sup></span
+              ><span class="formula">δ* ≈ δ/8, θ ≈ 7δ/72, H ≈ 1.3</span>
+              <p>
+                시간평균속도 ū를 사용합니다. 경계층의 외부 영역을 나타내는
+                간단한 근사로, 층류보다 꽉 찬 속도분포를 표현합니다. 난류 혼합은
+                벽 가까이 운동량을 공급하므로 역압력구배에 대한 저항이 커질 수
+                있지만, 마찰 항력도 커질 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>국소계수와 길이 평균계수</h3>
+              <span class="formula"
+                >c<sub>f</sub>(x) ≈ 0.027/Re<sub>x</sub><sup>1/7</sup></span
+              ><span class="formula"
+                >C<sub>D</sub>(L) ≈ 0.031/Re<sub>L</sub><sup>1/7</sup></span
+              >
+              <p>
+                앞전부터 난류인 매끈한 평판의 압력구배 0 조건에 쓰는
+                경험식입니다. 원자료 C<sub>D</sub>의 Re<sub>x</sub>는 앞전부터
+                x까지의 누적 구간을 뜻하는 것으로 읽고, 길이 L인 판 전체를
+                계산할 때는 Re<sub>L</sub>을 넣습니다. 층류 구간이 남아 있는
+                전이 경계층을 전 구간 난류로 취급하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>슬라이드에 제시된 로그형 근사</h3>
+              <span class="formula"
+                >c<sub>f</sub>(x) ≈ 0.455/[ln(0.06Re<sub>x</sub>)]²</span
+              ><span class="formula"
+                >C<sub>D</sub>(L) ≈ 0.523/[ln(0.06Re<sub>L</sub>)]²</span
+              >
+              <p>
+                ln은 natural logarithm(자연로그)입니다. 거듭제곱 상관식과 별도의
+                근사이므로 계수·지수만 서로 섞어 쓰지 않습니다. 오른쪽
+                도표에서는 층류, 전이, 매끈한 면, 거친 면의 곡선을 구별하고 해당
+                유동 조건에 맞는 곡선을 읽습니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>두께 적분과 벽 근처 한계 확인하기</h3>
+              <span class="formula">δ*/δ = ∫₀¹(1 − s¹ᐟ⁷)ds = 1/8</span
+              ><span class="formula">θ/δ = ∫₀¹(s¹ᐟ⁷ − s²ᐟ⁷)ds = 7/72</span>
+              <p>
+                따라서 H = 9/7 ≈ 1.29가 됩니다. 그러나 이 거듭제곱식을 y = 0까지
+                미분하면 기울기가 발산합니다. 실제 벽 전단응력을 이 분포의 벽
+                기울기로 직접 계산하지 않고, 위의 마찰 상관식이나 다음 페이지의
+                벽 근처 모델을 사용합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 22쪽 1/7승 분포의 직접 적분·미분; s = y/δ</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-23"
+          aria-labelledby="slide-23-title"
+        >
+          <p class="section-kicker">Source slide 23 · Law of the wall</p>
+          <h2 class="section-title" id="slide-23-title">
+            벽 가까이에서는 점성 아층과 로그영역을 나눕니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-23.jpg"
+                alt="Chapter 7 Part 1 슬라이드 23: 벽 가까이에서는 점성 아층과 로그영역을 나눕니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 23/29</span>
+              <span>Part 1 · 01:14:12–01:16:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Wall units(벽 단위)</h3>
+              <span class="formula"
+                >u* = √(τ<sub>w</sub>/ρ), u⁺ = ū/u*, y⁺ = yu*/ν</span
+              >
+              <p>
+                Friction velocity(마찰속도) u*는 벽 전단응력을 속도 단위로
+                나타낸 척도입니다. y⁺는 벽으로부터의 거리를 점성과 전단응력의
+                척도로 무차원화합니다. u*는 유체의 평균 이동속도 자체가
+                아닙니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Viscous sublayer(점성 아층)</h3>
+              <span class="formula">u⁺ ≈ y⁺</span>
+              <p>
+                벽 바로 근처에서는 분자 점성 전단이 지배적이므로 속도는 벽
+                거리와 거의 선형 관계를 갖습니다. 강의 그래프의 가로축은 로그
+                눈금이므로 이 식이 종이 위에서 굽어 보일 수 있습니다. 함수의
+                선형성과 그래프 축의 눈금을 구별합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Logarithmic region(로그영역)</h3>
+              <span class="formula">u⁺ ≈ (1/κ)ln y⁺ + B, κ ≈ 0.41, B ≈ 5</span>
+              <p>
+                중첩영역에서는 로그형 근사를 사용합니다. 1/κ ≈ 2.44이며 자료에
+                따라 약 2.5로 표시합니다. 외부 평판 경계층과 관·채널의 벽 가까운
+                거동은 닮았지만, 바깥 경계조건까지 같지는 않습니다. 한 식을
+                벽부터 경계층 끝까지 무조건 연장하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-24"
+          aria-labelledby="slide-24-title"
+        >
+          <p class="section-kicker">Source slide 24 · Hydrofoil example</p>
+          <h2 class="section-title" id="slide-24-title">
+            수중익 양면의 마찰 항력을 계산하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-24.jpg"
+                alt="Chapter 7 Part 1 슬라이드 24: 수중익 양면의 마찰 항력을 계산하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 24/29</span>
+              <span>Part 1 · 01:16:40–01:18:56</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>주어진 값과 모델</h3>
+              <span class="formula">L = 1.2 ft, b = 6 ft, U = 40 ft/s</span
+              ><span class="formula"
+                >ρ = 1.99 slug/ft³, ν = 0.000011 ft²/s</span
+              >
+              <p>
+                Hydrofoil(수중익)을 매끈한 평판으로 보고 경계층 끝 두께와 마찰
+                항력을 구합니다. 항력 계산은 문제에서 지정한 ‘앞전부터 난류’
+                조건을 사용합니다. 양면의 조건이 같다고 두며 양력이나 형상에
+                따른 압력 항력은 이 계산에 포함하지 않습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>1. 끝점 Reynolds 수와 두께</h3>
+              <span class="formula"
+                >Re<sub>L</sub> = UL/ν = (40 × 1.2)/0.000011 ≈ 4.36 × 10⁶</span
+              ><span class="formula"
+                >δ(L) ≈ 0.16L/Re<sub>L</sub><sup>1/7</sup> ≈ 0.0216 ft</span
+              >
+              <p>
+                끝점 x = L에 22쪽의 난류 상관식을 적용합니다. 동점성계수의 단위
+                ft²/s를 사용하므로 분자 UL과 차원이 상쇄되어 Re는 무차원이
+                됩니다. 끝점 Re가 큰 것과 앞전부터 전부 난류라는 가정은
+                구별합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 양면 항력</h3>
+              <span class="formula"
+                >C<sub>D</sub> ≈ 0.031/Re<sub>L</sub><sup>1/7</sup> ≈
+                0.00349</span
+              ><span class="formula"
+                >D = 2C<sub>D</sub>(½ρU²)bL ≈ 80.0 lbf</span
+              >
+              <p>
+                한 면의 기준면적은 bL = 7.2 ft², 동압은 ½ρU² = 1,592
+                lbf/ft²입니다. 한 면의 항력은 약 40 lbf이고 두 면을 합해 약 80
+                lbf입니다. 처음부터 면적을 2bL로 잡았다면 앞의 2를 다시 곱하지
+                않습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-24">
+              <h3>점성계수 대입의 0 하나를 확인하기</h3>
+              <p>
+                문제의 ν는 0.000011 ft²/s인데 풀이 중 Re<sub>L</sub>의 분모에는
+                0.00011로 인쇄되어 있습니다. 문제에 주어진 값을 대입해야 표시된
+                Re<sub>L</sub> ≈ 4.36 × 10⁶ 및 δ ≈ 0.0216 ft와 일치하므로
+                대입식의 오기로 판단됩니다. 본문은 문제의 물성값으로
+                계산했습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 24쪽 문제·풀이 수치와 UL/ν의 직접 검산</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-25"
+          aria-labelledby="slide-25-title"
+        >
+          <p class="section-kicker">
+            Source slide 25 · Nonzero pressure gradient
+          </p>
+          <h2 class="section-title" id="slide-25-title">
+            바깥 압력장이 경계층 운동량식에 들어옵니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-25.jpg"
+                alt="Chapter 7 Part 1 슬라이드 25: 바깥 압력장이 경계층 운동량식에 들어옵니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 25/29</span>
+              <span>Part 1 · 01:18:56–01:21:24</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>외부유동에서 압력과 속도를 연결하기</h3>
+              <span class="formula"
+                >p + ½ρU² = constant → dp/dx = −ρU dU/dx</span
+              >
+              <p>
+                외부의 비점성 유동에 Bernoulli 관계를 적용합니다. 얇은 경계층
+                안에서는 ∂p/∂y ≈ 0이므로 이 외부 압력이 두께 방향으로 거의
+                그대로 전달됩니다. 점성 효과가 강한 내부의 서로 다른 유선 전체에
+                같은 Bernoulli 상수를 적용하는 과정은 아닙니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>압력구배를 포함한 경계층 식</h3>
+              <span class="formula">∂u/∂x + ∂v/∂y = 0</span
+              ><span class="formula">u∂u/∂x + v∂u/∂y = U dU/dx + ν∂²u/∂y²</span>
+              <p>
+                대문자 U(x)는 외부 유속, 소문자 u(x,y)는 경계층 안의 속도입니다.
+                −(1/ρ)dp/dx를 U dU/dx로 바꾸었으므로 압력력이 가속 또는 감속을
+                만드는 효과가 오른쪽에 남습니다. U가 일정하면 17쪽의 압력구배 0
+                식으로 돌아갑니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-26"
+          aria-labelledby="slide-26-title"
+        >
+          <p class="section-kicker">
+            Source slide 26 · Wall curvature and pressure
+          </p>
+          <h2 class="section-title" id="slide-26-title">
+            압력구배의 부호로 가속과 감속을 판단하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-26.jpg"
+                alt="Chapter 7 Part 1 슬라이드 26: 압력구배의 부호로 가속과 감속을 판단하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 26/29</span>
+              <span>Part 1 · 01:21:24–01:24:44</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>벽에서의 곡률 관계</h3>
+              <span class="formula">ν(∂²u/∂y²)|₀ = −U dU/dx = (1/ρ)dp/dx</span>
+              <p>
+                고정된 불투과성 벽의 u = v = 0을 25쪽 운동량식에 넣으면 왼쪽 두
+                대류항이 사라집니다. 여기서 0이 되는 것은 벽에서의 속도이지 모든
+                속도 미분이 아닙니다. 벽의 속도분포 곡률은 압력구배와 같은
+                부호를 갖습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Favorable pressure gradient(순압력구배)</h3>
+              <span class="formula"
+                >dp/dx &lt; 0 → dU/dx &gt; 0 → (∂²u/∂y²)|₀ &lt; 0</span
+              >
+              <p>
+                하류 압력이 낮아 압력력이 유동 방향으로 작용하고 외부 유동이
+                가속됩니다. 벽 가까운 유체가 앞으로 흐르는 데 유리한 조건입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Adverse pressure gradient(역압력구배)</h3>
+              <span class="formula"
+                >dp/dx &gt; 0 → dU/dx &lt; 0 → (∂²u/∂y²)|₀ &gt; 0</span
+              >
+              <p>
+                하류 압력이 높아 압력력이 흐름을 방해하고 외부 유동이
+                감속됩니다. 벽 근처의 작은 운동량과 결합하면 속도분포가 변하고
+                박리가 쉬워집니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-26">
+              <h3>역압력구배 설명의 문구 대조</h3>
+              <p>
+                원자료에는 순압력구배와 역압력구배 아래 모두 ‘Flow momentum
+                increases’라고 쓰여 있습니다. 그러나 역압력구배의 dU/dx &lt; 0
+                및 외부 Bernoulli 관계와 일치하는 설명은 감속입니다. 같은 문구가
+                반복된 편집상의 실수로 판단되며, 본문은 식과 일관된 감속으로
+                설명합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 25–26쪽의 dp/dx = −ρU dU/dx, 27쪽 운동량 손실
+                  설명 및 MIT Lecture 16 대조</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-27"
+          aria-labelledby="slide-27-title"
+        >
+          <p class="section-kicker">Source slide 27 · Separation mechanism</p>
+          <h2 class="section-title" id="slide-27-title">
+            벽 근처의 느린 유체가 압력 상승을 견디지 못할 때
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-27.jpg"
+                alt="Chapter 7 Part 1 슬라이드 27: 벽 근처의 느린 유체가 압력 상승을 견디지 못할 때"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 27/29</span>
+              <span>Part 1 · 01:24:44–01:26:26</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Adverse pressure gradient와 운동량 손실</h3>
+              <p>
+                벽의 마찰로 이미 느려진 유체가 더 높은 압력을 향해 진행하면
+                운동량을 더 잃습니다. 충분히 불리한 압력 변화 아래에서는 벽
+                가까운 흐름이 정체하고, 더 진행하면 역류가 나타납니다. 물체 뒤에
+                넓은 후류가 생기는 원리를 이 벽 근처의 변화로 설명할 수
+                있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>순압력구배와 비교하기</h3>
+              <p>
+                순압력구배는 유체의 전진을 도와 압력 상승 때문에 생기는 박리를
+                억제합니다. 유동 방향으로 p가 증가하는지 감소하는지와, 벽 가까운
+                속도가 어떻게 변하는지를 함께 판단합니다. 단순히 Re가 높다는
+                이유만으로 물체 전체에서 박리가 없다고 결론짓지 않습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-27">
+              <h3>‘박리가 일어나지 않는다’의 조건</h3>
+              <p>
+                여기서의 설명은 매끄러운 표면을 따르는 정상 2차원 경계층의
+                압력구배에 의한 박리를 대상으로 합니다. 이 범위를 벗어난
+                날카로운 모서리·비정상·3차원 유동까지 순압력구배만으로 모두
+                판정하는 일반 명제로 확대하지 않습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 27–28쪽이 전제한 평판 경계층 모델의 적용
+                  범위</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-28"
+          aria-labelledby="slide-28-title"
+        >
+          <p class="section-kicker">Source slide 28 · Separation profiles</p>
+          <h2 class="section-title" id="slide-28-title">
+            변곡점과 박리점을 서로 구별하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-28.jpg"
+                alt="Chapter 7 Part 1 슬라이드 28: 변곡점과 박리점을 서로 구별하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 28/29</span>
+              <span>Part 1 · 01:26:26–01:32:17</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>다섯 속도분포를 순서대로 읽습니다</h3>
+              <p>
+                (a) 순압력구배에서는 벽에서의 곡률이 음수입니다. (b) 압력구배
+                0에서는 벽에서 곡률이 0인 Blasius 형태를 봅니다. (c) 약한
+                역압력구배에서는 벽 근처 곡률이 양수로 바뀌지만 유동은 여전히
+                붙어 있습니다. (d) 임계 상태에서는 벽 기울기가 0이고, (e) 그
+                뒤에는 벽 바로 바깥에 역류가 나타납니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Incipient separation(박리 시작)의 조건</h3>
+              <span class="formula">τ<sub>w</sub> = μ(∂u/∂y)|₀ = 0</span>
+              <p>
+                정상 2차원 경계층의 박리 시작은 벽 전단응력, 즉 벽에서의 1차
+                속도 기울기가 0인 상태로 판단합니다. 이후 벽 근처 u &lt; 0인
+                backflow(역류)가 나타나면 벽 기울기도 음수가 될 수 있습니다.
+                고정된 벽 자체의 속도는 여전히 0입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Point of inflection(변곡점, PI)</h3>
+              <span class="formula">(∂²u/∂y²)_PI = 0</span>
+              <p>
+                PI는 곡률이 부호를 바꾸는 위치로 2차 미분에 관한 조건입니다.
+                그림 (c)의 붙어 있는 역압력구배 분포에도 내부 변곡점이 있습니다.
+                따라서 ‘변곡점 존재’, ‘dp/dx &gt; 0’, ‘벽 전단응력 0’은 서로
+                같은 판정이 아닙니다. 시험에서는 1차 미분과 2차 미분 중 무엇을
+                묻는지 먼저 확인합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>왜 역압력구배 분포에 내부 변곡점이 생길까요?</h3>
+              <p>
+                이 그림의 매끄러운 부착 경계층에서는 벽의 곡률이 양수인 반면,
+                바깥 U로 접근할 때 양의 기울기가 줄어들어 곡률이 음수가 됩니다.
+                연속적인 곡률이 그 사이에서 부호를 바꾸므로 내부에 PI가
+                생깁니다. 약한 역압력구배도 이 조건을 만들 수 있으므로 PI만으로
+                박리를 선언하지 않습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 26쪽 벽 곡률식과 28쪽의 부착·박리 분포를 연결한
+                  설명</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-29"
+          aria-labelledby="slide-29-title"
+        >
+          <p class="section-kicker">Source slide 29 · Part 1 summary</p>
+          <h2 class="section-title" id="slide-29-title">
+            외부유동을 두께·마찰·압력구배로 정리하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture11/slide-29.jpg"
+                alt="Chapter 7 Part 1 슬라이드 29: 외부유동을 두께·마찰·압력구배로 정리하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 29/29</span>
+              <span>PDF 종합 정리</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>형상과 경계층 모델</h3>
+              <p>
+                높은 Re에서 점성 효과는 주로 얇은 경계층과 후류에 집중됩니다. 큰
+                박리가 없는 날씬한 물체에는 비점성 외부유동과 점성 경계층의
+                연결이 유용하지만, 큰 후류를 가진 둔한 물체에는 단순 연결만으로
+                힘을 예측하기 어렵습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>계산 순서와 물리적 판정</h3>
+              <p>
+                평판에서는 Re와 층류·난류 조건을 확인한 뒤 δ, δ*, θ를 구합니다.
+                국소 응력은 c<sub>f</sub>, 전체 마찰 항력은 C<sub>D</sub>로
+                연결하며 양면 여부를 확인합니다. 압력구배가 있으면 dp/dx와
+                dU/dx의 부호를 먼저 보고, 벽 기울기와 곡률을 구별하여 박리를
+                판단합니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <h3>이번 Part 1의 범위</h3>
+              <p>
+                이 페이지는 PDF의 종합 정리입니다. 제공된 Part 1 영상은 앞
+                페이지의 박리 설명 뒤 끝납니다. 여러 형상에 대한 경험적 항력
+                도표와 양력 계산은 뒤이어 배우는 내용이며, 이번 노트의 평판
+                마찰계수와 동일한 공식으로 취급하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="exam-english"
+          aria-labelledby="exam-title"
+        >
+          <p class="section-kicker">Exam English</p>
+          <h2 class="section-title" id="exam-title">
+            경계층의 가정과 박리 조건을 영어로 설명하기
+          </h2>
+          <div class="note-stack">
+            <div class="exam-card">
+              <h3>
+                Why does viscous–inviscid patching fail for a strongly separated
+                blunt-body flow?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>A broad separated
+                wake significantly changes the outer flow and pressure
+                distribution. Adding a thin attached boundary layer to a fixed
+                inviscid solution cannot represent that strong interaction.
+              </div>
+              <p style="margin-top: 12px">
+                6·9·10쪽 · Patching(해의 연결), separated wake(박리 후류), outer
+                flow(외부유동)의 관계를 설명합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Distinguish boundary-layer, displacement, and momentum
+                thickness.
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Boundary-layer
+                thickness usually marks u = 0.99U. Displacement thickness
+                measures the volume-flow deficit, while momentum thickness
+                measures the streamwise momentum deficit through integrals of
+                the velocity profile.
+              </div>
+              <p style="margin-top: 12px">
+                7·14·15쪽 · δ, δ*, θ의 정의를 먼저 구분한 뒤 각 적분식을
+                제시합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>How is flat-plate drag related to momentum thickness?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>For constant
+                external velocity and density, the control-volume momentum
+                balance gives D = rho b U squared times theta. Differentiation
+                with respect to x yields tau_w = rho U squared times dtheta/dx.
+              </div>
+              <p style="margin-top: 12px">
+                13–14쪽 · 유체에 작용하는 힘과 평판 항력의 부호가 반대임을
+                덧붙이면 유도 흐름이 분명해집니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Why must v times partial u/partial y remain in the
+                boundary-layer equation?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Although v is
+                small compared with u, the wall-normal velocity gradient is
+                large. Continuity gives v of order U delta/x, so both convective
+                terms are of order U squared/x.
+              </div>
+              <p style="margin-top: 12px">
+                17쪽 편집자 보강 · 작은 속도 하나만 보지 않고 곱 전체의 order of
+                magnitude(크기 수준)를 비교합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>State the Blasius equation and its boundary conditions.</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>With eta = y
+                sqrt(U/(nu x)), the equation is 2 f triple-prime + f f
+                double-prime = 0. The conditions are f(0) = 0, f-prime(0) = 0,
+                and f-prime(infinity) = 1.
+              </div>
+              <p style="margin-top: 12px">
+                18–19쪽 · No penetration(불투과), no slip(점착), matching to the
+                external velocity(바깥 유속과의 일치)를 각각 연결합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                How does the mean drag coefficient differ from the local
+                skin-friction coefficient?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The local
+                coefficient uses the wall shear at one position. The mean
+                coefficient uses the integrated drag over the plate. For the
+                stated laminar flat-plate model, C<sub>D</sub> =
+                1.328/sqrt(Re<sub>L</sub>) = 2 c<sub>f</sub>(L).
+              </div>
+              <p style="margin-top: 12px">
+                21쪽 · 같은 무차원 계수라도 local(국소)과 integrated or
+                mean(적분 또는 평균)을 구별합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Why is a separate near-wall model needed for the
+                one-seventh-power profile?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The
+                one-seventh-power profile has an unbounded derivative at the
+                wall. It approximates the outer mean profile and cannot directly
+                give finite wall shear there. Use a wall law or an empirical
+                skin-friction correlation.
+              </div>
+              <p style="margin-top: 12px">
+                22–23쪽 편집자 보강 · 속도분포 근사를 사용하는 영역과 벽
+                기울기의 한계를 설명합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                How do you calculate friction drag on both sides of the
+                hydrofoil?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Using the given
+                viscosity, Re<sub>L</sub> is about 4.36 million and C<sub
+                  >D</sub
+                >
+                is about 0.00349. Multiply C<sub>D</sub> by the dynamic
+                pressure, the area bL of one face, and two. The result is
+                approximately 80 lbf.
+              </div>
+              <p style="margin-top: 12px">
+                24쪽 · 문제에서 지정한 fully turbulent from the leading
+                edge(앞전부터 난류) 조건과 두 면의 면적을 명시합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>What is an adverse pressure gradient?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Pressure
+                increases in the downstream direction: dp/dx &gt; 0. The
+                inviscid external flow decelerates because dp/dx = -rho U dU/dx.
+                Low-momentum fluid near the wall is especially vulnerable to
+                separation.
+              </div>
+              <p style="margin-top: 12px">
+                25–27쪽 · Adverse(역방향·불리한)는 높은 압력 값 하나가 아니라
+                진행 방향의 압력 상승을 말합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Does an inflection point prove that the boundary layer has
+                separated?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>No. A weak
+                adverse-pressure-gradient profile can have an inflection point
+                and remain attached. In the steady two-dimensional model,
+                incipient separation is identified by zero wall shear, involving
+                the first rather than the second velocity derivative.
+              </div>
+              <p style="margin-top: 12px">
+                28쪽 · Inflection(변곡)은 2차 미분, incipient separation(박리
+                시작)은 벽의 1차 미분 조건입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="glossary"
+          aria-labelledby="glossary-title"
+        >
+          <p class="section-kicker">Core glossary</p>
+          <h2 class="section-title" id="glossary-title">
+            Lecture 11 핵심 용어집
+          </h2>
+          <div class="table-wrap">
+            <table class="term-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">
+                    English(한국어)
+                  </th>
+                  <th scope="col" style="text-transform: none">
+                    이 강의에서의 의미
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    external / unconfined flow · 외부 / 구속되지 않은 유동
+                  </td>
+                  <td>물체 주위의 넓은 공간으로 점성층이 자랄 수 있는 유동.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    slender / blunt body · 날씬한 / 둔한 물체
+                  </td>
+                  <td>유동 방향 형상과 큰 박리의 중요성을 비교하는 분류.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    viscous–inviscid patching · 점성·비점성 해 연결
+                  </td>
+                  <td>
+                    얇은 점성층의 해와 외부유동 해를 호환되는 조건으로 연결.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    wake / separation · 후류 / 박리
+                  </td>
+                  <td>
+                    물체 뒤의 영향을 받은 영역 / 벽을 따르던 유동이 떨어지는
+                    현상.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    leading / trailing edge · 앞전 / 뒷전
+                  </td>
+                  <td>유동이 먼저 만나는 끝 / 하류 끝. x는 앞전부터 측정.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    boundary-layer thickness · 경계층 두께
+                  </td>
+                  <td>δ 또는 δ₉₉, 국소속도가 바깥 U의 99%가 되는 높이.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    displacement thickness · 배제 두께
+                  </td>
+                  <td>δ*, 균일 유동과 비교한 체적유량 결손을 길이로 환산.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    momentum thickness · 운동량 두께
+                  </td>
+                  <td>θ, 속도분포의 운동량 결손을 길이로 환산.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">shape factor · 형상계수</td>
+                  <td>H = δ*/θ. 속도분포 형태를 비교하는 비율.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    similarity variable / stream function · 유사변수 / 유선함수
+                  </td>
+                  <td>η로 좌표를 묶고 ψ의 미분으로 u, v를 표현.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    Blasius equation / shooting method · 블라지우스 식 / 사격법
+                  </td>
+                  <td>
+                    평판 층류의 3계 비선형 ODE / 경계조건을 맞추는 수치 방법.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    local skin-friction coefficient · 국소 표면마찰계수
+                  </td>
+                  <td>
+                    c<sub>f</sub> = τ<sub>w</sub>/(½ρU²), 특정 위치의 벽
+                    전단응력을 무차원화.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    drag coefficient · 항력계수
+                  </td>
+                  <td>
+                    C<sub>D</sub> = D/(½ρU²A), 이 평판 예제는 한 면 A = bL.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    friction velocity / wall units · 마찰속도 / 벽 단위
+                  </td>
+                  <td>u* = √(τ<sub>w</sub>/ρ)로 u⁺, y⁺를 정의.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    favorable / adverse pressure gradient · 순 / 역압력구배
+                  </td>
+                  <td>하류로 압력이 감소 / 증가. 외부 유동은 가속 / 감속.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    point of inflection · 변곡점
+                  </td>
+                  <td>속도분포의 곡률이 부호를 바꾸며 ∂²u/∂y² = 0인 위치.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    incipient separation / backflow · 박리 시작 / 역류
+                  </td>
+                  <td>
+                    정상 2차원 모델의 τ<sub>w</sub> = 0 상태 / 벽 가까이의 반대
+                    방향 흐름.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    estimate / derive / distinguish · 추정하라 / 유도하라 /
+                    구별하라
+                  </td>
+                  <td>
+                    상관식·모델 사용 / 가정과 식 전개 / 정의·조건의 차이 설명.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="asr-log"
+          aria-labelledby="asr-title"
+        >
+          <p class="section-kicker">Transcript audit</p>
+          <h2 class="section-title" id="asr-title">
+            슬라이드·화면 필기와 대조한 전사
+          </h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">대표 구간</th>
+                  <th scope="col" style="text-transform: none">
+                    전사·자료의 표현
+                  </th>
+                  <th scope="col" style="text-transform: none">대조 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>00:00–00:16</td>
+                  <td>slither / no sleep / Episodal / invasid</td>
+                  <td>
+                    slender / no-slip / external / inviscid. 등가 transpiration
+                    속도와 실제 벽의 불투과 조건 구별.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:22–00:27</td>
+                  <td>Reynolds number square / two orders</td>
+                  <td>
+                    층류 식의 분모는 √Re<sub>x</sub>. 예제 물·공기 Re 비는 약
+                    15. 적용 범위는 8쪽 카드에서 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:40–00:53</td>
+                  <td>99% thickness / delta theta</td>
+                  <td>
+                    δ₉₉와 운동량 두께 θ를 구별. 배제 두께는 δ*이며 영상의 기호
+                    수정도 확인.
+                  </td>
+                </tr>
+                <tr>
+                  <td>00:53–01:04</td>
+                  <td>Prental / Blodges / string function</td>
+                  <td>
+                    Prandtl / Blasius / stream function. 두 대류항과 외부
+                    경계조건 f′ → 1을 유지.
+                  </td>
+                </tr>
+                <tr>
+                  <td>01:04–01:10</td>
+                  <td>η = 5 / shape factor 2.95</td>
+                  <td>
+                    η = 5는 99% 두께의 근사. H는 1.721/0.664 ≈ 2.59.
+                    c<sub>f</sub>와 C<sub>D</sub>의 정의 구분.
+                  </td>
+                </tr>
+                <tr>
+                  <td>01:10–01:19</td>
+                  <td>one-seventh / hydrofoil</td>
+                  <td>
+                    난류 상관식과 벽 법칙의 적용 영역, 예제 ν = 0.000011, 양면
+                    항력 80 lbf 검산.
+                  </td>
+                </tr>
+                <tr>
+                  <td>01:19–01:26</td>
+                  <td>adverse / momentum increases</td>
+                  <td>
+                    역압력구배에서는 dU/dx &lt; 0. 본문 식과 원자료 문구의
+                    대조를 별도 보강에 표시.
+                  </td>
+                </tr>
+                <tr>
+                  <td>01:26–01:32</td>
+                  <td>PI / zero slope / backflow</td>
+                  <td>
+                    2차 미분의 변곡점과 1차 미분의 박리 조건을 구별. 약한
+                    역압력구배는 아직 부착 상태.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="quiet-card">
+            <p>
+              영어 전사 전체 204구간을 PDF·문맥과 대조하여 95구간에 용어 교정
+              또는 검수 주석을 반영했습니다. 원본 구간의 시작·종료 시각은 모두
+              보존했습니다. 주제 전환 및 주요 유도·예제의 화면 필기를 표본
+              확인했으며, 전 구간의 축어 청취 검증을 뜻하지는 않습니다. [Review
+              note: …]는 편집자 주석으로 교수님의 발화가 아닙니다.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="sources"
+          aria-labelledby="sources-title"
+        >
+          <p class="section-kicker">Sources</p>
+          <h2 class="section-title" id="sources-title">사용한 강의 자료</h2>
+          <div class="card">
+            <h3>PDF와 영어 강의</h3>
+            <ul class="plain-list">
+              <li>
+                Chapter 7 · Flow Past Immersed Bodies, Part 1 · 29페이지.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture11_original.pdf"
+                  >원본 PDF</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture11_note.pdf"
+                  >가림막 제거 PDF</a
+                >
+              </li>
+              <li>
+                Week 11 Part 1 · 약 92분 18초.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture11/lecture.txt"
+                  >영어 스크립트 TXT</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture11/lecture.srt"
+                  >SRT 자막</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture11/lecture.json"
+                  >구간 JSON</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture11/slide-map.json"
+                  >슬라이드 대응표</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture11/corrections.json"
+                  >교정 이력</a
+                >
+              </li>
+              <li>
+                각 캡션은 Part 1 시작을 기준으로 한 대표 주제 구간입니다. 잠깐의
+                앞쪽 슬라이드 재방문은 모두 표시하지 않습니다. 29쪽은 영상에서
+                다루지 않은 PDF 종합 정리입니다.
+              </li>
+              <li>
+                시험 영어 문항은 본 강의 내용을 연습용 질문·답안으로 구성한
+                편집자 보강입니다. 별도 시험 출제나 복습 퀴즈의 원문을 뜻하지
+                않습니다.
+              </li>
+            </ul>
+          </div>
+          <div class="quiet-card">
+            <h3>방정식·수치 대조</h3>
+            <p>
+              <a href="https://web.mit.edu/13.021/demos/lectures/lecture16.pdf"
+                >MIT · 13.021 Marine Hydrodynamics · Lecture 16</a
+              >에서 경계층의 크기 비교, Blasius 계수 및 압력구배 관계를
+              확인했습니다. 강의 슬라이드의 적분·차원·예제 수치는 본문 식으로
+              직접 검산했습니다. 외부 자료와 추가 유도는 해당 편집자 보강에
+              구별하여 표시합니다.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="toc" aria-label="Lecture 11 목차">
+        <p class="toc__label">On this lecture</p>
+        <ol>
+          <li><a href="#overview">강의 개요</a></li>
+          <li><a href="#concept-map">개념 지도</a></li>
+          <li><a href="#concept-summary">핵심 개념 요약</a></li>
+          <li><a href="#slide-01">01 · 표지</a></li>
+          <li><a href="#slide-02">02 · 학습목표</a></li>
+          <li><a href="#slide-03">03 · 강의 구성</a></li>
+          <li><a href="#slide-04">04 · 외부유동의 특징</a></li>
+          <li><a href="#slide-05">05 · 공학적 응용</a></li>
+          <li><a href="#slide-06">06 · 날씬한 물체와 둔한 물체</a></li>
+          <li><a href="#slide-07">07 · 경계층 두께</a></li>
+          <li><a href="#slide-08">08 · 두께의 근사와 예제</a></li>
+          <li><a href="#slide-09">09 · 둔한 물체의 후류</a></li>
+          <li><a href="#slide-10">10 · 압력구배와 후류</a></li>
+          <li><a href="#slide-11">11 · 경계층 안과 밖</a></li>
+          <li><a href="#slide-12">12 · 운동량 적분의 설정</a></li>
+          <li><a href="#slide-13">13 · 운동량 결손과 항력</a></li>
+          <li><a href="#slide-14">14 · 운동량 두께</a></li>
+          <li><a href="#slide-15">15 · 배제 두께</a></li>
+          <li><a href="#slide-16">16 · 얇은 경계층 가정</a></li>
+          <li><a href="#slide-17">17 · Prandtl 방정식</a></li>
+          <li><a href="#slide-18">18 · 유사변환</a></li>
+          <li><a href="#slide-19">19 · Blasius 식과 경계조건</a></li>
+          <li><a href="#slide-20">20 · 속도분포와 수치표</a></li>
+          <li><a href="#slide-21">21 · 층류 두께와 항력계수</a></li>
+          <li><a href="#slide-22">22 · 난류 평판 상관식</a></li>
+          <li><a href="#slide-23">23 · 벽 법칙</a></li>
+          <li><a href="#slide-24">24 · 수중익 예제</a></li>
+          <li><a href="#slide-25">25 · 압력구배가 있는 경계층</a></li>
+          <li><a href="#slide-26">26 · 압력구배의 부호</a></li>
+          <li><a href="#slide-27">27 · 박리의 원리</a></li>
+          <li><a href="#slide-28">28 · 속도분포와 박리 조건</a></li>
+          <li><a href="#slide-29">29 · 종합 정리</a></li>
+          <li><a href="#exam-english">시험 영어</a></li>
+          <li><a href="#glossary">용어집</a></li>
+          <li><a href="#asr-log">스크립트 교정</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="wordmark">MC2102 Fluid Mechanics</span>
+        <span
+          >Lecture 11 · Flow Past Immersed Bodies · Part 1 · 날짜 미기재</span
+        >
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>

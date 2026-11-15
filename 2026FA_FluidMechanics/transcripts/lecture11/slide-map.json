@@ -1,0 +1,271 @@
+{
+  "lecture": 11,
+  "chapter": 7,
+  "part": 1,
+  "recording": "Week 11 Part 1",
+  "duration_seconds": 5537.866,
+  "range_basis": "Single-recording representative topic ranges, checked against ASR and sampled frames; not frame-exact screen boundaries. Earlier slides are revisited briefly. Slide 29 is a PDF-only summary.",
+  "slides": [
+    {
+      "slide": 1,
+      "topic": "Flow Past Immersed Bodies · Part 1",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 0,
+      "end_seconds": 48,
+      "range": "00:00:00–00:00:48"
+    },
+    {
+      "slide": 2,
+      "topic": "형상·경계층·힘을 함께 읽기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 48,
+      "end_seconds": 244,
+      "range": "00:00:48–00:04:04"
+    },
+    {
+      "slide": 3,
+      "topic": "관성·점성의 경쟁에서 박리까지",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 244,
+      "end_seconds": 392,
+      "range": "00:04:04–00:06:32"
+    },
+    {
+      "slide": 4,
+      "topic": "외부유동의 경계층은 바깥으로 성장할 수 있습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 392,
+      "end_seconds": 510,
+      "range": "00:06:32–00:08:30"
+    },
+    {
+      "slide": 5,
+      "topic": "표면의 압력과 전단응력이 물체의 힘이 됩니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 510,
+      "end_seconds": 652,
+      "range": "00:08:30–00:10:52"
+    },
+    {
+      "slide": 6,
+      "topic": "얇은 점성층과 바깥 유동을 연결하는 조건",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 652,
+      "end_seconds": 1042,
+      "range": "00:10:52–00:17:22"
+    },
+    {
+      "slide": 7,
+      "topic": "δ는 유속이 바깥 유속의 99%에 도달하는 높이입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 1042,
+      "end_seconds": 1314,
+      "range": "00:17:22–00:21:54"
+    },
+    {
+      "slide": 8,
+      "topic": "공기와 물에서 평판 경계층 두께 계산하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 1314,
+      "end_seconds": 1652,
+      "range": "00:21:54–00:27:32"
+    },
+    {
+      "slide": 9,
+      "topic": "큰 박리가 생기면 얇은 후류 가정이 깨집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 1652,
+      "end_seconds": 1840,
+      "range": "00:27:32–00:30:40"
+    },
+    {
+      "slide": 10,
+      "topic": "앞쪽에서는 가속되고 뒤쪽에서는 압력 상승을 만납니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 1840,
+      "end_seconds": 2096,
+      "range": "00:30:40–00:34:56"
+    },
+    {
+      "slide": 11,
+      "topic": "점성계수는 같아도 속도 구배의 크기가 다릅니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 2096,
+      "end_seconds": 2276,
+      "range": "00:34:56–00:37:56"
+    },
+    {
+      "slide": 12,
+      "topic": "속도 결손으로 평판 항력을 구할 준비",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 2276,
+      "end_seconds": 2440,
+      "range": "00:37:56–00:40:40"
+    },
+    {
+      "slide": 13,
+      "topic": "항력은 빠져나간 운동량의 결손과 같습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 2440,
+      "end_seconds": 2804,
+      "range": "00:40:40–00:46:44"
+    },
+    {
+      "slide": 14,
+      "topic": "θ로 속도분포의 운동량 결손을 압축하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 2804,
+      "end_seconds": 3002,
+      "range": "00:46:44–00:50:02"
+    },
+    {
+      "slide": 15,
+      "topic": "δ*는 질량유량 결손을 나타냅니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3002,
+      "end_seconds": 3212,
+      "range": "00:50:02–00:53:32"
+    },
+    {
+      "slide": 16,
+      "topic": "얇은 경계층에서는 변화의 길이척도가 다릅니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3212,
+      "end_seconds": 3338,
+      "range": "00:53:32–00:55:38"
+    },
+    {
+      "slide": 17,
+      "topic": "대류와 벽 수직방향 점성 확산을 남기기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3338,
+      "end_seconds": 3552,
+      "range": "00:55:38–00:59:12"
+    },
+    {
+      "slide": 18,
+      "topic": "서로 다른 x의 분포를 하나의 η로 겹치기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3552,
+      "end_seconds": 3706,
+      "range": "00:59:12–01:01:46"
+    },
+    {
+      "slide": 19,
+      "topic": "PDE를 3계 비선형 ODE로 바꾸기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3706,
+      "end_seconds": 3844,
+      "range": "01:01:46–01:04:04"
+    },
+    {
+      "slide": 20,
+      "topic": "표에서 읽는 값은 f가 아니라 f′입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3844,
+      "end_seconds": 3938,
+      "range": "01:04:04–01:05:38"
+    },
+    {
+      "slide": 21,
+      "topic": "국소 마찰과 판 전체 항력을 구별하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 3938,
+      "end_seconds": 4208,
+      "range": "01:05:38–01:10:08"
+    },
+    {
+      "slide": 22,
+      "topic": "난류 평판의 경험식과 적용 범위",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 4208,
+      "end_seconds": 4452,
+      "range": "01:10:08–01:14:12"
+    },
+    {
+      "slide": 23,
+      "topic": "벽 가까이에서는 점성 아층과 로그영역을 나눕니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 4452,
+      "end_seconds": 4600,
+      "range": "01:14:12–01:16:40"
+    },
+    {
+      "slide": 24,
+      "topic": "수중익 양면의 마찰 항력을 계산하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 4600,
+      "end_seconds": 4736,
+      "range": "01:16:40–01:18:56"
+    },
+    {
+      "slide": 25,
+      "topic": "바깥 압력장이 경계층 운동량식에 들어옵니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 4736,
+      "end_seconds": 4884,
+      "range": "01:18:56–01:21:24"
+    },
+    {
+      "slide": 26,
+      "topic": "압력구배의 부호로 가속과 감속을 판단하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 4884,
+      "end_seconds": 5084,
+      "range": "01:21:24–01:24:44"
+    },
+    {
+      "slide": 27,
+      "topic": "벽 근처의 느린 유체가 압력 상승을 견디지 못할 때",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 5084,
+      "end_seconds": 5186,
+      "range": "01:24:44–01:26:26"
+    },
+    {
+      "slide": 28,
+      "topic": "변곡점과 박리점을 서로 구별하기",
+      "evidence": "slide_and_lecture",
+      "recording": "part01",
+      "start_seconds": 5186,
+      "end_seconds": 5537,
+      "range": "01:26:26–01:32:17"
+    },
+    {
+      "slide": 29,
+      "topic": "외부유동을 두께·마찰·압력구배로 정리하기",
+      "evidence": "slide_only",
+      "recording": null,
+      "start_seconds": null,
+      "end_seconds": null,
+      "range": null
+    }
+  ]
+}

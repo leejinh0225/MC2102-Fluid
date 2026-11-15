@@ -1,0 +1,815 @@
+1
+00:00:00,620 --> 00:00:20,320
+Hello everyone. This is a lecture recording for chapter 7, Flow Past Immersed Bodies. In chapter 6, we saw, we studied about a flow in the duct. So it is an internal flow. And chapter 7 is about external flow.
+
+2
+00:00:20,320 --> 00:00:44,500
+so like high aspect ratio drawn in the cover figure we are not interested in what's going on inside the body we are only interested in the flow outside of the geometry so this is called a flow external to the object [Review note: The cover shows an aircraft. The word transcribed as "drawn" is unclear and has not been replaced by a guessed aircraft type.]
+
+3
+00:00:45,700 --> 00:01:12,760
+so what we are going to learn this in this chapter is we are going to see what is the dominant feature of the external flow and then we will classify our geometry into two types slender bodies and blunt bodies both are immersed in air or in water in fluid flow and we will
+
+4
+00:01:12,760 --> 00:01:42,600
+will show how the flows can be different, external flow can be different between the slender body and blunt body and then the most important concept in chapter 7 is a boundary layer boundary layer is a layer of the flow very near to the surface and in the surface we have the no-slip condition should be satisfied
+
+5
+00:01:42,600 --> 00:02:12,580
+right so what is the no slip condition no slip condition meaning your velocity U velocity at the wall should be zero and V wall should be zero if the surface is fixed in the geometry and then that boundary layer flow can be laminar or turbulent laminar meaning your streamlines over on the airfoil or the geometry [Review note: For a stationary impermeable wall, no slip sets the tangential velocity to zero and no penetration sets the normal velocity to zero.]
+
+6
+00:02:12,580 --> 00:02:42,480
+symmetry surface can be laminated so they are in parallel together and they don't mix up each other on the other end turbulent flow meaning there is no laminated or lined up streamlines the flows can be rotating inside the boundary layer flow and then those two streamlines can be mixed so that is
+
+7
+00:02:42,480 --> 00:03:13,050
+turbulent and then transitional meaning the fluid flow that is becoming from laminar to turbulent so this is a critical flow regime and then in chapter 6 we mostly looked into the duct right and then chapter 6 we will be looking into the flat plate why flat plate if we see [Review note: This recording is Chapter 7. Chapter 6 covered duct flow; the present flat-plate discussion belongs to Chapter 7.]
+
+8
+00:03:13,050 --> 00:03:41,730
+airfoil and then if you look into a local geometry and if the curvature is not too big then we can approximate the local geometry as a flat plate that's why we want to see the flow past a flat plate as our fundamental geometry and then in chapter in part two so I also will divide our
+
+9
+00:03:41,730 --> 00:04:12,650
+my lecture on chapter 7 into part 1 and part 2. Part 1 is about this part and then part 2 is about drag and then forces and forces on the lifting bodies so these are the contents so today I'm going to talk about the external flow and then depending on the Reynolds number and also the geometry effect whether that's a slender or
+
+10
+00:04:12,650 --> 00:04:41,870
+blunt how the external flow can change and then I will apply the momentum integral estimate after we have the control volume on the boundary layer flow and then in the boundary layer flow I will simplify our flow governing equation into a boundary layer equation and then Blasius equation as well and those are all for the flat plate boundary
+
+11
+00:04:43,100 --> 00:05:11,720
+and what if we have a non-zero pressure gradient so here pressure gradient meaning let's say that you have some let's say you think about the sphere and then free stream is coming into there is a free stream of u infinity and away from the cylinder all the velocity is the same but when it gets close to the cylinder at front there are going to be a v equals zero and then v is increasing
+
+12
+00:05:11,720 --> 00:05:41,390
+where v can be maximum at the top and then it can slow down right so if if we think about Bernoulli equation not near the surface but away from the surface your velocity should follow through the shape right so there will be dv delta v is greater
+
+13
+00:05:41,390 --> 00:06:11,370
+increasing in the front and then dV is decreasing in the back side of the cylinder so corresponding to the Bernoulli equation if the dV is a positive and dV should be positive right which means that pressure is getting increasing and increasing when the flow is getting down in the rear part of the cylinder so in that case we have some pressure gradient right so what happens if the what happens [Review note: The intended relation for the inviscid external flow is dp/dx = -rho U dU/dx: acceleration corresponds to decreasing pressure, and deceleration to increasing pressure. The fragmented spoken signs are not reconstructed as a quotation.]
+
+14
+00:06:11,370 --> 00:06:41,660
+what happens to the boundary layer in this region when we have a positive pressure gradient here we have the in the front side we have a negative pressure gradient and then forces on the immersed body is a drag and lift and they will be discussed in the part 2 of the chapter 7 so what are the external flows external flows are the unconfined fluid fluid and it is free to expand no matter how
+
+15
+00:06:41,660 --> 00:07:11,160
+how thick the viscous layers grow I will show in the coming slide what is the growing viscous layer and this is near the surface near the surface we have the boundary layer this is exaggerated thick boundary layer outside of the boundary layer u is u infinity and that wall your u should be zero right
+
+16
+00:07:11,160 --> 00:07:41,430
+so your velocity should be changing from zero to u infinity so this velocity profile inside the boundary layer is quite important and people have been studying how we can calculate the velocity and pressure in velocity profile in the boundary layer flow and people have developed boundary layer theory which I will talk about
+
+17
+00:07:41,450 --> 00:07:50,750
+we will learn in section 7.3 and then if the boundary layer theory doesn't work but this is still theoretical work right but
+
+18
+00:07:51,750 --> 00:07:57,530
+if in corresponding to the Navier-Stokes equation there is no exact solution to the Navier-Stokes equation
+
+19
+00:07:57,530 --> 00:08:05,290
+so in this case only the computational approach computational fluid dynamics are helpful in
+
+20
+00:08:05,290 --> 00:08:36,960
+understanding external flows but even with the computational fluid dynamics you cannot really resolve the boundary layer in a complex geometry so in that case you will need an experimental data to calculate the forces and moments caused by the flow and some examples on the external flow or immersed body flows [Review note: The slide says complex geometries usually require experimental force and moment data. This is not a universal claim that CFD cannot resolve any boundary layer.]
+
+21
+00:08:36,960 --> 00:09:05,240
+are commonly encountered in many engineering studies in aerodynamics, flows of fluids external to the airplanes, rockets, and projectiles, or hydrodynamics, hydrodynamics meaning flows external to the ships, submarines, and then transportation meaning automobiles and trucks and bicycles, and for the wind engineering, buildings, bridges, and wind turbines,
+
+22
+00:09:05,240 --> 00:09:35,160
+and then ocean engineering we have the buoys and break waters and pilings okay so what we want to calculate what we want to see in the external flow is we want to calculate forces acting on the object like lift and drag this is integrated one scalar value but at the same time we can have some distribution of the pressure
+
+23
+00:09:35,160 --> 00:10:05,060
+pressure and also the shear stress on the objects on object surface right and then we also want to know about the boundary layer and then flow separation flow separation meaning I will show what do we mean by flow separation you will see some wakes here right so these wakes or these wakes are trailed off from the wing tip and then those are flow separation [Review note: Wingtip vortices and boundary-layer separation are distinct phenomena; a visible trailing vortex alone is not proof of boundary-layer separation.]
+
+24
+00:10:05,060 --> 00:10:33,880
+so this is an airfoil and front part your flow is attached attached but at some point your flow can be separated detached from the surface and then it becomes a wake so we will look into the flow characteristics near here in the boundary layer in the boundary layer when the flow starts to separate from the surface
+
+25
+00:10:33,880 --> 00:10:51,130
+so we will look into what's happening inside the boundary layer right before flow is separated and then how is it related with the pressure gradient so those are the topics of the chapter 7 and then
+
+26
+00:10:53,730 --> 00:11:05,530
+External flow can be classified based on the body shape there are different body shapes but we typically classify into two big categories one is the slender body and then
+
+27
+00:11:05,530 --> 00:11:35,080
+another one is a blunt body. Slender body is like thin plates and then airfoils and blunt body meaning cylinders and then spheres different approaches have to be used in fluid mechanics and then for slender body we assume negligible interaction between the boundary layer and then outer pressure distribution which means that near the surface we have the
+
+28
+00:11:35,080 --> 00:11:57,460
+boundary layer here and then outside so inside we have the velocity profile changing over the depth and then outside our velocity u velocity is the same as u infinity right so we are looking into this region this region and then that region
+
+29
+00:12:02,200 --> 00:12:32,720
+we are looking into the this region and that region and then if it's a slender body then there's no mixing between the boundary layers right so there's no major flow separation so patching theory which means that we will calculate viscous flow as a potential location and then I'm sorry [Review note: The lecturer immediately revises this description in the next segment: the potential-flow approximation is for the outer region, not the viscous boundary layer.]
+
+30
+00:12:32,720 --> 00:13:02,240
+So outside the boundary layer we apply the panel method or in this potential flow of potential flow solution but in the boundary layer we have other types of the solution to calculate like you know the boundary layer equation which I will show later and then patching meaning we just combine them together how can you combine which means that right so a classical
+
+31
+00:13:02,240 --> 00:13:32,730
+aero dynamic approach that simplifies a high Reynolds number flow why high Reynolds number in this case your boundary layer is becomes a very thin I will show I will show later why the boundary layer is pretty thin with the high Reynolds number flow and then for this when the boundary layer is quite thin then we divide the domain into two coupled regions of the viscous boundary layer region
+
+32
+00:13:32,750 --> 00:14:07,590
+region and then outer inviscid region and then joining their solutions across the interface so what happens in an interface we say right so here at the interface your velocity should be the outside u infinity right and then on the surface so in the here and if you have the pressure gradient
+
+33
+00:14:07,590 --> 00:14:35,110
+So in a patching theory, in the interface between the boundary layer and the boundary layer and outside inviscid layer, they enforce the continuous, they enforce consistency condition in the interface.
+
+34
+00:14:35,110 --> 00:15:01,510
+So for example, at the interface, the U infinity should be the same, and then pressure gradient outside, if there is some, you know, the Dp is increasing, increasing for example, or decreasing for example, then those kind of pressure gradient can affect the velocity profile inside,
+
+35
+00:15:01,510 --> 00:15:31,760
+side. And more importantly, we call it as a V_n, normal velocity on the surface. And V_n for the inviscid flow should not be zeroes, right? But should not be zero because the inviscid analysis, so for the patching theory, they define the transpiration velocity
+
+36
+00:15:31,760 --> 00:16:01,740
+transpiration velocity so vn at the wall for the outside boundary outside inviscid about inviscid region should be d dx u outside and delta theta so delta theta is the displacement boundary layer boundary layer thickness and I will talk about that later so I think I have I have said [Review note: The screen annotation is V_n = d(U delta*)/dx for an effective inviscid boundary condition. Delta* is displacement thickness. The actual stationary impermeable wall still has v = 0.]
+
+37
+00:16:01,740 --> 00:16:24,920
+too much. So for the patching, don't worry about the transpiration, velocity, and stuff like that. But what I want you to remember in patching theory is that this is a very convenient way to calculate the flow field where the boundary layer and outside inviscid layer doesn't mix each other.
+
+38
+00:16:24,920 --> 00:16:44,800
+So, they calculate boundary layer and outside region separately, and they patch it together by imposing some kind of flow conditions in between the interface.
+
+39
+00:16:44,800 --> 00:17:15,100
+Okay, so that is applicable. So those kind of viscous, inviscid patching theory can be applicable when the boundary layer is pretty thin at a relatively high Reynolds number, and then inviscid layer and then viscous layer doesn't mix each other. Okay, so the boundary layer theory simplifies the analysis of the high Reynolds number flows thereby allowing solution to this category of the external [Review note: Patching means matching compatible inner and outer solutions. A physical impermeable interface between two different fluids is not being introduced.]
+
+40
+00:17:15,100 --> 00:17:49,740
+then this graph shows the two types of the boundary layer around the slender body so this is a slender body you can see the wedge right with the length of l and probably the shape is very similar in figure a and figure b the major differences is the Reynolds number so for the a Reynolds number l is 10 pretty low
+
+41
+00:17:49,740 --> 00:18:05,620
+and then in the figure B Reynolds number is 10 to 7 so here Reynolds number L represents the rho U L the reference length is L and divided by the mu
+
+42
+00:18:05,620 --> 00:18:16,600
+so in a low Reynolds number the boundary layer is very thick so this region is the viscous region
+
+43
+00:18:16,600 --> 00:18:42,150
+so viscous region and then the dashed line here is the delta so outer edge of the boundary layer and then the thickness the delta represents the boundary layer thickness layer thickness and that is as large as L
+
+44
+00:18:42,150 --> 00:19:10,470
+so in a low Reynolds number your boundary layer thickness is almost equivalent to the length of your flat plate so that is the region so you have very thick boundary layer but that so inside the boundary layer the viscosity is a dominant right so inside the dashed line there is a viscous region and outside there is the inviscid region
+
+45
+00:19:10,470 --> 00:19:41,560
+and then here we define delta as the boundary layer thickness the bl thickness is a delta as the locus of the points where the velocity u parallel to the plate reaches the 99 percent of the velocity u so outside we have the velocity u velocity and then at the edge the velocity here is the 99 percent
+
+46
+00:19:43,920 --> 00:20:13,710
+and then if the Reynolds number is as high as 10 to 7 then typically your boundary layer BL is thin and then front part of the boundary this is a laminar boundary layer so this is a laminar boundary layer and then from here so this one so here probably there will be a
+
+47
+00:20:13,710 --> 00:20:22,130
+transition and then your boundary layer becomes a thick and this is the turbulent boundary layer okay
+
+48
+00:20:23,150 --> 00:20:29,610
+again inside the dashed line there is the viscous region and outside the dashed line there is the
+
+49
+00:20:29,610 --> 00:20:38,620
+inviscid region this line represents the boundary layer our edge of the boundary layer and this is
+
+50
+00:20:38,620 --> 00:20:51,860
+the boundary layer thickness and boundary layer thickness is much smaller than L so that's the L is a thin with high Reynolds number
+
+51
+00:20:52,300 --> 00:21:05,570
+okay high Reynolds number all right so here this is the velocity profile so you can see that
+
+52
+00:21:09,550 --> 00:21:38,960
+this shape of the boundary layer so u is much smaller than u near the wall and then outside outer edge u becomes 0.99u okay and then in a near the wall so for the turbulent boundary layer near the wall of course u is much smaller than u here
+
+53
+00:21:38,960 --> 00:22:14,830
+but then since the boundary layer thickness is quite thin, it quickly covers the 99% view then so high Reynolds number flow is much amenable to the boundary layer patching which means that here we don't if we see this region we don't have any so this region we don't have any flow separation yet
+
+54
+00:22:14,830 --> 00:22:38,430
+so we have the viscous layer and then our inviscid layer we can patch those together so the viscous layer either laminar or turbulent are very thin with the high Reynolds number flow in this case
+
+55
+00:22:40,410 --> 00:23:08,250
+there people have been measuring the boundary layer and then they came up with some empirical model experience based formula so formulas for the flat plate flow the boundary layer thickness at the end of the given plate of length of L 1 meter per sec and then free stream velocity of the 1 meter per sec in air or in water [Review note: The example length is L = 1 m, while U = 1 m/s. Length does not have velocity units.]
+
+56
+00:23:08,430 --> 00:23:37,030
+a standard sea level 1 atm and 20 celsius then the local delta over x which means that this is the local boundary layer thickness where at the location of x that is the function of the Reynolds number so for the laminar delta over x is 5 divided by
+
+57
+00:23:39,090 --> 00:24:08,230
+square root of the Reynolds number x so here so this is the flat plate only if you have a sphere or if you have an airfoil that's a different story if the Reynolds number changes between thousand to million then on a flat plate the flow is a laminar and the local boundary layer thickness is 5.0 divided by the square root of the Reynolds number x [Review note: The displayed laminar formula is delta/x approximately 5/sqrt(Re_x). The quoted transition ranges are indicative, not universal thresholds.]
+
+58
+00:24:09,790 --> 00:24:37,330
+x and then if the flow is turbulent which means that if the Reynolds number number is greater than million for a flat plate flow then the local boundary layer thickness is 0.16 divided by Reynolds number to the power of 1 7 so here Reynolds number x is called the local
+
+59
+00:24:39,550 --> 00:25:10,940
+at local position x and then still for the same for the flat plate the viscosity kinematic viscosity mu is the dynamic viscosity and then nu is the mu over rho that is called a kinematic viscosity and then v-air interestingly viscosity for the water is much less [Review note: The comparison concerns kinematic viscosity nu, not dynamic viscosity mu.]
+
+60
+00:25:10,940 --> 00:25:24,880
+so vair is 10 to minus 5 and v water is 10 to minus 6 level and if we calculate the Reynolds number due to the smaller value of the new Reynolds number
+
+61
+00:25:24,880 --> 00:25:39,580
+for the water at the same location x is two orders higher in water than air and then boundary layer thickness [Review note: From slide 8, Re_water/Re_air = 1.0e6/(6.67e4), approximately 15, not 100.]
+
+62
+00:25:41,740 --> 00:26:12,980
+on a flat plate at the edge of one on one meter so let's say that this is your flat plate at the length of the one meter from here to here and this is and then you have the u equals one meter per sec outside then this is exaggerated then for the laminar your boundary layer at the here at the end of
+
+63
+00:26:12,980 --> 00:26:42,570
+of the plate there is 1.9 cm and for the turbulent there is a 3.3 cm and for the water your boundary layer is much thinner so for the laminar boundary layer it's about 0.5 cm and for the turbulent there is a 2.2 cm okay so here what you can infer is boundary layer is [Review note: The turbulent air substitution lies below the turbulent range printed on the same slide. These are comparisons of model estimates, not simultaneous measured states.]
+
+64
+00:26:42,570 --> 00:27:16,520
+is anti-proportional to the Reynolds number so sometimes it is proportional to 1 over Reynolds number square or 1 over Reynolds number to the power of 1 7th with the turbulent flow right okay so like we saw here boundary layer thickness delta is much thicker delta is thicker [Review note: For fixed x the displayed relations are delta/x proportional to Re_x^(-1/2) in laminar flow and Re_x^(-1/7) in the stated turbulent correlation.]
+
+65
+00:27:18,100 --> 00:27:54,910
+with low Reynolds number so that's the effect with the cylinder body then what happens with the blunt bodies okay so we are taking an example of the cylinder and therefore a blunt body even at very high Reynolds number there is a discrepancy in the viscous [Review note: The preceding figures concern slender bodies; the next figure introduces a cylinder as a blunt body.]
+
+66
+00:27:54,910 --> 00:28:23,350
+this inviscid patching concept which means that let's see this is a high Reynolds number 10 to 5 and this is a realistic flow and this is ideal flow so let's first look into the ideal flow at the Reynolds number of 10 to 5 relatively high and this is a blunt body right blunt body and then you have a very thin
+
+67
+00:28:23,350 --> 00:28:53,270
+in boundary layer, front, top, and even in the rear side and then we have a very thin stroke of the wake so beautifully behaved but mythically thin boundary layer and the wake but that's not the case and then in this case like I said your velocity here becomes a zero this is a stagnation point
+
+68
+00:28:53,270 --> 00:29:21,390
+and at this location you have the max so you have the increase of the velocity and then velocity is almost getting down to zero at the back so you have the decrease of the velocity right so that's the ideal case but in reality we have the flow viscosity and then if you think about your golf ball we have a thin boundary layer
+
+69
+00:29:21,390 --> 00:29:54,560
+thin from the thin boundary layer we have a thin front boundary layer and then this is probably at some point it is separated and then you have the wakes of the different size of eddies so here outer stream grossly perturbed by broad flow separation and wakes so here you keep in mind
+
+70
+00:29:54,560 --> 00:30:25,930
+the word of the separation here and then we will see what's going on alright so here we have some empty box so this is the non negligible flow separation separation with the blunt body with for a realistic flow and here because we have some mixing there's a no very well pattern
+
+71
+00:30:25,930 --> 00:30:55,790
+streamlines so we cannot really find the interface between the viscous layer and the inviscid outer region so viscous and inviscid patching concept doesn't work okay so let's look further into this sketch in the idealized sketch 7.2a there is a thin film of boundary layer about the body and a narrow wake sheet of the viscous wake in the rear so here in this case
+
+72
+00:30:55,790 --> 00:31:26,060
+this the patching theory would be glorious but this case is not realistic so this is a false so in the actual flow this one 7.2b the boundary layer is a thin on the front and side of the body where the pressure decreasing so here I told you v equals 0 and v equals 0. [Review note: The front stagnation-point speed is zero; the idealized outer speed increases toward the side. The ASR repeats zero and is left distinguishable from this explanation.]
+
+73
+00:31:26,060 --> 00:31:39,440
+becomes max which means that you have the in this part db is getting increasing by the Bernoulli equation you have the pressure getting decreasing right so
+
+74
+00:31:44,770 --> 00:31:57,360
+front and side of the body where the pressure decreases decreases along the surface and we call it as a favorable
+
+75
+00:31:58,840 --> 00:32:29,230
+favorable pressure gradient meaning if this is a pressure high this is a high pressure and if this sorry I will write it closer to figure b so let's say that this is a high pressure region and this is a low pressure region then the flow will be moving from upstream to downstream so this is a favorable direction right so we call it as a favorable
+
+76
+00:32:29,230 --> 00:33:01,550
+favorable, decreasing pressure, pressure decreasing, we call it as a favorable pressure gradient, but in the real part, in the real, the boundary layer encounters, well, this is the increasing velocity, decreasing, so increasing pressure gradient, increasing pressure, we call it as a adverse,
+
+77
+00:33:01,550 --> 00:33:24,930
+so I hope you remember those mechanics so this is a very important concept to explain why the flow separates so there is an adverse pressure gradient so I'm not looking into the wake area but outside I'm looking into the inviscid region
+
+78
+00:33:24,930 --> 00:33:53,190
+in this region we have the adverse pressure gradient and then this adverse pressure gradient which means that there is a pressure low and there is a pressure high region right so we have the force external force acting in the opposite direction so that may cause the flow separate from the surface I'll tell you later so this is very so at this on this slide I want you to remember
+
+79
+00:33:53,190 --> 00:34:23,130
+what is the adverse pressure gradient, and due to this adverse pressure gradient, the flow breaks off into a broad and pulsating wake, okay, so this mainstream is deflected by this wake, so flow is, so this is anyway, it's very chaotic, and then full of small eddies, outside, streamlined one, so they pass through, they pass outside of this wake region
+
+80
+00:34:23,130 --> 00:34:53,400
+so the outer stream line sees this wake region as an effective area so something going in they cannot get into the wake region they pass around this wake region okay so in this region the prediction by patching theory from inviscid theory with the addition of the thin boundary layer doesn't work it fails so patching theory doesn't work
+
+81
+00:34:53,580 --> 00:35:23,100
+so this is the more about the boundary layer so inside boundary layer what's important friction is very important friction is significant so we have a very strong viscous effect and from the surface and then our edge of the boundary layer velocity changes from 0 to 4
+
+82
+00:35:23,100 --> 00:36:03,660
+mostly to what to the free stream free stream condition condition in the outside of the boundary layer and this is inside and outside this is inviscid regions right so we can neglect the viscous effect so there is the negligible negligible viscous effect inviscid flow assumption is valid
+
+83
+00:36:03,660 --> 00:36:37,500
+and you can apply what you can apply the Bernoulli equation you can apply the Bernoulli equation and also you can apply the potential potential function right so what does that mean it means that we introduce the potential function and then partial phi partial x is u and partial phi partial y is v right so those are [Review note: A velocity potential additionally requires irrotational flow. Negligible viscosity alone does not imply every flow is irrotational.]
+
+84
+00:36:37,880 --> 00:37:07,920
+valid in the outside boundary layer okay then you may wonder is there any is there no viscosity that's not true there is a viscosity but this viscosity is negligible and then there is a very small gradient okay so let's consider two fluid particle one moving in the outside
+
+85
+00:37:09,660 --> 00:37:37,780
+and one moving through the inside boundary layer so outside this follows through the straight streamline but inside once this particle is getting in the in this region and there is a pressure gradient so we have the viscous stress shear acting top and bottom in a different direction so it deforms
+
+86
+00:37:37,780 --> 00:38:13,970
+it further deforms and then at some point it rotates okay so this is the laminar region transition and this is a turbulent boundary layer okay so this mechanism is very important and then I will think about how much of the skin friction is happening is arises is arise in the surface and then to
+
+87
+00:38:13,970 --> 00:38:44,290
+to overcome that viscous shear stress is the drag so I will calculate how much of the drag and then what will be the and I'll talk about I will calculate the drag force and we will also think about how thin or how thick will be our boundary layer thickness thickness so here a shear layer when you define a shear layer grows along the sharp flat plate
+
+88
+00:38:44,290 --> 00:39:14,110
+in fluid fluid when you say shear layer or shear flow which means that there is a pressure in here and stay in this streamline and this streamline pressure is the same PL and PU is the same so there is no force acting in a vertical direction but then velocity may be different okay so those are not the same so those are not
+
+89
+00:39:14,110 --> 00:39:34,990
+the same. the shear layer grows along the sharp flat plate. then the no-slip wall condition retards the flow making it into a profile which merges into the external velocity u constant at y equal delta(x). so delta(x) is the
+
+90
+00:39:37,800 --> 00:40:04,660
+boundary layer thickness at the x location so here we will define the control volume so this will be our control volume here so this will be our control volume can I say not this one so probably this is an edge but our control volume theory here will be like this one okay
+
+91
+00:40:05,280 --> 00:40:24,180
+so from here this will be our control volume and in this control volume we will calculate the drag force on the plate that overcomes the viscous shear stress force
+
+92
+00:40:24,180 --> 00:40:56,970
+okay and again the boundary layer thing is a delta is a determined for the location y such that ui is the 0.99u so let's calculate drag force and then this is our our control surface and then we have a number one state number two surface number three surface and number four surface
+
+93
+00:40:56,970 --> 00:41:22,750
+and to calculate the drag force out of the continuity, momentum and energy equation, the equation that involves the force is the momentum equations, right? F equals ma, so we will bring up mass continuity and momentum continuity to calculate the drag force on the flat plate due to the boundary layer flow.
+
+94
+00:41:22,750 --> 00:41:51,590
+so mass flow rate is this is in the x direction the mass coming in here should be the same as the mass flow coming out right what happens mass flux rho u through the surface two and four here our your velocity and then your normal surface surface of normal is a zero is a normal
+
+95
+00:41:51,590 --> 00:42:21,510
+those are orthogonal so you can say there's no mass flow rate so here mass flow rate is rho ua right so rho is a constant so we don't consider density so u0 and a is the height so this is the height this is the h and then we define b as a depth coming out of the monitor
+
+96
+00:42:21,590 --> 00:42:52,850
+so B multiplied into multiplied by the U naught multiplied by H should be at any location in this is a Y right so this is a Y Y so at the here at the L you have delta right Y equal delta so this should be the same as the
+
+97
+00:42:52,850 --> 00:43:21,710
+zero delta u sub y dy multiplied by the b so u integrated height and depth so that is the rho ua at the y at from zero to delta okay so we apply the mass conservation and then momentum conservation should be
+
+98
+00:43:21,710 --> 00:43:51,960
+so I'm looking into state one and state two state one and state one and three right and we also have to apply the momentum conservation momentum conservation is rho u into inner product of the u right so in the x in the x direction in the y direction you have
+
+99
+00:43:51,960 --> 00:44:24,770
+again in the two and three in the two and four your surface are normal and then velocity should be zero so f is integral of zero b rho b u square y dy so this is the momentum flux coming out of [Review note: The exit momentum integral runs over y from 0 to delta, with width b as a multiplier. Surfaces 2 and 4 have zero normal mass flux.]
+
+100
+00:44:25,070 --> 00:44:56,050
+day three and then coming in is all right so here in the momentum flow rate coming in in the location one we don't we don't need integral so there is simply rho b u0 square and h okay and then i i is the unit normal vector in the x direction
+
+101
+00:44:56,050 --> 00:45:21,230
+and if we take out the rho b then u square y dy minus u square multiplied by the h right so here u naught h from the from here to here from the continuity equation
+
+102
+00:45:21,490 --> 00:45:48,660
+continuity equation so U_0 h is integral of 0 delta ui dy so this is rho b multiplied by integral of this one and then this one should be u0 multiplied by this integral
+
+103
+00:45:48,660 --> 00:46:18,690
+so that is this shape so drag force on the plate is the reaction to the F so this is the F force and force is acting F is a force acting on the boundary layer flow from the plate from the plate then drag should be the force opposite to the F right so drag force on the plate
+
+104
+00:46:18,690 --> 00:46:48,940
+is d bar is minus minus f bar and that is this much okay and then drag force acts to the right direction same to the flow direction so that is the drag we are defining the momentum
+
+105
+00:46:48,940 --> 00:47:22,570
+momentum thickness theta, momentum thickness so we define the momentum thickness as the boundary that is the thickness of the boundary where the outer edge of the velocity at the outer edge of the boundary layer becomes 0.99 free stream velocity right so here we define [Review note: The 99-percent velocity height defines delta, not momentum thickness theta. Theta is the integral of (u/U)(1-u/U) dy shown on slide 14.]
+
+106
+00:47:22,570 --> 00:47:53,380
+the momentum boundary layer thickness theta that is the define like that so theta is a measure of the total plate drag so here theta is related with the dx so there is theta is a measure of the total plate drag and defined
+
+107
+00:47:53,380 --> 00:48:29,510
+defined as momentum thickness here so theta is dx divided by rho v u square so that is and then we define the drag in the previous slide like that so if we put back put that into d and solve it for theta then that is the momentum thickness so it is the momentum thickness
+
+108
+00:48:29,970 --> 00:49:03,370
+and then drag is also equals the integrated what wall shear stress force shear stress along the plate so drag is along the plate because there is no plate movement if the drag force is not the same as the wall shear then probably the flat plate will be moving right but then this is a fixed [Review note: The integrated viscous traction equals the skin-friction drag by definition for this flat-plate model; plate immobility is not the reason for that equality.]
+
+109
+00:49:03,370 --> 00:49:35,260
+so drag should be the same as the wall shear stress so dx should be so this is the wall shear at a given location x so it has to be integrated over the in over up to the x and then to be also over the depth as well right so height and depth I'm sorry so sorry so the
+
+110
+00:49:35,260 --> 00:50:07,190
+length and then height so that is the drag force at the x right and then if we plug drag force into here and solve it for tau then tau w is the rho u square multiplied by the d theta dx okay then we also define the displacement thickness sorry
+
+111
+00:50:07,190 --> 00:50:39,960
+delta star so here displacement thickness is the finite displacement of the outer streamline so if we think about at this location this is a boundary layer our edge of the boundary layer and then at this location velocity profile will be like that so if it's not and it's not this [Review note: On-screen handwriting changes the printed displacement-thickness symbol theta to delta*. Momentum thickness remains theta.]
+
+112
+00:50:39,960 --> 00:51:10,600
+then your velocity should be like that right but then due to the friction this much is displaced it is pushed away pushed up due to the flow viscosity the friction and then viscosity right so displacement thickness is if we calculate the U
+
+113
+00:51:10,600 --> 00:51:40,340
+of entire one and this much is displaced right so delta theta so the displacement thickness is defined as delta theta multiplied into h so this much is the u theta and h is the integration of this much sorry so i will have the different color so integration of this one [Review note: The displaced area in the velocity diagram is U delta* = integral_0^delta (U-u) dy. Fragmented spoken symbols are retained rather than replaced by invented speech.]
+
+114
+00:51:40,980 --> 00:52:06,980
+and that has to have the same area so this much will be U minus small ui so that is this one and then that has to be integrated from zero to delta up to here so this is a delta in a y direction
+
+115
+00:52:06,980 --> 00:52:40,250
+so this area should be same as this area so that is the delta theta height is a delta theta and then this length is the u theta u so delta delta star u is the integration of displaced area due to the friction okay so again outer in the set flow is displaced or pushed up
+
+116
+00:52:40,250 --> 00:53:10,970
+by the displacement thing is a delta theta to satisfy the mass conservation between the inlet and the outlet okay so this is a delta theta u and if we divide both sides by delta u then delta theta is the one integration of 1 minus u over u in a y direction from 0 to delta [Review note: Dividing the displacement-area relation by U gives delta* = integral_0^delta (1-u/U) dy.]
+
+117
+00:53:11,690 --> 00:53:30,660
+okay so we checked the momentum boundary layer thing is a theta to relate the drag force and then delta theta is the displacement thickness and then we also saw the boundary layer thickness delta [Review note: The three lengths are boundary-layer thickness delta, displacement thickness delta*, and momentum thickness theta.]
+
+118
+00:53:30,660 --> 00:54:06,210
+if our boundary layer is a steady 2d incompressible viscous flow over a flat plate then we have an analytic solution and that is obtained from the Blasius boundary layer equation so originally our governing equation is a coupled nonlinear partial differential equation
+
+119
+00:54:06,210 --> 00:54:37,220
+and then for the laminar so this will be the laminar boundary if we have a laminar boundary layer on a flat plate and incompressible and 2d then we can simplify the Navier–Stokes equation into a Blasius boundary layer equation and you can have an analytic solution so let's look into it so in this flow steady to the incompressible viscous flow over flat plate [Review note: The similarity reduction yields the Blasius ODE, normally solved numerically; it is not an elementary closed-form expression.]
+
+120
+00:54:37,220 --> 00:54:47,410
+and let it neglect the gravity which is important only in boundary layer and where fluid buoyancy is dominant and then here
+
+121
+00:54:49,770 --> 00:54:57,050
+if the Reynolds it is assumed that a shear layer must be very thin if the Reynolds number is large so the
+
+122
+00:54:57,890 --> 00:55:08,270
+following approximation applies so velocity u velocity is much higher than b and then
+
+123
+00:55:08,270 --> 00:55:35,990
+when rate of the velocity changes it changes in the y should be much larger than changes in the x so in the x direction there isn't much change but then changes in the y direction is much larger with the u and also for the v as well for the v velocity as well and the Reynolds number is much greater than equal to 1
+
+124
+00:55:37,580 --> 00:56:06,940
+then we will derive the first Blasius boundary layer equation so we start from the full Navier-Stokes equation that includes the continuity equation and the momentum equation in 2D so 2D steady incompressible laminar flow on a flat plate the governing equations are the continuity and then these are the momentum equation in x and y so let's assume u velocity is
+
+125
+00:56:06,940 --> 00:56:36,540
+is much greater than or equal to v and change it into y is much greater than x and then we don't consider zero pressure gradient which means that this is a flat plate and then in the inviscid there is no pressure in the x direction if dx equals zero right then you with this assumption we can come up with the Prandtl thin boundary layer [Review note: The assumption is zero streamwise pressure gradient, dp/dx = 0, not zero absolute pressure.]
+
+126
+00:56:36,540 --> 00:57:07,080
+equation without pressure gradient x so continuity we should because the mass flow rate should be satisfied we will leave the continuity equation and then for the x momentum equation v is a quite small so we will make this one zero and then dp dx is a zero and then
+
+127
+00:57:07,080 --> 00:57:42,600
+and changes in the x direction is very small right so we will oh sorry sorry sorry so change in the y is a quite large so this term should not go to zero okay there's some cannot go to zero and then you cannot be neglected so you have to be here and then changes in the x direction should be small [Review note: The lecturer explicitly restores v times partial u/partial y. Both convective terms remain in the final Prandtl equation.]
+
+128
+00:57:42,600 --> 00:58:11,390
+then what we have is and then b in the b here b is quite small so we will get rid of all this except that so which means that we have partial p partial y equals 0 which means that pressure is a px only but again by the assumption so dp dx equals 0
+
+129
+00:58:11,390 --> 00:58:27,470
+so we have dp dx equals 0 dp dy equals 0 as well for the boundary layer thing is so this is assumption that holds only to the boundary layer so du dx plus v dy equals 0 [Review note: The continuity equation is partial u/partial x + partial v/partial y = 0.]
+
+130
+00:58:27,470 --> 00:59:02,080
+and then momentum equation in the x momentum equation we have the u du dx plus v du dy equals nu d squared u dy squared then so that is d so this shape this equation is a
+
+131
+00:59:02,240 --> 00:59:26,060
+Prandtl’s boundary layer equation and this was much more simplified than the original Navier–Stokes equation so while the Prandtl’s boundary layer formulation provide the governing PDEs we apply the similarity transformation and we will come up with the Blasius equation
+
+132
+00:59:26,060 --> 00:59:46,060
+so Blasius equation is the reduction of the original Prandtl boundary-layer formulation to ODE using a similarity transformation for two-dimensional zero pressure gradient laminar flat plate flow
+
+133
+00:59:46,060 --> 01:00:21,260
+okay so what is the similarity transformation we introduce the eta that is the non-dimensional y and then the stream function psi stream function psi in terms of the F so here F is the sorry it is here F is a non-dimensional stream function then since we have
+
+134
+01:00:21,260 --> 01:00:38,240
+if we have the stream function we can have the u velocity as a derivative of psi with respect to y and velocity b as a negative derivative of the stream function with respect to x
+
+135
+01:00:39,160 --> 01:00:44,820
+so if we differentiate with respect to y we have that
+
+136
+01:00:44,820 --> 01:01:15,380
+and use the chain rule and we have that so we have that shape and then if we differentiate with respect to differentiate the stream function with respect to x then we have that and using some arithmetics we have that one as well okay so there is the similarity transformation and you don't have to worry too much about the details of the
+
+137
+01:01:15,380 --> 01:01:48,100
+the similarity transformation I just want you to go through this procedure then let's substitute u and b into the boundary layer equation so here we've got u and b in terms of the eta and f and f primes right so plug that back into this Prandtl thin boundary layer equation then we will have Blasius equation
+
+138
+01:01:48,740 --> 01:02:15,920
+so that is the third order nonlinear ordinary differential equation and then boundary condition at eta equals zero so eta is a non-dimensional y right so at eta equals zero u should be zero right so which means that u at eta equals zero should be zero which means that f' should be zero
+
+139
+01:02:15,920 --> 01:02:41,100
+f prime is 0 and then for this one if eta becomes 0 b should be 0 then f should be 0 so f should be 0 f prime should be 0 at eta equals 0 or when eta goes to infinity u should be u infinity right
+
+140
+01:02:41,100 --> 01:03:11,840
+A equals 0, U equals 0, V equals 0 for this one and for that one then your F' should be close to the 1 and eta goes to infinity U should be 0 and U has to be U infinity which means that F' eta should [Review note: The stated final external boundary condition is u tends to U, hence f-prime tends to 1, as eta tends to infinity.]
+
+141
+01:03:11,840 --> 01:03:46,730
+goes to the one right so equal zero and y goes to infinity u should be u and y goes to delta this one so you cannot really solve this one so you have the three third order ODE and you have all three boundary conditions you can solve it but not by hand you can numerically
+
+142
+01:03:46,730 --> 01:04:16,230
+is solved using the shooting method and you don't have to worry too much about it so this is probably if you have learned the advanced math applied mathematics you you will learn the shooting method and you should be able to solve this ordinary differential equation and then someone had already calculated this Blasius equation and they plotted in terms of the
+
+143
+01:04:16,230 --> 01:04:41,870
+y over delta, and u over u, and this solid line is exact, Blasius equation, so that is the exact, Blasius, there is the exact, Blasius profile, all laminar, exact, Blasius profile for all laminar, Reynolds number x,
+
+144
+01:04:41,870 --> 01:05:06,490
+and then in terms of the eta and f prime, so this is eta and f prime, someone already have calculated here, so when u over u infinity becomes 0.99, then eta, at that location, eta becomes 5. [Review note: The table has f-prime(5) = 0.99155, so eta = 5 is an approximation for the 99-percent thickness. The more precise eta_99 is about 4.91.]
+
+145
+01:05:06,490 --> 01:05:36,130
+so when eta equals 5, Y becomes boundary layer, thickness, delta. so there is a Blasius equation. you can calculate the u velocity at the given y location. so you can calculate the amount of the u depending on the y direction.
+
+146
+01:05:36,130 --> 01:06:07,280
+so since we have the sort of numerical values of the Blasius boundary layer equations for the solution so we can calculate the boundary layer thickness using the Blasius equation so delta is so here when eta equals 5 when eta equals 5 y becomes a delta right so if you
+
+147
+01:06:07,280 --> 01:06:38,120
+if you use that formula then when eta equals 5 so we can calculate you can have this relation and then the denominator is nothing but the Reynolds number so for the laminar boundary layer x delta over x is the 5 divided by the square of the Reynolds number x when we did we get it so here if you remember [Review note: The displayed denominator is the square root of Re_x, not Re_x squared.]
+
+148
+01:06:38,120 --> 01:07:15,480
+a couple of slides back I said we can calculate that using here right so here for a slender body someone measure this one empirically for a formula for the flat plate flow at the end of the
+
+149
+01:07:15,480 --> 01:07:45,630
+given plate of length L equal one with the free stream velocity of the one meter per sec in air we already checked for the laminar we found this one and that is a consistent with what that is consistent with the Blasius solutions right we saw that you're going to memorize it and then uh delta star from the slide number slide number 15 you can calculate and theta
+
+150
+01:07:45,630 --> 01:08:15,610
+we can calculate from the slide number 14 so we just verify this one already then we delta, delta, theta, and delta star and theta correspond proportional to the square root of x for the laminar boundary layer and then we define shape factor h as a ratio of the displacement boundary layer thickness over momentum boundary layer
+
+151
+01:08:15,610 --> 01:08:45,410
+layer thickness and that is about 2.95 and basically a large shape factor, a large H implies that the boundary layer separation may occur then we can also calculate skin friction coefficient for the flat plate and then drag coefficient of the drag so tau W by definition here tau W then the skin friction coefficient is the tau W [Review note: The printed values give H = 1.721/0.664 approximately 2.59, rather than the transcribed 2.95.]
+
+152
+01:08:45,410 --> 01:09:15,900
+over dynamic pressure so we have the u value you can calculate the du dy from that right then you can calculate tau w and divided by the half rho u square and we have that one and then cd is a drag over dynamic pressure divided by
+
+153
+01:09:15,900 --> 01:09:35,900
+by the area BL and that is the 2 CFL. Which means that the drag to overcome the skin friction is two times the skin friction coefficient at the L. [Review note: C_D = 2 c_f(L) is a relation between dimensionless coefficients for this laminar flat plate. It is not a force equal to twice a coefficient.]
+
+154
+01:09:35,900 --> 01:10:06,480
+so here boundary layer thing is a delta and wall shear are the local parameters because local parameters but tau w x right tau w x because tau is a function of the u but u is a different depending on x but the drag force drag coefficient represents the total drag on the plate cd
+
+155
+01:10:06,480 --> 01:10:36,760
+now we will look into the turbulent flat plate boundary layer with a zero pressure gradient so if the turbulent profile is approximated by a 1 7th power law do you remember where did we get it? here right so 1 7th power law for the turbulent boundary layer so here right
+
+156
+01:10:42,710 --> 01:11:12,880
+right then you can also calculate x delta over x displacement thickness momentum boundary layer thickness shape factor skin friction coefficients and then drag coefficients empirically and you can have these values and then shape factor for the turbulent boundary layer is 1.3
+
+157
+01:11:12,880 --> 01:11:42,800
+much smaller for the laminar shape factor for the laminar it was a 2.6 so it was much it was much smaller which means that it is more resistant to the flow separation the better approximation with a turbulent flat plate boundary layer you can have the CF rather than this value to that value and CD rather than that value this value can maybe better [Review note: The one-seventh-power profile gives H approximately 1.3. Smaller H here describes a fuller profile, not a universal guarantee against separation.]
+
+158
+01:11:42,800 --> 01:12:11,140
+so that all those are empirical and experiment based estimation so you really cannot say which one is better and which one is less okay so we saw this graph this plot from the Blasius solution so this one is the u profile in 2y so you can consider
+
+159
+01:12:13,980 --> 01:12:42,940
+that velocity profile right so that velocity profile for this is Y and this is U so you can consider that is the reversed shape so in the laminar you have that much of the velocity so you can consider this is a wall and then for the outside is you have how can I say you have the
+
+160
+01:12:42,940 --> 01:13:15,350
+u of this much and for the laminar so this is the laminar flows right so in this case almost a parabolic approximation so this is the u velocity profile with the laminar boundary layer this is a turbulent so for the turbulent you have this one
+
+161
+01:13:15,350 --> 01:13:48,550
+so this is your u and outside you have the u infinity here in terms of the drag CD here CD and this is a Reynolds number so for the drag CD laminar is here so this graph is based on this formulation
+
+162
+01:13:48,550 --> 01:14:17,560
+and then turbulence, so this is a transition, so it comes here and it goes here and it follows this line, so this is the formula for the turbulence, okay, so you can, so all these are empirical model, but I want you to look into this graph one more time, okay, so now we are looking to the turbulent boundary layer, boundary layer,
+
+163
+01:14:17,560 --> 01:14:29,700
+so for the do you remember in chapter 7 for the duct flow we already saw the shape of the turbulent boundary layer and I say there are three regions [Review note: The earlier duct-flow material is Chapter 6. This recording is Chapter 7.]
+
+164
+01:14:30,820 --> 01:14:38,820
+first region is the viscous sub layer and then we have the overlap layer where viscous and turbulent effects are both existing
+
+165
+01:14:38,820 --> 01:15:07,340
+and then the outer outer regions right our turbulent regions so this is again u so this is u plus and this is a y plus right so viscous sub layer and this is a log scale so you know viscous for viscous sub layer we have the linear relationship between u plus and y plus
+
+166
+01:15:07,340 --> 01:15:36,380
+but since this is log scale you see some curve here but for the log overlap region you have the linear end log scale so this is the log layer we often call it a log layer and u plus is proportional to the linearly proportional to the L and y plus so here one of our k is
+
+167
+01:15:36,380 --> 01:16:08,270
+K is a point for one I believe it was 2.3 and B was a 5 right and for the turbulent boundary layer velocity profile is a similar to the turbulent channel flow that we saw in the chapter 5 but this is a flat plate and then for the turbulent no exact solution for the laminar flow we derived the Blasius equation and we got the [Review note: Slide 23 gives kappa approximately 0.41, so 1/kappa approximately 2.44 (often rounded to 2.5), not 2.3. The earlier duct-flow chapter is Chapter 6.]
+
+168
+01:16:08,270 --> 01:16:43,430
+numerical solution from the Blasius equation but for the turbulent boundary layer we don't have any exact solution and then we don't have no single mathematical expression for the u bar okay but we have the asymptotic solution for the u plus corresponding to the y plus okay then this is an example for the flat plate
+
+169
+01:16:43,430 --> 01:17:09,750
+the boundary layer we have a hydrofoil of 1.2 feet long and 6 feet wide is placed in a seawater flow of 40 feet per sec so that is a free stream velocity and then density is given in British units and kinematic viscosity is also given
+
+170
+01:17:12,630 --> 01:17:17,570
+question number a is estimate the boundary layer thickness at the end of the plate
+
+171
+01:17:19,850 --> 01:17:26,050
+number one is the first thing you have to calculate is the Reynolds number to figure out whether that is
+
+172
+01:17:26,050 --> 01:17:36,410
+a laminar flow or turbulent flow so Reynolds number at the trailing edge is ul divided by the
+
+173
+01:17:37,730 --> 01:18:04,050
+so that is the 40 feet per sec 1.2 this much and we have this one and since that is proportional to the 10 to 6 million we say that is a turbulent then in slide number 22 the estimation of the boundary layer thickness with the turbulent flow is delta over L is 0.16 over Reynolds number [Review note: The problem gives nu = 0.000011 ft^2/s. The printed substitution 0.00011 is inconsistent with Re_L = 4.36e6; the problem value reproduces the displayed result.]
+
+174
+01:18:04,050 --> 01:18:28,610
+to the power of one-seventh. So calculation of the delta will be this one. That is the thickness of the boundary layer. And question number two is the estimate the friction drag CD for the turbulent smooth wall flow from the leading edge. So drag consider fully turbulent. [Review note: The example explicitly asks for smooth-wall turbulent flow from the leading edge. A large trailing-edge Re alone would not establish that assumption.]
+
+175
+01:18:28,610 --> 01:19:00,350
+and then we have the estimation for the CD right so this much so refer to the slide 22 and then drag on both side of the foil will be two CD dynamic pressure multiplied by the area so that is the 80 pound force now we are looking into the boundary layers
+
+176
+01:19:00,350 --> 01:19:29,210
+with non-zero pressure gradient which means that we have in the inviscid region there are some pressure gradient so let's say that this is a flat plate and then we have the boundary layer but then outside there is a dp/dx is not zero so either it could be a positive or negative
+
+177
+01:19:29,210 --> 01:19:58,860
+and then it affects the boundary layer near the wall so this is again so we are revisiting the boundary layer equation so consider 2d laminar flow 2d laminar flow on a flat plate the governing equations are continuity and this is x momentum and this is y momentum so assume u is much greater than or equal to v and change in the y is much greater than changes in x
+
+178
+01:19:58,860 --> 01:20:25,840
+and then Bernoulli equation in inviscid flow. Partial p, so here, since v is much smaller than u, partial p partial x is dp dx and that is the minus rho u du dx.
+
+179
+01:20:25,840 --> 01:21:04,100
+so p plus half u square is a constant right so from there we can derive that one then let's rewrite that this one then we have from here dp dx term becomes that one and those two terms are here and that is get rid of we have that one [Review note: The constant-density external Bernoulli relation is p + rho U^2/2 = constant, or p/rho + U^2/2 = constant. Do not mix the two dimensional forms.]
+
+180
+01:21:04,100 --> 01:21:36,000
+right and then y momentum can be totally ignored because V is such a small one so we neglect that, that, that, and then d should be 0 and dp dy is 0 which means that p is only a function of x and we have that shape right so this is the boundary layer with a non-zero pressure gradient so this is the y momentum equation [Review note: The retained relation partial p/partial y approximately zero comes from the thin-layer scaling of normal momentum. The final displayed differential equation is the x-momentum equation.]
+
+181
+01:21:36,000 --> 01:22:20,510
+and then on the wall this one on the wall that has to be minus u du dx equals one over rho dp dx right so this one and then we have the continuity equation here then the favorable pressure gradient sorry then the favorable pressure gradient we have dp dx equals dp dx is
+
+182
+01:22:20,650 --> 01:22:51,610
+is smaller than 0, favorable meaning pressure is getting increased we have a PL and it is gradually getting pH sorry sorry sorry decreasing right I was totally wrong it is a dH and this is a dL this is a dH and this is a dL so pressure is decreasing and then we call it a favorable pressure gradient [Review note: The lecturer corrects the pressure direction within this segment: favorable means decreasing pressure downstream.]
+
+183
+01:22:51,610 --> 01:23:21,430
+then the flow momentum increases due to the pressure gradient which means that du dx is greater than zero right so velocity is increasing so you can consider the cylinder so here from the front and then top the side pressure is getting decreased and the velocity is getting increased and then back side there is an adverse pressure gradient now
+
+184
+01:23:21,430 --> 01:23:29,770
+adverse pressure gradient so this is I mean this is a flat plate so you you don't have to worry about this cylinder we just
+
+185
+01:23:32,100 --> 01:23:40,540
+divide it into two cases if we have a favorable pressure gradient or if we have adverse pressure gradient which means that pressure
+
+186
+01:23:42,390 --> 01:23:45,930
+we have higher pressure in the back
+
+187
+01:23:49,200 --> 01:23:53,960
+we have the force pushing back here so dp dx
+
+188
+01:23:53,960 --> 01:24:28,750
+x is greater than or equal to zero in that case flow moment so this is a positive then flow momentum increases due to the pressure gradient so we have du dx equals du dx is smaller than zero right so on the wall meaning u equal v equal zero so this term becomes a zero we only have the right hand term to be zeros right so [Review note: Adverse dp/dx > 0 corresponds to dU/dx < 0 and deceleration. The repeated wording "momentum increases" conflicts with that relation; it is preserved here as source wording, with the corrected explanation separated in the study note.]
+
+189
+01:24:28,750 --> 01:24:39,130
+the flow profile usually occur in sequence those flow profile occurs in sequence as the boundary layer progresses along the wall of a body
+
+190
+01:24:39,750 --> 01:24:58,360
+so let's see so for a blunt body flow separation is caused by excessive momentum loss near the wall in a boundary layer trying to move downstream against increasing pressure
+
+191
+01:24:58,360 --> 01:25:28,890
+so this is adverse pressure gradient right so increasing pressure is called an adverse pressure gradient which means that you have the velocity profile here and then outside you have the pressure forcing distraction so anyway you have some retarding friction on the wall and even the outside you have the adverse
+
+192
+01:25:28,890 --> 01:26:07,100
+pressure gradient which means that your velocity profile it has a less momentum move to right hand side then the opposite case of decreasing pressure which means that you have the increasing velocity this is called a favorable pressure in which case flow separation can never occur so in other [Review note: The no-separation statement concerns pressure-gradient-induced separation of the steady two-dimensional smooth-wall boundary layer being modeled, not every geometry or unsteady flow.]
+
+193
+01:26:07,100 --> 01:26:46,230
+in adverse pressure gradient flow separation is easy to occur. So let's look this one into a graph. So this graph is very very important. So I want you to strongly study about this graph. So adverse pressure. So let's say that we have the adverse pressure gradient and so here you have
+
+194
+01:26:46,250 --> 01:27:15,230
+the favorable gradient dp dx is smaller than 0 and du dx is positive to 0 so nothing is changes so no separation and pi represents the point of inflection where second derivative so this is the where your the curvature of the velocity profile changes so d square u over dy square becomes zero so point of inflection
+
+195
+01:27:15,230 --> 01:27:45,730
+inflection must exist on the velocity profile so let's see so this is a favorable gradient and then if you have a no gradient on the wall on in your field then dp dx equals zero and du dx equals zero so no separation and pi at wall so this is the case with the Blasius right but if we have the adverse pressure so here [Review note: PI denotes zero second derivative with a change of curvature. The zero-pressure-gradient profile has zero wall curvature; it does not have zero wall shear.]
+
+196
+01:27:45,730 --> 01:28:15,040
+you start to have the adverse pressure gradient so dp dx greater than zero and that is the adverse pressure gradient right then you have some pressure acting in this direction so that is also affecting inside your boundary layers right so near the wall your pressure is sort of a little bit your u velocity sort of push it back
+
+197
+01:28:15,040 --> 01:28:45,410
+so this is a point of inflection and this is u and this is a capital U so dp dx is smaller than zero and dx is smaller than zero so now no separation pi in the flow and then you have still further adverse pressure gradient then there d is a critical adverse gradient so zero slope at the wall which means that [Review note: The weak-adverse panel has dp/dx > 0 and dU/dx < 0. It contains an inflection point but remains attached.]
+
+198
+01:28:45,650 --> 01:29:16,100
+du di is 0 so du di equals 0 at the wall that makes your tau w to be 0 so here and that's where your flow separation happens so this is a point of inflection and if we further have the adverse pressure gradient then finally we have some component in the u velocity that moves in the reverse [Review note: For steady two-dimensional incipient separation, tau_w = mu (partial u/partial y)_wall = 0. The inflection-point condition instead involves the second derivative.]
+
+199
+01:29:16,100 --> 01:29:45,800
+so that is exactly we define that as a separation okay so you have done in the near wall you have this direction flow coming here and flow coming here so that also makes the flow rotating as well so excessive if you experience the boundary layer experiences excessive adverse gradient then there is a backflow at the wall and flow separation happens [Review note: At the stationary wall u remains zero. Backflow means negative streamwise velocity immediately next to the wall.]
+
+200
+01:29:45,800 --> 01:30:18,380
+okay so this graph this graph shows the how the boundary layer separates from the beginning from the favorable pressure gradient to the adverse pressure gradient and then this D is the critical this is a critical adverse gradient okay so adverse so we have another empty box here
+
+201
+01:30:18,380 --> 01:30:50,140
+adverse pressure gradient causes the what separation of the boundary layer flow and then point of inflection must exist on the velocity profile for the adverse pressure gradient why is it because there is a force pressure acting in the opposite direction and that affects in the boundary layer so your velocity profile is also affected it in the opposite direction of the [Review note: An adverse pressure gradient can lead to separation; the weak-adverse panel on the same slide is still attached.]
+
+202
+01:30:50,140 --> 01:31:23,020
+your flow stream so there gotta be a point of inflection in the inside the velocity profile inside the boundary layer okay here guys that's all for the part one of the chapter seven I talked about boundary layer laminar boundary layer and also the turbulent boundary layer you know laminar boundary layer I talked about right so you know laminar boundary layer
+
+203
+01:31:23,020 --> 01:31:52,440
+I introduced the Blasius boundary-layer equation and I show you the numerical solution. In a turbulent boundary layer there is no exact solution but then I went over the log-law formula and then finally the most important is how the flow separation happens. This is the boundary layer when there is a non-zero
+
+204
+01:31:52,440 --> 01:32:16,840
+there is a non-zero adverse pressure gradient and that makes your u velocity near the wall moving backwards right okay guys thanks all for today's lecture and I will talk in the second part of the chapter 7 thank you

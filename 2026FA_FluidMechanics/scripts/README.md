@@ -131,6 +131,18 @@ node --test .\lecture10.test.mjs
 
 Week 10 본강의·복습의 원시 전사는 `private-materials/transcription-staging/lecture10/part02/`와 `review/`에 보관합니다. 기존 영어 `turbo` 전사 및 manifest 기반 교정 절차를 사용하며, 공개 전사 두 편의 시간축을 각각 보존합니다. 검증은 24쪽의 템플릿, PDF 지정 연산, 전사 253구간의 시각·인덱스, 퀴즈 9문항, 경사관 예제의 에너지 수지와 Colebrook 잔차를 포함합니다.
 
+## Chapter 7 Part 1 / Lecture 11 가림막
+
+29쪽 중 13쪽의 답안 가림막 33개를 제거합니다. `lecture11_masks.json`은 원본 SHA-256에 연결되며 지정된 채우기·테두리 66개 연산만 비활성화합니다. 도표의 흰 배경, 21쪽의 기존 패치 및 원본 수식은 보존했습니다. 원본·제거본 29쪽 전체를 렌더링하여 대조했습니다.
+
+```powershell
+python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture11_original.pdf ..\lecture_notes\lecture11_note.pdf --interleaved-manifest .\lecture11_masks.json --manifest-only
+python .\test_pdf_masks.py
+node --test .\lecture11.test.mjs
+```
+
+Week 11 Part 1은 기존 영어 `turbo` 전사와 manifest 기반 교정 절차를 사용합니다. 원시 전사는 `private-materials/transcription-staging/lecture11/`, 공개 검수본은 `transcripts/lecture11/`에 보관합니다. 검증은 전체 204구간의 시각·형식 일치, PDF 지정 연산, Blasius 경계값 문제의 독립 수치해, 두께 적분 및 수중익 예제의 양면 항력을 포함합니다.
+
 ## 검증기
 
 - `validate_site.mjs`: 읽기 버튼 우선순위, 중립색 PDF 두 버튼, 템플릿·섹션·카드 구조, 제목 연결, 이미지 순서, 링크와 공개 문구를 검사

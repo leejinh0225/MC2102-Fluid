@@ -15,6 +15,7 @@
 | Lecture 7 | Dimensional Analysis and Similarity | [Lecture 7 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture07.html) | [가림막 제거 PDF](./2026FA_FluidMechanics/lecture_notes/lecture07_note.pdf) · [원본 PDF](./2026FA_FluidMechanics/lecture_notes/lecture07_original.pdf) |
 | Lecture 9 | Viscous Flow in Ducts · Part 1 | [Lecture 9 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture09.html) | [가림막 제거 PDF](./2026FA_FluidMechanics/lecture_notes/lecture09_note.pdf) · [원본 PDF](./2026FA_FluidMechanics/lecture_notes/lecture09_original.pdf) |
 | Lecture 10 | Viscous Flow in Ducts · Part 2 | [Lecture 10 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture10.html) | [가림막 제거 PDF](./2026FA_FluidMechanics/lecture_notes/lecture10_note.pdf) · [원본 PDF](./2026FA_FluidMechanics/lecture_notes/lecture10_original.pdf) |
+| Lecture 11 | Flow Past Immersed Bodies · Part 1 | [Lecture 11 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture11.html) | [가림막 제거 PDF](./2026FA_FluidMechanics/lecture_notes/lecture11_note.pdf) · [원본 PDF](./2026FA_FluidMechanics/lecture_notes/lecture11_original.pdf) |
 
 Lecture 1은 원본 슬라이드 23장, 핵심 개념 요약, 슬라이드별 해설, 시험 영어, 용어집과 스크립트 교정 기록을 포함합니다. [영어 스크립트 TXT](./2026FA_FluidMechanics/transcripts/lecture01/lecture.txt), [자막 SRT](./2026FA_FluidMechanics/transcripts/lecture01/lecture.srt), [타임스탬프 JSON](./2026FA_FluidMechanics/transcripts/lecture01/lecture.json)도 함께 제공합니다.
 
@@ -25,6 +26,8 @@ Lecture 7은 Week 7 강의 한 편과 Chapter 5 PDF 37쪽으로 버킹엄 Π 정
 Lecture 9는 Week 9 Part 1 강의와 Chapter 6 Part 1 PDF 16쪽으로 관내 점성유동, 층류 속도분포, Darcy 마찰계수와 모세관 예제를 다룹니다. [Lecture 9 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture09.html) · [가림막 제거 PDF](./2026FA_FluidMechanics/lecture_notes/lecture09_note.pdf) · [원본 PDF](./2026FA_FluidMechanics/lecture_notes/lecture09_original.pdf) · [영어 스크립트·검수 안내](./2026FA_FluidMechanics/transcripts/lecture09/README.md)
 
 Lecture 10은 Week 10 Part 2 본강의·복습 영상과 Chapter 6 Part 2 PDF 24쪽으로 난류 모델링, 벽 법칙, Moody 선도, 관로 손실과 유속 측정을 다룹니다. 복습 퀴즈 9문항과 예제 검산을 포함합니다. [Lecture 10 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture10.html) · [영어 스크립트·검수 안내](./2026FA_FluidMechanics/transcripts/lecture10/README.md)
+
+Lecture 11은 Week 11 Part 1 영상과 Chapter 7 Part 1 PDF 29쪽으로 외부유동, 경계층 두께, Blasius 해, 평판 마찰 항력과 박리를 다룹니다. 수중익 예제 검산과 영어 연습문항 10개를 포함합니다. [Lecture 11 읽기](https://leejinh0225.github.io/MC2102-Fluid/lecture11.html) · [영어 스크립트·검수 안내](./2026FA_FluidMechanics/transcripts/lecture11/README.md)
 
 ## 작성 원칙
 
