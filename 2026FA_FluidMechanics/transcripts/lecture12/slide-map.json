@@ -1,0 +1,181 @@
+{
+  "lecture": 12,
+  "chapter": 7,
+  "part": 2,
+  "recording": "Week 12 Part 2",
+  "duration_seconds": 3284.866,
+  "range_basis": "Representative topic ranges from the start of the recording, checked against ASR and sampled video frames. The closing summary is visible on screen. Boundaries are approximate, to whole seconds.",
+  "slides": [
+    {
+      "slide": 1,
+      "topic": "경계층에서 물체가 받는 힘으로",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 0,
+      "end_seconds": 94,
+      "range": "00:00:00–00:01:34"
+    },
+    {
+      "slide": 2,
+      "topic": "대칭 비행에서 남는 두 힘과 한 모멘트",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 94,
+      "end_seconds": 278,
+      "range": "00:01:34–00:04:38"
+    },
+    {
+      "slide": 3,
+      "topic": "정상 상승에서는 무게를 비행경로의 두 축에 투영합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 278,
+      "end_seconds": 366,
+      "range": "00:04:38–00:06:06"
+    },
+    {
+      "slide": 4,
+      "topic": "조종면의 위치를 보면 회전축을 찾을 수 있습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 366,
+      "end_seconds": 486,
+      "range": "00:06:06–00:08:06"
+    },
+    {
+      "slide": 5,
+      "topic": "물체 표면에서 시작해 힘과 모멘트를 구합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 486,
+      "end_seconds": 520,
+      "range": "00:08:06–00:08:40"
+    },
+    {
+      "slide": 6,
+      "topic": "항력계수의 분모에는 어떤 면적이 들어갈까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 520,
+      "end_seconds": 820,
+      "range": "00:08:40–00:13:40"
+    },
+    {
+      "slide": 7,
+      "topic": "표면 전단과 앞뒤 압력차가 항력을 나눠 가집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 820,
+      "end_seconds": 1090,
+      "range": "00:13:40–00:18:10"
+    },
+    {
+      "slide": 8,
+      "topic": "이상 원기둥에서는 앞뒤 압력이 회복되어 항력이 0입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1090,
+      "end_seconds": 1352,
+      "range": "00:18:10–00:22:32"
+    },
+    {
+      "slide": 9,
+      "topic": "원기둥 뒤에서 경계층이 압력 상승을 견디지 못하면",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1352,
+      "end_seconds": 1579,
+      "range": "00:22:32–00:26:19"
+    },
+    {
+      "slide": 10,
+      "topic": "층류·난류 박리는 후류 폭과 뒤쪽 압력을 바꿉니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1579,
+      "end_seconds": 1994,
+      "range": "00:26:19–00:33:14"
+    },
+    {
+      "slide": 11,
+      "topic": "같은 속도로 물에 들어가는 두 볼링공",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 1994,
+      "end_seconds": 2103,
+      "range": "00:33:14–00:35:03"
+    },
+    {
+      "slide": 12,
+      "topic": "정면 폭이 같아도 꼬리 모양에 따라 항력이 달라집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2103,
+      "end_seconds": 2446,
+      "range": "00:35:03–00:40:46"
+    },
+    {
+      "slide": 13,
+      "topic": "형상별 항력 도표에서 올바른 곡선을 고르는 순서",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2446,
+      "end_seconds": 2635,
+      "range": "00:40:46–00:43:55"
+    },
+    {
+      "slide": 14,
+      "topic": "사각 말뚝의 항력에서 바닥 굽힘모멘트까지",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2635,
+      "end_seconds": 2704,
+      "range": "00:43:55–00:45:04"
+    },
+    {
+      "slide": 15,
+      "topic": "항력 522 lbf가 바닥 모멘트 5,220 ft·lbf가 되는 과정",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2704,
+      "end_seconds": 2761,
+      "range": "00:45:04–00:46:01"
+    },
+    {
+      "slide": 16,
+      "topic": "시위선과 캠버선으로 날개 단면 읽기",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2761,
+      "end_seconds": 2920,
+      "range": "00:46:01–00:48:40"
+    },
+    {
+      "slide": 17,
+      "topic": "받음각과 시위 레이놀즈수가 양력·항력계수를 정합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 2920,
+      "end_seconds": 3015,
+      "range": "00:48:40–00:50:15"
+    },
+    {
+      "slide": 18,
+      "topic": "받음각을 키울 때 양력과 항력은 어떻게 변할까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3015,
+      "end_seconds": 3248,
+      "range": "00:50:15–00:54:08"
+    },
+    {
+      "slide": 19,
+      "topic": "물체에 작용하는 힘을 구하는 두 가지 출발점",
+      "evidence": "slide_and_lecture",
+      "recording": "part02",
+      "start_seconds": 3248,
+      "end_seconds": 3284,
+      "range": "00:54:08–00:54:44"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "title": "Lecture 12 · Flow Past Immersed Bodies, Part 2 — reviewed English transcript",
+  "review_basis": "Week 12 Part 2 English ASR, Chapter 7 Part 2 handout and sampled lecture frames",
+  "review_method": "All 128 segments were read against the handout and context. Sampled frames were checked for slide transitions, annotations, figures and numerical examples. This was not a verbatim listening review.",
+  "notes": [
+    "Original segment indices and start/end timestamps are retained. Review notes in brackets are editorial.",
+    "The 19 slide ranges refer to this recording only."
+  ],
+  "personal_information_removed": 0,
+  "corrections": [
+    {
+      "index": 2,
+      "text": "derived from the full Navier–Stokes equations after applying a series of the assumptions. And then we saw an analytic solution from the Blasius equations. And then if there is an external pressure gradient along the x direction, then we say that is adverse, if the boundary layer experiences the adverse pressure gradient, [Review note: The adverse case has pressure increasing downstream. An external pressure gradient can also be favorable.]"
+    },
+    {
+      "index": 5,
+      "text": "the aircraft left hand side right hand side about the longitudinal axis is symmetric so if the shape is like that airplane and cars are moving into the stream then the three forces we have three forces and three moment components right but then if this the body is a symmetric about the lift drag axis then we can ignore the side force [Review note: The symmetry plane contains the longitudinal axis. This reduction also assumes symmetric inflow and control settings.]"
+    },
+    {
+      "index": 6,
+      "text": "yaw angle and roll moment and roll moment you can ignore them and the problem reduces to a 2D case with in terms of the force lift and drag and in terms of the moment we only can think of the pitch moment here so this is an aircraft example and around the y-axis so this is x-axis and this is on the [Review note: The three components that vanish in this case are side force, yawing moment, and rolling moment.]"
+    },
+    {
+      "index": 10,
+      "text": "okay so if rotates like that left and right and there's a rolling moment and then yaw moment is the moment about the z axis and then it rotates in that direction and then we have the pitch moment pitch moment is the moment about the y axis okay so the bottom three figure shows the"
+    },
+    {
+      "index": 14,
+      "text": "okay so next slide shows the equilibrium of the flight around an aircraft so we say there is a steady flight if aircraft is flying [unclear] so this is the free stream sorry that is a free stream free stream is acting in this direction right so free stream is moving in coming in this direction with an"
+    },
+    {
+      "index": 15,
+      "text": "and angle of alpha to the X direction. Then the direction of the drag is parallel to the free stream, but at the same direction and lift is normal to the drag and thrust is the opposite to the drag. [Review note: With thrust along the straight flight path, the angle used to resolve weight is the flight-path inclination to the horizontal. On slide 17 angle of attack is measured relative to the chord.]"
+    },
+    {
+      "index": 16,
+      "text": "Then we have also the weight as well. These are the force components, lift, drag, thrust, and weight."
+    },
+    {
+      "index": 17,
+      "text": "then you should think about the moment in the x direction sorry force in the y direction force in the [unclear] direction should always should be zero that is the equilibrium flight and also same with the moment as well moment about the center of gravity of the aircraft and these are the control surface so the elevator is located"
+    },
+    {
+      "index": 18,
+      "text": "the elevator is located at the end of the horizontal tail and then it is deflecting in the same direction so the elevator moves in the same direction two elevators in the left tail and right tail vertical tail moves in the same direction [Review note: The paired elevators are on the horizontal tail. The rudder is on the vertical tail.]"
+    },
+    {
+      "index": 19,
+      "text": "to cause same direction to cause the pitch. They are related to the pitching moment. And then rudder, if you see the vertical tail and at the end of the trailing edge of the vertical tail, there is a upper rudder and lower rudder."
+    },
+    {
+      "index": 21,
+      "text": "and those ailerons is deflected in a different direction between the left wing and right wing so they are moving in opposite direction different direction opposite direction so that opposite direction so that they can create a rolling moment opposite direction and they create the rolling moment"
+    },
+    {
+      "index": 26,
+      "text": "the Reynolds number which means C_D is a function of Reynolds number"
+    },
+    {
+      "index": 31,
+      "text": "so largest thickness the largest thickness but typically for the airfoil we use the chord length rather than the maximum thickness so this is may not be a good example typically like a cylinder right so cylinder or sphere so if you have the cylinder then the you have the cross-section"
+    },
+    {
+      "index": 32,
+      "text": "of the circle and frontal area will be the area of the circle cross sections right so the body is seen from the stream suitable for thick and blunt bodies like sphere and cylinder cars truck missiles projectiles and torpedoes so we use the frontal area for the a to get the drag or like 3d [Review note: For crossflow a cylinder presents diameter times exposed span; a sphere presents a circular disk.]"
+    },
+    {
+      "index": 33,
+      "text": "planform area meaning it's from the above for example let's say that you have an aircraft you have an aircraft here you have a aircraft and you have a wing then it should be symmetric sorry bad drawing if you have a wing then planform area will be the top projected top view so there will be the"
+    },
+    {
+      "index": 34,
+      "text": "area of this trapezoid shape. So that is the planform area should be suitable for wide, slender bodies such as wings and hydrofoils. Hydrofoil is like an airfoil working underwater. And then wetted area, meaning the area exposed and then wetted by the air."
+    },
+    {
+      "index": 35,
+      "text": "so customary for surface ship and barge surface ship is the opposite of the submarine okay and then barge also is the ship so in that case the wetted area exposed by the entire air or entire water so that is important but for you for the cylinder you will you will have [unclear area expression] or"
+    },
+    {
+      "index": 36,
+      "text": "for the drag, or for the wing, the top, if it's a rectangle wing, with B for the span, half span, and C for the chord, then area will be B multiplied by the C, okay, okay, for blunt bodies or streamlined bodies, the difference between, so let's say that you have a sphere, [Review note: In A = bc, b is the full span of a rectangular wing.]"
+    },
+    {
+      "index": 43,
+      "text": "so the component of the drag due to the differences in pressure is called the pressure drag and then of course we have a friction drag so how can you calculate the friction drag if you remember the flat plate we come up with a friction factor and then friction loss right so we can calculate the friction drag"
+    },
+    {
+      "index": 46,
+      "text": "parameter is a chord and thickness here. And then we can define how thick it is by the non-dimensionalized one, thickness ratio T over C. So T over C. So if this cylinder is streamlined, meaning when your thickness is small, so this will be this shape, there will be almost"
+    },
+    {
+      "index": 48,
+      "text": "in terms of the drag and what's happening in a pressure drag. So before we move on to the realistic real circular cylinder, let's think of the inviscid case and ideal case, which means that if the flow is ideal, which means then we don't consider the viscosity, then potential flow will can be flow potential theory and also be applied."
+    },
+    {
+      "index": 49,
+      "text": "in this. So in chapter eight, we are learning the potential flow. So if the flow is ideal, then potential in this flow is applied. And since it's an ideal, we don't assume any rotation. We saw what definition of the rotation, curl V, right? Curl V is not zero for the rotational flow, but this is inviscid, irrotational, then"
+    },
+    {
+      "index": 53,
+      "text": "So in terms of the pressure, the pressure, then at the A, it becomes the highest one, the total pressure, right? U equals zero. And then it is gradually becomes a negative, becomes a small. At the 90 degree, when the velocity is the maximum, then pressure, total pressure becomes the lowest, right? [Review note: The plotted pressure minimum at C is the static pressure. The ideal flow has constant total pressure along a streamline.]"
+    },
+    {
+      "index": 56,
+      "text": "and also flow velocity on the surface is not necessarily zero in the inviscid flow what is the velocity the maximum 2U here at the top and then we don't have any flow separation so how can you derive this 2U utilize the energy conservation equation or Bernoulli equation Bernoulli equation is better so use the Bernoulli equation to get derived 2U at the top [Review note: The cylinder potential solution gives the surface speed 2U at C. Bernoulli then relates that speed to static pressure.]"
+    },
+    {
+      "index": 59,
+      "text": "this is a boundary layer velocity profile in the near the wall so at the a we have this velocity profile b c here and d so d will be the critical point where on the wall your velocity gradient du/dy becomes a zero so that we have the point of inflection [Review note: In the steady 2-D model, wall shear vanishes at incipient separation. An inflection point concerns the second derivative and is a distinct condition.]"
+    },
+    {
+      "index": 60,
+      "text": "on the surface right so beyond that we have some reverse flow we have the reverse flow component here so right so right after d we have a separation right so that's the reality so we have a boundary layer and then no-slip condition at the wall meaning the velocity is a zero u equals zero and v"
+    },
+    {
+      "index": 62,
+      "text": "here to here because we have an adverse pressure and then due to the friction the velocity cannot contain its own velocity at the favorable pressure side so due to that pressure gradient and due to the friction boundary layer separation is happening due to the adverse pressure gradient roughly in the real [Review note: The rear C-to-F region has the adverse pressure gradient.]"
+    },
+    {
+      "index": 69,
+      "text": "so here 80 degree 82 degree where drag is 0.5 while the turbulent flow separates at 120 degree where CD is as small as 0.3 so this is a smaller right so the sharp difference between the vulnerable laminar separation so I said vulnerable laminar separation so it has a wider region of the separated region [Review note: The spoken value and slide text are 0.5 for the laminar case. The inset in Fig. 7.13 labels it 1.2. Both sources show about 80–82 degrees versus about 120 degrees and C_D = 0.3 for the turbulent case.]"
+    },
+    {
+      "index": 70,
+      "text": "rather than the turbulent separation. So in a turbulent separation, it has a smaller area of the wake. So because of that, the drag is higher in laminar flow, laminar separation, than the turbulent separation. So it shows that, you know, the probably somewhere here is a laminar boundary, laminar boundary somewhere. And then due to the roughness, it may be, you may have some turbulent boundary here."
+    },
+    {
+      "index": 72,
+      "text": "10 to the fifth can be seen in many real world applications such as the dimpled golf ball. So why I say sorry is that here without any difference in the surface roughness, [unclear] should be the same. But here this one is a laminar and this is a turbulent. So I said probably V1 and V2 will be different."
+    },
+    {
+      "index": 73,
+      "text": "the V2 will be higher with the turbulent separation but if the same velocity V1 and V2 is the same then what causes the turbulent boundary layer is there is that if you put some dimple on the golf ball or so you trigger some device small small device like turbulent generator [Review note: The comparison can also be made at nearly the same Reynolds number by triggering boundary-layer transition.]"
+    },
+    {
+      "index": 77,
+      "text": "is the flow past a circular cylinder and this is a laminar this is CP along the shape so this dotted line is an inviscid an ideal one but then for the laminar probably this is the separation and turbulent this is the separation area right so probably from here you will have the"
+    },
+    {
+      "index": 79,
+      "text": "flow separation so this is a bowling ball and it entering water at the same velocity of the 25 feet per second but in B we put the patch of the nose sand roughness so you have a small sand types of the grains at the nose then you can see this so this is a"
+    },
+    {
+      "index": 81,
+      "text": "and then after the nose-sand roughness boundary layer here will be turbulent. So the turbulent boundary, turbulent boundary layer is more resistant to separation than the laminar boundary layer. So for the smooth wall we will have the laminar separation but if you have a rough surface near the nose we will have the delayed turbulent separation."
+    },
+    {
+      "index": 84,
+      "text": "the front and tail of the back as well so A has the straight front at the beginning and then straight face straight shape in directly normal to the free stream at the back and drag was the highest the C_D is 2.0 in B we streamlined at least in the front side then drag was reduced almost by half"
+    },
+    {
+      "index": 86,
+      "text": "this is a small cylinder but the drag coefficient of this one is as big as 0.15 so why is it because this is a blunt shape right so the if you think about the biplane so do you know what is a biplane let's say that this is your aircraft and you have the [Review note: Figure 7.15 marks equal drag forces on (c) and (d). It gives C_D = 0.15 for (c); it does not assign that same coefficient to (d).]"
+    },
+    {
+      "index": 88,
+      "text": "and then there's a string it has this one the funny thing is to drag the drag coefficient of the drag force by the string or truss that connects the upper wing and lower wing that is as large as the wings that drag of the wing itself okay so that's a very interesting idea so it tells us that why the having a streamlined"
+    },
+    {
+      "index": 94,
+      "text": "right so as a dramatic contrast the circular cylinder D has one-eighth the thickness but it has one three-hundredth the cross section but it has the same drag compared to the C okay so drag reduction it remains a primary focus in design of high performance vehicles and moving bodies so in my PhD [Review note: The 1/300 comparison refers to the section shown in the drawing, not the frontal area used to normalize drag.]"
+    },
+    {
+      "index": 96,
+      "text": "7.16b so y-axis is a cd and x-axis is the Reynolds number so at Reynolds number of 10 to the fifth or 10 to the sixth that's very practical so we can see that smooth flat plate parallel to the stream has the lowest pressure, lowest drag but once it"
+    },
+    {
+      "index": 97,
+      "text": "transition, then it will move into here, right? But then pigeon, seagull, sailplane, bird track, so all those are the birds, right? And then surprisingly, airfoil is located here. So it has a, our cross-section of the wing has a smaller drag than the bird itself, okay? [Review note: The graph includes both aircraft and birds.]"
+    },
+    {
+      "index": 99,
+      "text": "it doesn't have a thickness so it cannot create a lift as well right so we have to think about lift as well as drag so we want to have low drag at the same time you want to have the lift as well so to have the lift you have a pressure difference between the upper and lower PU and PL to have that you have some curvature on the shape as well right so flat plate will have no lift [Review note: This comparison concerns the aligned flat plate on the chart. A thin plate at nonzero incidence can produce lift.]"
+    },
+    {
+      "index": 100,
+      "text": "so we don't even if it's a smaller drag we don't want to have something that doesn't lift that's why we don't use [unclear] at the same time birds and wings they can fly up they can soar right so the design optimization of an aircraft is always reduced the drag while you are maintaining a pre-specified lift so for the B this is air"
+    },
+    {
+      "index": 101,
+      "text": "airship has a very small drag and this is a sphere and this is an ellipsoid so all the CD are based on the planform area except cylinders and spheres or plates normal to the flow where those three we use the frontal area"
+    },
+    {
+      "index": 103,
+      "text": "and then drag coefficients of the square cylinder at Reynolds number higher than 10 to the fourth is a given as a 2.1 from the table 7.2 so what we are going to do is calculate the Reynolds number and then see what is the CD then we calculate the drag but this drag force is uniform everywhere right so to calculate the moment"
+    },
+    {
+      "index": 105,
+      "text": "so let's calculate the Reynolds number it was 2.3 times 10 to the fifth so it's larger than 10 to the fourth"
+    },
+    {
+      "index": 107,
+      "text": "we have to calculate the frontal area so here frontal area will be length multiplied by the h this one okay so that one that area then the drag force is estimated by cd multiplied by the dynamic pressure and the area and we have that much [Review note: Using the stated dynamic pressure requires 5 squared in the numerical substitution. The printed result of about 522 lbf agrees with that calculation.]"
+    },
+    {
+      "index": 108,
+      "text": "then the bottom bending moment about the mid depth as the force is uniform will be F multiplied by the L over 2 [Review note: The moment is about the bottom. The uniform resultant acts at middepth.]"
+    },
+    {
+      "index": 110,
+      "text": "so this is a wing and for the typically wing the wing shouldn't be too thin or too thick right so typically T over C T is a thickness-to-chord thickness ratio we say that is a thickness ratio thing we say that as a thickness ratio and that is the T"
+    },
+    {
+      "index": 111,
+      "text": "thickness over chord length, T over C, and we typically have a rounded leading edge, so that flow can pass around the leading edge, and then we have the sharp trailing edge, so that it can leave the trailing edge very smoothly, without being separated, okay, so here we define, so this is a wing, this is a wing, and"
+    },
+    {
+      "index": 112,
+      "text": "How do we define an airfoil? Airfoil is the cross-section of the wing. So in airfoil, we define chord line. Cord line is the leading edge and trailing edge with the straight line connecting the leading edge and trailing edge."
+    },
+    {
+      "index": 113,
+      "text": "and camber line is the upper and exactly at each location at each location there will be a thickness and they are connecting the half thickness so the midline so that is called a camber line so there is an airfoil and the wing we saw [unclear], sorry, we have the chord and we have the span from here to here"
+    },
+    {
+      "index": 114,
+      "text": "and then if V is this direction, then lift is this direction and drag is that direction. Then dimensionless forces are defined with respect to the planform area. Area AP is the B multiplied by the C. That is the span multiplied by the C will be the area of this rectangle."
+    },
+    {
+      "index": 115,
+      "text": "that is the planform, top view of the wing and then the lift coefficient is the lift divided by the dynamic pressure divided by the planform area and drag coefficient is the drag divided by the dynamic pressure and then planform area and for low speed flow with a given roughness ratio the roughness ratio should be given as a material"
+    },
+    {
+      "index": 117,
+      "text": "the velocity multiplied by the characteristic length of the chord and divided by the kinematic viscosity okay and then this will show how the CL CD so this is a CL and this is a CD so as an example NACA 0009 foil airfoil the last"
+    },
+    {
+      "index": 118,
+      "text": "the last digit indicates the thickness of the 9% of the chord length so we keep increasing so this is an airfoil and then this is an airfoil and we sort of like inclined airfoil with respect to the infinity here then of course the drag will be increasing but at some point it will be too much inclined like how like [Review note: The last two digits in the four-digit series give maximum thickness as a percentage of chord; 09 means 9%.]"
+    },
+    {
+      "index": 119,
+      "text": "4 degrees, then flow will separate from the leading edge, so we say that is a stall, so this is the, we say that is a stall angle, so this is the, with the flap, a 60 degree flap is like this one, and no flap, that is also a stall angle, and this is a drag as well, [Review note: The figure shows different stall angles for the clean and flap-deflected sections. Four degrees is used later for an equal-incidence lift comparison, not as a universal stall angle.]"
+    },
+    {
+      "index": 120,
+      "text": "so the effect of increasing Reynolds number is to increase the maximum lift and stall angle and to reduce the drag coefficient the prototype will probably be at a higher Reynolds number 10 to the seventh or more so for takeoff and land the lift is greatly increased by deflecting a split flap which means that during the takeoff and if you are an airplane sitting near the wing you see"
+    },
+    {
+      "index": 125,
+      "text": "so that's why we want to deploy a flap but if you have a flap then we have a smaller stall angle [Review note: The smaller stall angle is a comparison for the illustrated split-flap configuration.]"
+    },
+    {
+      "index": 126,
+      "text": "which means that it's easy to stall, stall is a very very dangerous situation so we call it “silsok” (stall) so if it separates then you will have an energy when you have a sudden you know very very very loss of energy and loss of pressure on the upper surface so you will just you know fall down your aircraft will fall down so that's a very dangerous situation so you want to flap"
+    },
+    {
+      "index": 127,
+      "text": "only better short time of duration during the takeoff and landing. that's all for the chapter two of the sorry part two of the chapter seven external flow and so next time in chapter eight I talk about potential flow so you know potential flow we don't consider any viscosity so this is all inviscid and we define the velocity potential and we will see"
+    }
+  ]
+}

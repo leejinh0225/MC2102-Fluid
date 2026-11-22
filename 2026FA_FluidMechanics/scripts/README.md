@@ -143,6 +143,15 @@ node --test .\lecture11.test.mjs
 
 Week 11 Part 1은 기존 영어 `turbo` 전사와 manifest 기반 교정 절차를 사용합니다. 원시 전사는 `private-materials/transcription-staging/lecture11/`, 공개 검수본은 `transcripts/lecture11/`에 보관합니다. 검증은 전체 204구간의 시각·형식 일치, PDF 지정 연산, Blasius 경계값 문제의 독립 수치해, 두께 적분 및 수중익 예제의 양면 항력을 포함합니다.
 
+## Chapter 7 Part 2 / Lecture 12 가림막
+
+원본 PDF 19쪽 중 7쪽의 답안 가림막 12개를 확인했습니다. 원본 해시에 연결된 `lecture12_masks.json`으로 채우기·테두리 24개 연산을 비활성화합니다.
+
+```powershell
+python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture12_original.pdf ..\lecture_notes\lecture12_note.pdf --interleaved-manifest .\lecture12_masks.json --manifest-only
+python .\test_pdf_masks.py
+```
+
 ## 검증기
 
 - `validate_site.mjs`: 읽기 버튼 우선순위, 중립색 PDF 두 버튼, 템플릿·섹션·카드 구조, 제목 연결, 이미지 순서, 링크와 공개 문구를 검사

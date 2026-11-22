@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lecture 12 · Flow Past Immersed Bodies · Part 2 | MC2102</title>
+    <meta
+      name="description"
+      content="Week 12 · Chapter 7 Part 2. 원기둥의 박리와 항력, 말뚝의 굽힘모멘트, 익형의 양력과 실속을 19장으로 읽는 유체역학 학습 노트"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="index.html">MC2102 Fluid Mechanics</a>
+        <div class="header-actions">
+          <a class="header-link" href="downloads.html">PDF 다운로드</a>
+          <span class="header-meta"
+            >Lecture 12 · Flow Past Immersed Bodies · Part 2</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">Week 12 · Lecture 12</p>
+        <h1>Flow Past Immersed Bodies · Part 2.</h1>
+        <p class="hero__lead">
+          원기둥 뒤의 낮은 압력이 만드는 항력에서 출발해, 물속 말뚝의
+          굽힘모멘트를 계산하고 날개의 양력·항력 곡선을 읽습니다.
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">날짜 미기재</span>
+          <span class="meta-chip">원본 슬라이드 19장</span>
+          <span class="meta-chip">영어 강의 스크립트 대조</span>
+          <span class="meta-chip">수업 대체 + 시험 대비</span>
+        </div>
+        <div class="button-row">
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture12_note.pdf"
+            download="lecture12_note.pdf"
+            type="application/pdf"
+            >가림막 제거 PDF 다운로드</a
+          >
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture12_original.pdf"
+            download="lecture12_original.pdf"
+            type="application/pdf"
+            >원본 PDF 다운로드</a
+          >
+          <a class="button" href="index.html">강의 목록</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <main id="main" class="content">
+        <section
+          class="editorial-section section-divider"
+          id="overview"
+          aria-labelledby="overview-title"
+        >
+          <p class="section-kicker">Lecture overview</p>
+          <h2 class="section-title" id="overview-title">
+            같은 흐름에서도 원기둥과 날개가 받는 힘은 다릅니다.
+          </h2>
+          <p class="section-lead">
+            원기둥의 뒤쪽에서는 경계층이 떨어지며 압력 회복이 달라집니다.
+            날개에서는 받음각과 플랩이 양력과 항력을 함께 바꿉니다. 측정 곡선을
+            실제 힘으로 환산할 때 두 경우를 연결하는 것은 동압과 기준면적입니다.
+          </p>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-map"
+          aria-labelledby="map-title"
+        >
+          <p class="section-kicker">Concept map</p>
+          <h2 class="section-title" id="map-title">
+            힘의 방향에서 형상별 계수와 하중까지
+          </h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. 어떤 힘을 구할까요?</h3>
+              <p>
+                자유류 방향으로 항력을, 수직 방향으로 양력을 정의합니다. 기체의
+                세 축은 각 조종면이 일으키는 회전과 연결됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 항력은 어디서 생길까요?</h3>
+              <p>
+                원기둥의 앞뒤 압력을 비교하고, 박리 위치와 후류 폭이 압력 항력을
+                바꾸는 과정을 읽습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 계수를 어떻게 쓸까요?</h3>
+              <p>
+                말뚝은 정면면적과 폭 기준 Re를, 날개는 평면면적과 시위 기준 Re를
+                써서 도표의 계수를 실제 힘으로 바꿉니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-summary"
+          aria-labelledby="concept-summary-title"
+        >
+          <p class="section-kicker">Content summary</p>
+          <h2 class="section-title" id="concept-summary-title">
+            Lecture 12 핵심 개념 요약
+          </h2>
+          <p class="section-lead">
+            항력의 성분과 기준면적을 구별한 뒤, 원기둥·말뚝·날개에 같은 힘의
+            정의를 적용합니다.
+          </p>
+          <div class="note-stack">
+            <div class="card">
+              <h3>힘의 방향부터 정합니다</h3>
+              <span class="formula">T = D + W sin γ, L = W cos γ</span>
+              <p>
+                상대 바람에 평행한 성분이 항력, 수직인 성분이 양력입니다.
+                직선으로 일정하게 상승하며 추력이 경로와 평행하면, 추력은 항력과
+                무게의 경로 성분을 함께 감당합니다. 수평비행에서는 양력과 무게가
+                같습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>항력계수에는 면적 선택이 들어갑니다</h3>
+              <span class="formula">D = C<sub>D</sub> (½ρV²) A, Re = VL/ν</span>
+              <p>
+                표에 쓰인 형상·방향·Re와 기준면적을 확인합니다. 정면에서 본
+                옆바람 속 원기둥, 위에서 본 날개, 물과 닿은 선체는 서로 다른
+                면적을 씁니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>뒤쪽 압력 회복이 원기둥의 항력을 가릅니다</h3>
+              <span class="formula"
+                >C<sub>D</sub> = C<sub>D,press</sub> + C<sub>D,fric</sub></span
+              >
+              <p>
+                이상유동은 앞뒤 압력이 대칭이고 전단이 없어 항력이 0입니다. 점성
+                유동은 역압력구배 아래에서 박리합니다. 난류 경계층은 벽 근처에
+                운동량을 공급하여 더 뒤에서 떨어질 수 있고, 이때 후류가 좁아지면
+                압력 항력이 줄어듭니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>작은 물체라도 형상에 따라 큰 항력을 냅니다</h3>
+              <span class="formula"
+                >D₁ = D₂ ⇔ C<sub>D,1</sub> A₁ = C<sub>D,2</sub> A₂ (같은
+                q)</span
+              >
+              <p>
+                정면 폭이 같은 세 형상에서 꼬리를 유선형으로 다듬자 그림의
+                항력계수는 2.0에서 0.15까지 작아집니다. 같은 동압에서 서로 다른
+                크기의 두 물체가 같은 항력을 내는 조건은 계수와 기준면적의 곱이
+                같다는 것입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>균일한 항력은 중간 높이에 작용합니다</h3>
+              <span class="formula">M<sub>O</sub> = D(L/2) ≈ 5,220 ft·lbf</span>
+              <p>
+                사각 말뚝의 폭 0.5 ft로 Re를 구하면 2.27×10⁵이므로 주어진 C<sub
+                  >D</sub
+                >
+                = 2.1을 사용합니다. 물에 노출된 면적 10 ft²에 작용하는 항력은 약
+                522 lbf입니다. 깊이 20 ft의 절반인 10 ft가 바닥까지의
+                모멘트팔입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>날개는 양력과 항력을 같은 조건에서 읽습니다</h3>
+              <span class="formula"
+                >Re<sub>c</sub> = Vc/ν, L/D = C<sub>L</sub>/C<sub>D</sub></span
+              >
+              <p>
+                받음각을 증가시키면 양력곡선이 거의 직선으로 올라가다가 실속
+                부근에서 정점을 지납니다. NACA 0009 그림에서 60° 플랩을 내리면
+                같은 작은 받음각에서 더 큰 양력과 더 큰 항력을 얻습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="source-section"
+          id="slide-01"
+          aria-labelledby="slide-01-title"
+        >
+          <p class="section-kicker">Source slide 01 · Chapter overview</p>
+          <h2 class="section-title" id="slide-01-title">
+            경계층에서 물체가 받는 힘으로
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-01.jpg"
+                alt="Chapter 7 Part 2 슬라이드 1: 경계층에서 물체가 받는 힘으로"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 1/19</span>
+              <span>Part 2 · 00:00:00–00:01:34</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>이번 강의에서 풀 질문</h3>
+              <p>
+                원기둥과 날개를 같은 속도의 흐름에 놓으면 어느 쪽의 항력이
+                클까요? 물체의 크기만으로는 답할 수 없습니다. 앞전에서 출발한
+                유동이 어디서 떨어지고, 뒤쪽의 압력이 얼마나 회복되는지가 힘을
+                바꿉니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Chapter 7에서의 위치</h3>
+              <p>
+                7.1–7.5절에서는 외부유동과 평판 경계층, 압력구배와 박리를
+                다뤘습니다. 이번에는 7.6절에서 물체가 받는 항력을 압력과 마찰로
+                나누고, 7.7절에서 날개가 만드는 양력과 항력을 받음각별로
+                읽습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-02"
+          aria-labelledby="slide-02-title"
+        >
+          <p class="section-kicker">Source slide 02 · Force and moment axes</p>
+          <h2 class="section-title" id="slide-02-title">
+            대칭 비행에서 남는 두 힘과 한 모멘트
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-02.jpg"
+                alt="Chapter 7 Part 2 슬라이드 2: 대칭 비행에서 남는 두 힘과 한 모멘트"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 2/19</span>
+              <span>Part 2 · 00:01:34–00:04:38</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>힘은 자유류 방향, 모멘트는 회전축으로 읽습니다</h3>
+              <p>
+                Drag(항력)는 상대 유동에 평행하고 lift(양력)는 그에 수직입니다.
+                좌우 방향으로는 side force(측력)가 작용할 수 있습니다. 그림에서
+                기체 길이 방향 x축 둘레 회전은 roll(롤), 날개 폭 방향 y축 둘레
+                회전은 pitch(피치), 수직 z축 둘레 회전은 yaw(요)입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>대칭면 양쪽을 짝지어 보기</h3>
+              <p>
+                좌우 대칭인 기체가 옆미끄럼 없이 대칭적인 자세와 조종면 설정으로
+                비행하면, 양 날개의 측력·롤 모멘트·요 모멘트 성분은 서로
+                상쇄됩니다. 중심을 지나는 세로 대칭면에서 양력, 항력, 피칭
+                모멘트를 다루면 됩니다. 양력이 좌우에서 같은 방향으로 작용한다는
+                점이 측력과 다릅니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-03"
+          aria-labelledby="slide-03-title"
+        >
+          <p class="section-kicker">Source slide 03 · Steady flight</p>
+          <h2 class="section-title" id="slide-03-title">
+            정상 상승에서는 무게를 비행경로의 두 축에 투영합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-03.jpg"
+                alt="Chapter 7 Part 2 슬라이드 3: 정상 상승에서는 무게를 비행경로의 두 축에 투영합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 3/19</span>
+              <span>Part 2 · 00:04:38–00:06:06</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>비행경로를 따라 작용하는 힘</h3>
+              <span class="formula">T − D − W sin γ = 0</span>
+              <p>
+                속도가 일정한 직선 상승에서 추력 T가 경로와 평행하다고 둡니다.
+                경로 위쪽을 양으로 잡으면 항력 D와 무게 W의 경로 성분은 모두
+                뒤쪽입니다. 따라서 필요한 추력은 D + W sin γ입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>비행경로에 수직인 힘</h3>
+              <span class="formula">L − W cos γ = 0</span>
+              <p>
+                양력은 상대 바람에 수직입니다. 무게의 같은 축 성분과 평형을
+                이루므로 L = W cos γ입니다. 수평비행은 γ = 0이어서 L = W, T =
+                D가 됩니다. 자세까지 일정하려면 무게중심에 대한 모멘트의 합도
+                0이어야 합니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-03">
+              <h3>그림 속 두 종류의 각도</h3>
+              <p>
+                이 그림은 수평선에 대한 경로의 기울기를 α로 표시합니다. 여기서는
+                무게를 분해하는 각을 γ로 적었습니다. 17쪽의 받음각 α는 시위선과
+                상대 바람 사이의 각입니다. 수평비행에서도 받음각은 0이 아닐 수
+                있습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 3쪽 힘 그림 · 17쪽 날개 그림 · NASA Forces in a
+                  Climb</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-04"
+          aria-labelledby="slide-04-title"
+        >
+          <p class="section-kicker">
+            Source slide 04 · Flight control surfaces
+          </p>
+          <h2 class="section-title" id="slide-04-title">
+            조종면의 위치를 보면 회전축을 찾을 수 있습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-04.jpg"
+                alt="Chapter 7 Part 2 슬라이드 4: 조종면의 위치를 보면 회전축을 찾을 수 있습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 4/19</span>
+              <span>Part 2 · 00:06:06–00:08:06</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Elevator(승강타)와 rudder(방향타)</h3>
+              <p>
+                수평꼬리날개 뒤의 승강타를 좌우 같은 방향으로 움직이면 꼬리의
+                수직력이 달라집니다. 무게중심에서 뒤로 떨어진 위치에 이 힘이
+                작용해 기수가 들리거나 숙여지는 피칭 모멘트가 생깁니다.
+                수직꼬리날개 뒤의 방향타는 꼬리에 옆힘을 만들어 기수를 좌우로
+                돌립니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Aileron(보조익)</h3>
+              <p>
+                주날개 바깥쪽의 좌우 보조익을 반대 방향으로 움직이면 양 날개의
+                양력에 차이가 납니다. 한쪽 날개가 올라가고 다른 쪽이 내려가면서
+                기체가 길이축 둘레로 구릅니다. 그림의 세 상자는 위에서부터
+                pitch, yaw, roll 순서입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-05"
+          aria-labelledby="slide-05-title"
+        >
+          <p class="section-kicker">Source slide 05 · Immersed bodies</p>
+          <h2 class="section-title" id="slide-05-title">
+            물체 표면에서 시작해 힘과 모멘트를 구합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-05.jpg"
+                alt="Chapter 7 Part 2 슬라이드 5: 물체 표면에서 시작해 힘과 모멘트를 구합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 5/19</span>
+              <span>Part 2 · 00:08:06–00:08:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>Blunt body와 streamlined body</h3>
+              <p>
+                흐름을 가로막는 둔한 물체에서는 유동이 일찍 떨어지고 뒤에 넓은
+                후류가 생기기 쉽습니다. 뒤로 갈수록 완만해지는 유선형에서는
+                유동이 더 오래 붙어 뒤쪽 압력이 회복될 수 있습니다. 같은 정면
+                폭의 두 물체라도 항력이 다른 이유입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>세 힘과 세 모멘트</h3>
+              <p>
+                표면의 각 지점에는 표면에 수직인 압력과 접선 방향의 전단응력이
+                작용합니다. 이를 전체 표면에 걸쳐 더하면 세 방향의 합력을, 그
+                힘이 기준점에서 떨어진 거리까지 고려하면 세 축에 대한 모멘트를
+                얻습니다. 원하는 방향으로 합력을 투영한 것이 항력 또는
+                양력입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-06"
+          aria-labelledby="slide-06-title"
+        >
+          <p class="section-kicker">Source slide 06 · Reference area</p>
+          <h2 class="section-title" id="slide-06-title">
+            항력계수의 분모에는 어떤 면적이 들어갈까요?
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-06.jpg"
+                alt="Chapter 7 Part 2 슬라이드 6: 항력계수의 분모에는 어떤 면적이 들어갈까요?"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 6/19</span>
+              <span>Part 2 · 00:08:40–00:13:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>항력계수와 레이놀즈수</h3>
+              <span class="formula"
+                >q = ½ρV², C<sub>D</sub> = D/(qA), Re = VL/ν</span
+              >
+              <p>
+                q는 자유류의 동압, A는 해당 계수의 기준면적, L은 특성길이입니다.
+                저속에서 형상이 닮고 방향·상대 조도가 같다면 C<sub>D</sub>의
+                변화를 Re로 비교할 수 있습니다. 힘을 구할 때는 표에서 계수를
+                정한 것과 같은 면적을 써야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>정면·평면·젖은 면적</h3>
+              <p>
+                Frontal area(정면 투영면적)는 유동을 정면에서 바라본 윤곽입니다.
+                지름 d인 구는 πd²/4이고, 지름 d에 노출 길이 b인 원기둥이 흐름을
+                옆으로 받으면 db입니다. Planform area(평면 투영면적)는 날개를
+                위에서 본 면적으로 직사각형 날개에서 bc입니다. Wetted area(젖은
+                면적)는 선체 등에서 실제 유체와 접촉하는 표면적입니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>면적 표기만 바꾸면 계수는 어떻게 될까요?</h3>
+              <span class="formula"
+                >C<sub>D,1</sub> A₁ = C<sub>D,2</sub> A₂ = D/q</span
+              >
+              <p>
+                같은 실험에서 D와 q는 이미 정해져 있습니다. 기준면적을 두 배로
+                쓰면 그에 맞는 계수는 절반이어야 같은 항력이 나옵니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 항력계수 정의를 같은 실험값에 두 번 적용한
+                  관계</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-07"
+          aria-labelledby="slide-07-title"
+        >
+          <p class="section-kicker">Source slide 07 · Drag components</p>
+          <h2 class="section-title" id="slide-07-title">
+            표면 전단과 앞뒤 압력차가 항력을 나눠 가집니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-07.jpg"
+                alt="Chapter 7 Part 2 슬라이드 7: 표면 전단과 앞뒤 압력차가 항력을 나눠 가집니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 7/19</span>
+              <span>Part 2 · 00:13:40–00:18:10</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>항력의 두 성분</h3>
+              <span class="formula"
+                >D = D<sub>press</sub> + D<sub>fric</sub>, C<sub>D</sub> = C<sub
+                  >D,press</sub
+                >
+                + C<sub>D,fric</sub></span
+              >
+              <p>
+                마찰 항력은 전단력의 유동 방향 성분을 적분한 값입니다. 압력
+                항력은 표면 압력에 의한 힘의 유동 방향 합입니다. 앞 정체점의
+                압력은 높은데 박리 후 뒤쪽 압력이 회복되지 않으면 뒤에서 앞으로
+                미는 힘이 작아져 큰 항력이 남습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>두께비에 따라 무엇이 바뀌는지 읽기</h3>
+              <p>
+                그림 (a)는 Re<sub>c</sub> = 10⁶에서 시위 c에 대한 두께 t의 비를
+                바꾼 결과입니다. 왼쪽의 얇은 형상에서는 총항력 중 마찰의 비중이
+                크고, 오른쪽의 원기둥에 가까운 형상에서는 압력의 비중이 큽니다.
+                세로축은 힘의 백분율이므로 비율만으로 마찰력 자체의 증감을
+                결정할 수 없습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>아래 그래프에 곡선이 두 개인 이유</h3>
+              <p>
+                폭 b가 같을 때 앞에서 보면 면적은 tb, 위에서 보면 cb입니다.
+                동일한 힘을 작은 면적 tb로 나누므로 t &lt; c인 구간에서는
+                정면면적 기준 계수가 더 큽니다. t = c에서는 두 면적이 같아 두
+                곡선이 만납니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-08"
+          aria-labelledby="slide-08-title"
+        >
+          <p class="section-kicker">Source slide 08 · Ideal cylinder flow</p>
+          <h2 class="section-title" id="slide-08-title">
+            이상 원기둥에서는 앞뒤 압력이 회복되어 항력이 0입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-08.jpg"
+                alt="Chapter 7 Part 2 슬라이드 8: 이상 원기둥에서는 앞뒤 압력이 회복되어 항력이 0입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 8/19</span>
+              <span>Part 2 · 00:18:10–00:22:32</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>표면 속도와 정압을 나란히 읽기</h3>
+              <p>
+                앞 정체점 A와 뒤 정체점 F에서는 표면 속도가 0이고, 가장 위의
+                C에서는 2U입니다. U는 멀리 상류의 속도입니다. A에서 C로
+                가속하면서 정압이 떨어지고 C에서 F로 감속하면서 정압이
+                회복됩니다. 비점성 벽에서는 표면을 뚫고 들어가는 속도가 0이어도
+                접선 속도는 남을 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Zero drag가 나오는 조건</h3>
+              <p>
+                비점성·비압축성·비회전 유동이 순환 없이 원기둥을 지나는
+                모델입니다. 앞뒤 압력분포가 대칭이어서 압력 항력이 상쇄되고,
+                비점성 가정으로 마찰 항력도 0입니다. 실제 원기둥에서 측정되는
+                유한한 항력을 설명하려면 다음 쪽의 점성과 박리가 필요합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>속도 그래프를 압력계수로 바꾸기</h3>
+              <span class="formula"
+                >C<sub>p</sub> = (p − p∞)/(½ρU²) = 1 − (uₛ/U)² = 1 − 4
+                sin²θ</span
+              >
+              <p>
+                θ를 앞 정체점에서 재면 원기둥 포텐셜 해의 표면 속력은 uₛ = 2U
+                sin θ입니다(위쪽 반원). 이를 베르누이 식에 대입하면 A, C, F의
+                압력계수는 각각 1, −3, 1입니다. C에서 가장 작은 것은 정압입니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 8쪽 표면 속도분포와 베르누이 식으로 검산</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-09"
+          aria-labelledby="slide-09-title"
+        >
+          <p class="section-kicker">Source slide 09 · Viscous cylinder flow</p>
+          <h2 class="section-title" id="slide-09-title">
+            원기둥 뒤에서 경계층이 압력 상승을 견디지 못하면
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-09.jpg"
+                alt="Chapter 7 Part 2 슬라이드 9: 원기둥 뒤에서 경계층이 압력 상승을 견디지 못하면"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 9/19</span>
+              <span>Part 2 · 00:22:32–00:26:19</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>앞쪽 가속과 뒤쪽 감속</h3>
+              <p>
+                정지한 벽에서는 no-slip condition(점착조건)으로 유속이 0입니다.
+                앞쪽 A에서 위쪽 C까지는 대체로 바깥 유속이 커지고 압력이
+                떨어지는 순압력구배입니다. 뒤쪽 C에서 F로 갈 때는 더 높은 압력
+                쪽으로 흘러야 하므로 역압력구배가 걸립니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>벽 근처에서 먼저 생기는 변화</h3>
+              <p>
+                벽 근처의 유체는 운동량이 작습니다. 하류 압력이 계속 높아지면 이
+                층이 먼저 감속하고, 벽의 속도 기울기가 0이 되는 지점을 지나
+                역류와 박리 후류가 나타날 수 있습니다. 뒤쪽 정압이 이상유동만큼
+                회복되지 않아 압력 항력이 남고, 벽 전단은 마찰 항력에
+                기여합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>영상의 속도분포에서 박리점을 찾는 법</h3>
+              <span class="formula">τ<sub>w</sub> = μ (∂u/∂n)벽 = 0</span>
+              <p>
+                정상 2차원 박리의 시작은 벽에서 잰 접선속도 u의 1차 기울기로
+                판단합니다. 속도분포의 변곡은 2차 미분에 관한 조건입니다. 난류
+                경계층에서는 바깥쪽의 큰 운동량이 벽 근처로 운반되어 같은
+                역압력구배를 더 오래 견딜 수 있습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 9쪽 화면 필기와 벽 전단응력 정의 · n은 벽에서
+                  바깥으로 향하는 좌표</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-10"
+          aria-labelledby="slide-10-title"
+        >
+          <p class="section-kicker">Source slide 10 · Separation angle</p>
+          <h2 class="section-title" id="slide-10-title">
+            층류·난류 박리는 후류 폭과 뒤쪽 압력을 바꿉니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-10.jpg"
+                alt="Chapter 7 Part 2 슬라이드 10: 층류·난류 박리는 후류 폭과 뒤쪽 압력을 바꿉니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 10/19</span>
+              <span>Part 2 · 00:26:19–00:33:14</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>같은 원기둥의 서로 다른 후류</h3>
+              <p>
+                앞 정체점에서 각도를 잽니다. 그림의 층류 경계층은 약 82°에서
+                떨어져 넓은 후류를 만듭니다. 난류 경계층은 약 120°까지 붙어
+                있어서 후류가 좁습니다. Re<sub>D</sub>가 약 10⁵인 비교에서
+                거칠기 등의 교란이 경계층을 천이시킬 수 있다는 것이 강의의
+                설명입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>압력계수 그래프 읽기</h3>
+              <p>
+                가로축은 표면각, 세로축은 압력계수입니다. 이상유동 곡선은 뒤
+                정체점에서 앞과 같은 값으로 돌아옵니다. 실측 곡선은 뒤쪽에서
+                낮은 압력에 머물며, 층류 박리의 뒤쪽 압력이 난류 박리 때보다 더
+                낮습니다. 이 압력 회복 차이가 난류 쪽의 작은 항력으로
+                이어집니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-10">
+              <h3>층류 항력계수의 본문값과 그림값</h3>
+              <p>
+                슬라이드 본문과 강의 설명(약 28분 08초)은 층류 C<sub>D</sub> =
+                0.5, 박리각 약 80°를 제시합니다. 같은 페이지의 그림 7.13(a)에는
+                C<sub>D</sub> = 1.2와 82°가 쓰여 있습니다. 난류의 C<sub>D</sub>
+                = 0.3과 120°는 양쪽이 일치합니다. 수치를 인용할 때는 본문값인지
+                그림값인지 함께 적으면 됩니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 그림 7.13(a)·(b), 본문, 영어 전사 69구간
+                  대조</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-11"
+          aria-labelledby="slide-11-title"
+        >
+          <p class="section-kicker">Source slide 11 · Water-entry experiment</p>
+          <h2 class="section-title" id="slide-11-title">
+            같은 속도로 물에 들어가는 두 볼링공
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-11.jpg"
+                alt="Chapter 7 Part 2 슬라이드 11: 같은 속도로 물에 들어가는 두 볼링공"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 11/19</span>
+              <span>Part 2 · 00:33:14–00:35:03</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>비교 조건은 입수 속도 25 ft/s</h3>
+              <p>
+                왼쪽은 매끈한 공, 오른쪽은 물을 처음 만나는 앞부분에 모래
+                거칠기를 붙인 공입니다. 공을 따라 내려오는 물의 경계가 표면에서
+                어디쯤 떨어지는지 비교합니다. 오른쪽에서는 표면을 더 오래 따라간
+                뒤에 떨어집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>거칠기가 박리를 늦추는 과정</h3>
+              <p>
+                앞부분의 교란으로 경계층이 더 일찍 난류로 천이하면, 벽 가까운
+                유체가 바깥쪽에서 운동량을 공급받아 더 뒤에서 박리할 수
+                있습니다. 강의가 골프공 딤플과 연결하는 지점입니다. 사진은 박리
+                위치의 차이를 보여 주며 항력의 수치를 직접 측정해 주지는
+                않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-12"
+          aria-labelledby="slide-12-title"
+        >
+          <p class="section-kicker">Source slide 12 · Body streamlining</p>
+          <h2 class="section-title" id="slide-12-title">
+            정면 폭이 같아도 꼬리 모양에 따라 항력이 달라집니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-12.jpg"
+                alt="Chapter 7 Part 2 슬라이드 12: 정면 폭이 같아도 꼬리 모양에 따라 항력이 달라집니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 12/19</span>
+              <span>Part 2 · 00:35:03–00:40:46</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>그림 (a)에서 (c)까지 한 번에 한 형상씩 바꾸기</h3>
+              <span class="formula">C<sub>D</sub> ≈ 2.0 → 1.1 → 0.15</span>
+              <p>
+                세 형상의 정면 폭은 같습니다. 앞뒤가 평평한 (a)의 앞부분을
+                둥글게 한 것이 (b)입니다. 여기에 완만히 좁아지는 꼬리를 더한
+                (c)는 뒤쪽의 박리를 늦추고 뒤쪽 압력 회복을 돕습니다. 자료는 Re
+                &gt; 100에서 유선형화를 통한 압력 항력 감소의 중요성을
+                강조합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>작은 원기둥 (d)가 보여 주는 비교</h3>
+              <p>
+                그림에 따르면 (d)의 두께는 (c)의 1/8, 그림에 보이는 단면의
+                넓이는 약 1/300인데 두 물체의 항력은 같습니다. 강의에서는
+                복엽기의 날개 사이를 잇는 가는 지지재도 형상에 따라 상당한
+                항력을 낼 수 있다는 예를 듭니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>같은 항력과 같은 계수를 구별하기</h3>
+              <span class="formula"
+                >D<sub>c</sub> = D<sub>d</sub> ⇒ C<sub>D,c</sub> A<sub>c</sub> =
+                C<sub>D,d</sub> A<sub>d</sub></span
+              >
+              <p>
+                같은 유체·속도에서 계수와 정면 투영면적의 곱이 같다는 뜻입니다.
+                폭 방향 길이까지 같다면 정면 투영면적의 비는 두께의 비
+                1/8입니다. 옆에서 본 형상 단면적의 비 1/300을 항력식의 정면면적
+                비로 대입하면 다른 답이 나옵니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 그림 7.15의 치수 비교와 6쪽 기준면적 정의</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-13"
+          aria-labelledby="slide-13-title"
+        >
+          <p class="section-kicker">
+            Source slide 13 · Drag-coefficient charts
+          </p>
+          <h2 class="section-title" id="slide-13-title">
+            형상별 항력 도표에서 올바른 곡선을 고르는 순서
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-13.jpg"
+                alt="Chapter 7 Part 2 슬라이드 13: 형상별 항력 도표에서 올바른 곡선을 고르는 순서"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 13/19</span>
+              <span>Part 2 · 00:40:46–00:43:55</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>형상과 방향을 먼저 고릅니다</h3>
+              <p>
+                왼쪽 도표는 2차원 물체, 오른쪽은 3차원 물체의 자료입니다. 유동에
+                나란한 얇은 평판과 유동을 정면으로 받는 평판은 다른 곡선입니다.
+                형상과 방향을 고른 뒤 가로 로그축에서 Re를 찾아 해당 곡선과
+                만나는 높이를 세로축 C<sub>D</sub>로 읽습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>힘으로 환산하기 전에 면적 확인</h3>
+              <p>
+                강의 도표에서 원기둥·구·유동에 수직인 평판은 정면면적을, 다른
+                곡선은 도표가 지정한 평면 투영면적을 기준으로 읽습니다. 물체가
+                달라지면 같은 C<sub>D</sub>라도 면적이 달라 실제 항력도
+                달라집니다. 항공기에서는 필요한 양력을 유지할 수 있는지도 함께
+                보아야 합니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-13">
+              <h3>평판을 나란히 둔 조건</h3>
+              <p>
+                강의의 저항 비교는 흐름과 나란한 평판을 가리킵니다. 평판도
+                받음각이 생기면 윗면과 아랫면 압력에 차이가 생겨 양력을 낼 수
+                있습니다. 날개 단면의 두께가 양력 발생의 필수조건인 것으로
+                일반화하면 안 됩니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 그림 7.16의 평판 방향 · NASA Factors That
+                  Affect Lift</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-14"
+          aria-labelledby="slide-14-title"
+        >
+          <p class="section-kicker">Source slide 14 · Square piling example</p>
+          <h2 class="section-title" id="slide-14-title">
+            사각 말뚝의 항력에서 바닥 굽힘모멘트까지
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-14.jpg"
+                alt="Chapter 7 Part 2 슬라이드 14: 사각 말뚝의 항력에서 바닥 굽힘모멘트까지"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 14/19</span>
+              <span>Part 2 · 00:43:55–00:45:04</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>주어진 양과 구하는 양</h3>
+              <p>
+                정사각형 단면 말뚝의 한 변은 h = 6 in = 0.5 ft, 물에 잠긴 길이는
+                L = 20 ft입니다. 물은 V = 5 ft/s로 수평하게 흐릅니다. 해수의
+                밀도는 ρ = 1.99 slug/ft³, 동점성계수는 ν = 0.000011 ft²/s입니다.
+                목표는 바닥의 굽힘모멘트입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>길이 두 개의 역할을 나눕니다</h3>
+              <span class="formula">Re<sub>h</sub> = Vh/ν, A = hL</span>
+              <p>
+                흐름이 만나는 단면의 폭 h로 Re를 구합니다. 항력을 받을 면적에는
+                물에 잠긴 전체 길이 L도 들어갑니다. 문제의 표는 Re<sub>h</sub> ≥
+                10⁴인 정면 사각기둥에 C<sub>D</sub> = 2.1을 줍니다. 이 조건을
+                먼저 확인한 뒤 합력과 작용점을 구합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-15"
+          aria-labelledby="slide-15-title"
+        >
+          <p class="section-kicker">
+            Source slide 15 · Uniform load and moment
+          </p>
+          <h2 class="section-title" id="slide-15-title">
+            항력 522 lbf가 바닥 모멘트 5,220 ft·lbf가 되는 과정
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-15.jpg"
+                alt="Chapter 7 Part 2 슬라이드 15: 항력 522 lbf가 바닥 모멘트 5,220 ft·lbf가 되는 과정"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 15/19</span>
+              <span>Part 2 · 00:45:04–00:46:01</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1. 계수와 정면면적 선택</h3>
+              <span class="formula"
+                >Re<sub>h</sub> = (5)(0.5)/0.000011 ≈ 2.27 × 10⁵, A = (20)(0.5)
+                = 10 ft²</span
+              >
+              <p>
+                Re<sub>h</sub>가 10⁴보다 크므로 주어진 계수 2.1을 씁니다. 하중을
+                받는 면은 물길을 향해 선 폭 0.5 ft, 높이 20 ft의 직사각형입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 동압에서 항력으로</h3>
+              <span class="formula">q = ½(1.99)(5²) = 24.875 lbf/ft²</span
+              ><span class="formula"
+                >D = C<sub>D</sub> qA = (2.1)(24.875)(10) = 522.375 lbf ≈ 522
+                lbf</span
+              >
+              <p>
+                동압에 정면면적을 곱하면 힘 단위가 됩니다. 여기에 정사각기둥의
+                무차원 항력계수를 적용합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 바닥을 기준으로 모멘트 계산</h3>
+              <span class="formula"
+                >M<sub>O</sub> = D(L/2) ≈ (522)(10) = 5,220 ft·lbf</span
+              >
+              <p>
+                폭과 유속이 깊이에 따라 일정하므로 단위 높이당 항력이
+                균일합니다. 직사각형 분포의 합력은 중간 높이에서 작용하므로 바닥
+                O까지의 모멘트팔은 10 ft입니다. 반올림 전 항력을 쓰면 5,223.75
+                ft·lbf입니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-15">
+              <h3>수치 대입식에 빠진 제곱</h3>
+              <p>
+                원본은 기호식에 V²를 쓰지만 바로 뒤 숫자 대입에서는 (5)로
+                인쇄합니다. 인쇄된 최종값 522 lbf와 동압의 차원은 (5²)를 넣었을
+                때 일치합니다. 위 계산 카드에 제곱을 반영했습니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 15쪽 항력의 정의·대입식·최종값 검산</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-16"
+          aria-labelledby="slide-16-title"
+        >
+          <p class="section-kicker">Source slide 16 · Airfoil geometry</p>
+          <h2 class="section-title" id="slide-16-title">
+            시위선과 캠버선으로 날개 단면 읽기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-16.jpg"
+                alt="Chapter 7 Part 2 슬라이드 16: 시위선과 캠버선으로 날개 단면 읽기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 16/19</span>
+              <span>Part 2 · 00:46:01–00:48:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>날개와 익형</h3>
+              <p>
+                Wing(날개)은 유한한 폭을 가진 3차원 물체이고 airfoil(익형)은
+                날개를 잘라 얻은 단면입니다. 물에서 같은 역할을 하는 것이
+                hydrofoil(수중익)입니다. 목적은 자유류에 수직인 힘을 크게
+                얻으면서 항력을 줄이는 것입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>한 장의 단면도에서 네 길이 찾기</h3>
+              <p>
+                시위선(chord line)은 앞전과 뒷전을 잇는 직선이며, 그 길이가
+                c입니다. 캠버선(mean camber line)은 윗면과 아랫면 사이의
+                중간점을 따라갑니다. t는 최대 두께이고 날개 전체의 좌우 폭은
+                span b입니다. 강의가 예로 든 통상적인 단면은 비교적 얇고(t/c ≤
+                0.24) 앞전이 둥글며 뒷전이 뾰족합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-17"
+          aria-labelledby="slide-17-title"
+        >
+          <p class="section-kicker">
+            Source slide 17 · Lift and drag coefficients
+          </p>
+          <h2 class="section-title" id="slide-17-title">
+            받음각과 시위 레이놀즈수가 양력·항력계수를 정합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-17.jpg"
+                alt="Chapter 7 Part 2 슬라이드 17: 받음각과 시위 레이놀즈수가 양력·항력계수를 정합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 17/19</span>
+              <span>Part 2 · 00:48:40–00:50:15</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>같은 동압과 평면면적으로 정규화</h3>
+              <span class="formula"
+                >A<sub>p</sub> = bc, C<sub>L</sub> = L/(½ρV²A<sub>p</sub>),
+                C<sub>D</sub> = D/(½ρV²A<sub>p</sub>)</span
+              >
+              <p>
+                여기서 L은 양력, b는 전체 날개폭, c는 시위입니다. 그림과 같이
+                시위가 일정한 직사각형 날개를 위에서 보면 면적은 bc입니다. 날개
+                표면의 윗면과 아랫면 넓이를 더하면 다른 기준이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>계수를 찾는 두 좌표</h3>
+              <span class="formula"
+                >Re<sub>c</sub> = Vc/ν, C<sub>L</sub> = f₁(α, Re<sub>c</sub>),
+                C<sub>D</sub> = f₂(α, Re<sub>c</sub>)</span
+              >
+              <p>
+                받음각 α는 자유류 방향과 시위선이 이루는 각입니다. 형상과 상대
+                조도를 정해 둔 저속 유동에서 받음각과 시위 기준 Re에 따라 두
+                계수가 달라집니다. 두 함수는 각각 양력과 항력의 실험 곡선을
+                뜻합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>같은 기준으로 읽은 양항비</h3>
+              <span class="formula">L/D = C<sub>L</sub>/C<sub>D</sub></span>
+              <p>
+                두 힘을 똑같은 qA<sub>p</sub>로 나누었으므로 이 인자가
+                약분됩니다. 같은 받음각·Re·플랩 설정에서 얻은 두 계수를 짝지어야
+                그 상태의 양항비가 됩니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 17쪽 두 계수 정의의 비</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-18"
+          aria-labelledby="slide-18-title"
+        >
+          <p class="section-kicker">Source slide 18 · NACA 0009 and stall</p>
+          <h2 class="section-title" id="slide-18-title">
+            받음각을 키울 때 양력과 항력은 어떻게 변할까요?
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-18.jpg"
+                alt="Chapter 7 Part 2 슬라이드 18: 받음각을 키울 때 양력과 항력은 어떻게 변할까요?"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 18/19</span>
+              <span>Part 2 · 00:50:15–00:54:08</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>왼쪽은 양력곡선, 오른쪽은 항력곡선</h3>
+              <p>
+                NACA 0009는 대칭 익형이며 최대 두께는 시위의 9%입니다. 플랩이
+                없는 상태에서 작은 받음각을 키우면 양력계수는 거의 직선적으로
+                커집니다. 정점을 지나 크게 떨어지면 실속(stall)입니다. 같은
+                받음각에서 오른쪽 곡선을 읽으면 항력계수를 얻습니다. 깨끗한 대칭
+                단면은 0° 부근에서 항력이 작습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>레이놀즈수가 달라질 때</h3>
+              <p>
+                그래프의 플랩 없는 단면에서 Re<sub>c</sub>를 3×10⁶, 6×10⁶,
+                9×10⁶으로 올리면 최대 양력계수와 실속각은 커지고 항력계수는
+                작아지는 경향을 보입니다. 자료는 실제 크기의 날개가 10⁷ 이상의
+                Re에서 작동할 수 있다고 설명합니다. 곡선을 읽을 때는 어느 Re의
+                데이터인지 먼저 고릅니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>60° split flap을 내리면</h3>
+              <p>
+                뒷부분 아랫면의 플랩을 내리면 유효 캠버가 커집니다. 예를 들어
+                같은 4°에서 플랩을 내린 곡선이 더 높은 양력을 냅니다. 오른쪽
+                그래프에서는 항력도 커집니다. 이 데이터에서는 플랩을 내린 곡선의
+                양력 정점이 더 작은 받음각에서 나타납니다. 저속 이착륙 때 얻는
+                양력 증가와 받음각 여유를 함께 읽을 수 있습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-18">
+              <h3>NACA 0009의 두께를 읽는 자리</h3>
+              <p>
+                강의에서는 마지막 숫자 9를 짚어 두께비 9%를 설명합니다. NACA
+                4자리 계열의 일반 규칙은 끝 두 자리를 함께 읽는 것입니다. 0009의
+                앞 00은 캠버가 없는 대칭 단면, 뒤 09는 최대 두께가 시위의 9%임을
+                나타냅니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 18쪽 익형 번호 · NACA Report 824의 4자리 계열
+                  명명법</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-19"
+          aria-labelledby="slide-19-title"
+        >
+          <p class="section-kicker">Source slide 19 · Summary</p>
+          <h2 class="section-title" id="slide-19-title">
+            물체에 작용하는 힘을 구하는 두 가지 출발점
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture12/slide-19.jpg"
+                alt="Chapter 7 Part 2 슬라이드 19: 물체에 작용하는 힘을 구하는 두 가지 출발점"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 19/19</span>
+              <span>Part 2 · 00:54:08–00:54:44</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>항력을 설명할 때</h3>
+              <p>
+                형상에서 박리 위치를 찾고, 뒤쪽 압력이 얼마나 회복되는지
+                살핍니다. 여기에 표면 전단에 의한 마찰 항력을 더합니다. 측정
+                계수로 힘을 구할 때는 형상·방향·Re·기준면적을 맞춘 뒤 D = C<sub
+                  >D</sub
+                >
+                qA를 씁니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>양력이 필요한 물체를 계산할 때</h3>
+              <p>
+                익형 도표에서 받음각·시위 Re·플랩 설정이 맞는 곡선을 고릅니다.
+                같은 조건의 양력계수와 항력계수를 읽으면 두 힘과 양항비를 구할
+                수 있습니다. 강의는 다음 장에서 비점성 유동의 속도 포텐셜과 기본
+                유동의 조합을 다룬다는 안내로 마칩니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="exam-english"
+          aria-labelledby="exam-title"
+        >
+          <p class="section-kicker">Exam English</p>
+          <h2 class="section-title" id="exam-title">
+            박리와 항력, 양력곡선을 영어로 설명하기
+          </h2>
+          <div class="note-stack">
+            <div class="exam-card">
+              <h3>Which aerodynamic components remain in symmetric flight?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>With symmetric
+                geometry, inflow and controls, the side force and the rolling
+                and yawing moments vanish. Lift, drag and pitching moment
+                remain.
+              </div>
+              <p style="margin-top: 12px">
+                2–4쪽 · 대칭이 성립하는 조건을 먼저 쓰고 남는 힘 두 개와 모멘트
+                하나를 적습니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Does steady climbing flight require lift equal to weight?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>For a steady
+                straight climb with thrust along the flight path, lift balances
+                W cos γ. The thrust must balance both drag and W sin γ, where γ
+                is the flight-path angle.
+              </div>
+              <p style="margin-top: 12px">
+                3쪽 · 무게를 경로에 평행한 성분과 수직인 성분으로 분해합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Which reference area should be used with a published drag
+                coefficient?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Use the area
+                specified for that coefficient. Examples are frontal area for a
+                cylinder in crossflow, planform area for a wing, and wetted area
+                for a surface ship.
+              </div>
+              <p style="margin-top: 12px">
+                6·13쪽 · 같은 항력에서도 기준면적을 바꾸면 계수가 달라집니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Why does ideal flow predict zero drag on a circular cylinder?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>In inviscid,
+                incompressible, irrotational flow without circulation, the fore
+                and aft pressure forces cancel. There is also no wall shear, so
+                the net drag vanishes.
+              </div>
+              <p style="margin-top: 12px">
+                8–9쪽 · 압력 항력과 마찰 항력이 각각 0인 이유를 나눠 답합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Why can a turbulent boundary layer reduce the total drag on a
+                bluff body?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Mixing transports
+                high-momentum fluid toward the wall. Separation can move
+                downstream, narrowing the wake and reducing pressure drag enough
+                to offset a rise in skin friction.
+              </div>
+              <p style="margin-top: 12px">
+                9–11쪽 · 벽 근처 운동량, 늦은 박리, 작은 후류, 압력 항력 감소
+                순서로 설명합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Can a smaller body have the same drag as a larger body?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Yes. At the same
+                dynamic pressure, equal drag requires equal products of drag
+                coefficient and reference area. A small blunt cylinder can match
+                the drag of a larger streamlined section.
+              </div>
+              <p style="margin-top: 12px">
+                12쪽 · 힘과 계수를 구별하고, 각 계수에 짝지어진 면적을
+                사용합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Estimate the bottom bending moment on the square piling.</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The width-based
+                Reynolds number is about 227,000, so use the given drag
+                coefficient of 2.1. The frontal area is 10 square feet. The drag
+                is about 522 lbf and acts 10 ft above the bottom, giving about
+                5,220 ft·lbf.
+              </div>
+              <p style="margin-top: 12px">
+                14–15쪽 · 폭 기준 Re, 정면면적, 균일 하중의 작용점까지 보여
+                줍니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                How do you select lift and drag coefficients for the airfoil?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Match the
+                section, angle of attack, chord Reynolds number and flap
+                setting. Read the two coefficients at the same conditions and
+                multiply each by the dynamic pressure and planform area.
+              </div>
+              <p style="margin-top: 12px">
+                16–18쪽 · 받음각 α와 시위 기준 Re<sub>c</sub>를 한 쌍으로
+                읽습니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                What does the 60-degree split flap change in the NACA 0009
+                plots?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Deflecting the
+                flap increases effective camber. At the same small angle of
+                attack it raises both lift and drag. The flap-deflected lift
+                curve also reaches its peak at a lower angle than the clean
+                curve in the figure.
+              </div>
+              <p style="margin-top: 12px">
+                18쪽 · 같은 각도에서의 계수 변화와 곡선 정점의 각도 변화를
+                구별합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="glossary"
+          aria-labelledby="glossary-title"
+        >
+          <p class="section-kicker">Core glossary</p>
+          <h2 class="section-title" id="glossary-title">
+            Lecture 12 핵심 용어집
+          </h2>
+          <div class="table-wrap">
+            <table class="term-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">
+                    English(한국어)
+                  </th>
+                  <th scope="col" style="text-transform: none">
+                    이 강의에서의 의미
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="overflow-wrap: normal">side force · 측력</td>
+                  <td>세로 대칭면에 수직인 횡방향 힘.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    roll / pitch / yaw · 롤 / 피치 / 요
+                  </td>
+                  <td>기체 길이축 / 가로축 / 수직축 둘레 회전.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    elevator / rudder / aileron · 승강타 / 방향타 / 보조익
+                  </td>
+                  <td>각각 피치 / 요 / 롤을 주로 제어하는 조종면.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">dynamic pressure · 동압</td>
+                  <td>자유류 밀도와 속도로 정한 q = ½ρV².</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    frontal / planform / wetted area · 정면 / 평면 / 젖은 면적
+                  </td>
+                  <td>
+                    유동에 수직인 투영 / 위에서 본 투영 / 유체와 접촉하는 실제
+                    표면.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    pressure drag / skin-friction drag · 압력 / 마찰 항력
+                  </td>
+                  <td>표면 압력과 전단력으로부터 각각 생기는 항력 성분.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    stagnation point · 정체점
+                  </td>
+                  <td>
+                    다가오는 유동이 갈라지거나 합쳐지며 속력이 0이 되는 지점.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    adverse pressure gradient · 역압력구배
+                  </td>
+                  <td>
+                    흐름 방향으로 압력이 증가하여 벽 가까운 유동의 진행을
+                    방해하는 조건.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    transition / separation · 천이 / 박리
+                  </td>
+                  <td>
+                    층류가 난류로 바뀌는 현상 / 붙어 흐르던 유동이 표면을 떠나는
+                    현상.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">wake · 후류</td>
+                  <td>물체를 지난 유동에서 속도·압력 등이 바뀐 하류 영역.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">streamlining · 유선형화</td>
+                  <td>
+                    유동이 형상을 따라 부드럽게 흐르도록 다듬어 큰 박리와 압력
+                    항력을 줄이는 방법.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    piling / bending moment · 말뚝 / 굽힘모멘트
+                  </td>
+                  <td>
+                    횡방향 수류 하중을 받는 부재 / 그 하중이 기준 단면을 굽히는
+                    모멘트.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    chord / span / camber · 시위 / 날개폭 / 캠버
+                  </td>
+                  <td>앞전–뒷전 거리 / 좌우 폭 / 중앙선의 휘어짐.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    angle of attack / flight-path angle · 받음각 / 비행경로각
+                  </td>
+                  <td>시위와 상대 바람의 각 / 경로와 수평선의 각.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    stall / split flap · 실속 / 스플릿 플랩
+                  </td>
+                  <td>
+                    큰 박리로 양력계수가 정점을 지나 감소하는 상태 / 뒷부분
+                    아랫면이 내려가는 장치.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="asr-log"
+          aria-labelledby="asr-title"
+        >
+          <p class="section-kicker">Transcript audit</p>
+          <h2 class="section-title" id="asr-title">
+            그림·수식과 대조한 영어 전사
+          </h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">구간</th>
+                  <th scope="col" style="text-transform: none">대조한 표현</th>
+                  <th scope="col" style="text-transform: none">검수 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>00:00–09:00</td>
+                  <td>Navius / rotor / Eulerian</td>
+                  <td>
+                    Navier–Stokes, rudder, ailerons로 교정. 세 조종면과 회전축을
+                    화면에서 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>09:00–18:10</td>
+                  <td>landform / plant form / core</td>
+                  <td>
+                    planform area와 chord. Re와 항력의 기준 길이·면적을 구별.
+                  </td>
+                </tr>
+                <tr>
+                  <td>18:10–26:20</td>
+                  <td>invested / no sleep / 2U</td>
+                  <td>
+                    inviscid와 no-slip으로 교정. 표면 속도 최대와 정압 최소, 벽
+                    기울기와 변곡 구분.
+                  </td>
+                </tr>
+                <tr>
+                  <td>26:20–35:00</td>
+                  <td>0.5 / 1.2 / 0.3 · wake</td>
+                  <td>
+                    그림의 층류 계수와 본문·발화의 수치 차이를 표시. 난류의 박리
+                    지연과 입수 사진 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>35:00–44:00</td>
+                  <td>one-eighth / one three-hundredth</td>
+                  <td>
+                    물체의 두께·단면적·항력을 구분. 도표에서 평판의 방향과
+                    기준면적 확인.
+                  </td>
+                </tr>
+                <tr>
+                  <td>44:00–50:15</td>
+                  <td>square piling / chord / planform</td>
+                  <td>
+                    말뚝의 항력과 바닥 모멘트를 검산. 날개의
+                    단면·시위선·평면면적 구분.
+                  </td>
+                </tr>
+                <tr>
+                  <td>50:15–54:45</td>
+                  <td>Nica 009 / stall / split flap</td>
+                  <td>
+                    NACA 0009, 실속, 플랩 전개로 인한 양력곡선 이동을 원 도표와
+                    대조.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="quiet-card">
+            <p>
+              영어 전사 128구간을 PDF와 문맥에 대조해 60구간에 용어 교정 또는
+              검수 주석을 반영했습니다. 원래 구간 번호와 시각을 보존했습니다.
+              주제 전환과 주요 그림·필기는 영상을 표본 확인했습니다. 대괄호 안의
+              Review note는 편집자 주석입니다.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="sources"
+          aria-labelledby="sources-title"
+        >
+          <p class="section-kicker">Sources</p>
+          <h2 class="section-title" id="sources-title">사용한 강의 자료</h2>
+          <div class="card">
+            <h3>강의자료와 영어 스크립트</h3>
+            <ul class="plain-list">
+              <li>
+                Chapter 7 · Flow Past Immersed Bodies, Part 2 · 19페이지.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture12_original.pdf"
+                  >원본 PDF</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture12_note.pdf"
+                  >가림막 제거 PDF</a
+                >
+              </li>
+              <li>
+                Week 12 Part 2 · 54분 45초.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture12/lecture.txt"
+                  >영어 TXT</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture12/lecture.srt"
+                  >SRT 자막</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture12/lecture.json"
+                  >구간 JSON</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture12/slide-map.json"
+                  >슬라이드 대응표</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture12/corrections.json"
+                  >교정 이력</a
+                >
+              </li>
+              <li>
+                캡션은 영상 시작을 기준으로 한 대표 주제 구간입니다. 시험 영어는
+                본 강의를 바탕으로 구성한 연습용 질문·답안입니다.
+              </li>
+            </ul>
+          </div>
+          <div class="quiet-card">
+            <h3>편집자 보강의 근거</h3>
+            <p>
+              정상 상승의 힘 분해와 받음각이 있는 평판의 양력은 NASA Glenn의
+              설명을 대조했습니다.
+              <a
+                href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/forces-in-a-climb/"
+                >Forces in a Climb</a
+              >
+              ·
+              <a
+                href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-lift/"
+                >Factors That Affect Lift</a
+              >
+            </p>
+            <p>
+              원기둥의 두 층류 계수는 강의 본문과 그림 7.13을 각각 인용했습니다.
+              말뚝의 힘과 모멘트는 강의가 준 해수 물성과 치수를 사용해
+              계산했습니다. 익형 번호는 NACA 4자리 명명법을 따릅니다.
+              <a
+                href="https://ntrs.nasa.gov/api/citations/19930090976/downloads/19930090976.pdf"
+                >NACA Report 824 · Summary of Airfoil Data</a
+              >
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="toc" aria-label="Lecture 12 목차">
+        <p class="toc__label">On this lecture</p>
+        <ol>
+          <li><a href="#overview">강의 개요</a></li>
+          <li><a href="#concept-map">개념 지도</a></li>
+          <li><a href="#concept-summary">핵심 개념 요약</a></li>
+          <li><a href="#slide-01">01 · 강의 범위</a></li>
+          <li><a href="#slide-02">02 · 힘과 모멘트의 축</a></li>
+          <li><a href="#slide-03">03 · 정상 비행의 평형</a></li>
+          <li><a href="#slide-04">04 · 승강타·방향타·보조익</a></li>
+          <li><a href="#slide-05">05 · 둔한 물체와 유선형 물체</a></li>
+          <li><a href="#slide-06">06 · 기준면적과 Re</a></li>
+          <li><a href="#slide-07">07 · 마찰·압력 항력</a></li>
+          <li><a href="#slide-08">08 · 이상 원기둥</a></li>
+          <li><a href="#slide-09">09 · 역압력구배와 박리</a></li>
+          <li><a href="#slide-10">10 · 박리각과 후류</a></li>
+          <li><a href="#slide-11">11 · 거칠기 실험</a></li>
+          <li><a href="#slide-12">12 · 유선형과 같은 항력</a></li>
+          <li><a href="#slide-13">13 · 형상별 항력 도표</a></li>
+          <li><a href="#slide-14">14 · 말뚝 문제의 설정</a></li>
+          <li><a href="#slide-15">15 · 말뚝 계산</a></li>
+          <li><a href="#slide-16">16 · 날개 단면의 기하</a></li>
+          <li><a href="#slide-17">17 · 양력·항력계수</a></li>
+          <li><a href="#slide-18">18 · 실속과 플랩</a></li>
+          <li><a href="#slide-19">19 · 정리</a></li>
+          <li><a href="#exam-english">시험 영어</a></li>
+          <li><a href="#glossary">용어집</a></li>
+          <li><a href="#asr-log">스크립트 교정</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="wordmark">MC2102 Fluid Mechanics</span>
+        <span
+          >Lecture 12 · Flow Past Immersed Bodies · Part 2 · 날짜 미기재</span
+        >
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>

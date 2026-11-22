@@ -14,13 +14,19 @@ logging.getLogger('pypdf').setLevel(logging.ERROR)
 
 class MaskTests(unittest.TestCase):
     def test_chapter7_part1_changes_only_33_reviewed_masks(self):
-        source = ROOT / 'lecture_notes/lecture11_original.pdf'
-        manifest = json.loads((ROOT / 'scripts/lecture11_masks.json').read_text())
+        self.check_reviewed_masks('lecture11', 29, 66)
+
+    def test_chapter7_part2_changes_only_12_reviewed_masks(self):
+        self.check_reviewed_masks('lecture12', 19, 24)
+
+    def check_reviewed_masks(self, slug, page_count, changed_operators):
+        source = ROOT / f'lecture_notes/{slug}_original.pdf'
+        manifest = json.loads((ROOT / f'scripts/{slug}_masks.json').read_text())
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), manifest['source_sha256'])
         original = PdfReader(source)
-        cleaned = PdfReader(ROOT / 'lecture_notes/lecture11_note.pdf')
-        self.assertEqual(len(original.pages), 29)
-        self.assertEqual(len(cleaned.pages), 29)
+        cleaned = PdfReader(ROOT / f'lecture_notes/{slug}_note.pdf')
+        self.assertEqual(len(original.pages), page_count)
+        self.assertEqual(len(cleaned.pages), page_count)
         changed = 0
         for number, (a, b) in enumerate(zip(original.pages, cleaned.pages), 1):
             self.assertEqual(a.extract_text(), b.extract_text(), f'page {number}')
@@ -36,7 +42,7 @@ class MaskTests(unittest.TestCase):
                     changed += 1
                 else:
                     self.assertEqual((str(args_a), op_a), (str(args_b), op_b), (number, index))
-        self.assertEqual(changed, 66)
+        self.assertEqual(changed, changed_operators)
 
     def test_chapter6_part2_changes_only_18_reviewed_masks(self):
         source = ROOT / 'lecture_notes/lecture10_original.pdf'

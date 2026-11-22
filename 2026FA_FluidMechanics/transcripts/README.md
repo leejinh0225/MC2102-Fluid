@@ -19,3 +19,5 @@ PDF의 표기와 전사가 충돌하면 우선 원본 음성을 다시 듣고, �
 [Lecture 10 · 관내 점성유동 Part 2](./lecture10/README.md)에는 Week 10 본강의와 복습·퀴즈 영상의 독립된 스크립트·자막, 슬라이드 24쪽과 퀴즈 9문항의 대응표를 제공합니다.
 
 [Lecture 11 · 외부유동 Part 1](./lecture11/README.md)에는 Week 11 Part 1 영어 스크립트·자막, PDF 29쪽의 대응표와 검수 이력을 제공합니다.
+
+[Lecture 12 · 외부유동 Part 2](./lecture12/README.md)에서 Week 12 Part 2 영어 스크립트·자막, PDF 19쪽의 대응표와 교정 이력을 확인할 수 있습니다.

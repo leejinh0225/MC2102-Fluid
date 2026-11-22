@@ -1,0 +1,68 @@
+{
+  "source_sha256": "d96bd0117dd82240b7229cf7442564e186de75f9a0657512a81713fc772eec98",
+  "description": "Chapter 7 Part 2: twelve visually verified answer masks. Preserve all diagram frames, backgrounds, labels and source equations.",
+  "pages": {
+    "2": [
+      [
+        535,
+        548
+      ]
+    ],
+    "6": [
+      [
+        672,
+        688
+      ],
+      [
+        699,
+        711
+      ]
+    ],
+    "7": [
+      [
+        505,
+        517
+      ],
+      [
+        528,
+        540
+      ]
+    ],
+    "8": [
+      [
+        409,
+        422
+      ],
+      [
+        433,
+        445
+      ]
+    ],
+    "9": [
+      [
+        576,
+        589
+      ],
+      [
+        600,
+        612
+      ],
+      [
+        623,
+        635
+      ]
+    ],
+    "12": [
+      [
+        280,
+        292
+      ]
+    ],
+    "17": [
+      [
+        675,
+        691
+      ]
+    ]
+  }
+}
