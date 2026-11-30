@@ -21,3 +21,5 @@ PDF의 표기와 전사가 충돌하면 우선 원본 음성을 다시 듣고, �
 [Lecture 11 · 외부유동 Part 1](./lecture11/README.md)에는 Week 11 Part 1 영어 스크립트·자막, PDF 29쪽의 대응표와 검수 이력을 제공합니다.
 
 [Lecture 12 · 외부유동 Part 2](./lecture12/README.md)에서 Week 12 Part 2 영어 스크립트·자막, PDF 19쪽의 대응표와 교정 이력을 확인할 수 있습니다.
+
+[Lecture 14 · 포텐셜 유동](./lecture14/README.md)에서 Week 14 영어 스크립트·자막, 33쪽의 슬라이드 대응표와 교정 이력을 확인할 수 있습니다.

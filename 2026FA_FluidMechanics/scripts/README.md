@@ -152,6 +152,15 @@ python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture12_original.pdf ..
 python .\test_pdf_masks.py
 ```
 
+## Chapter 8 / Lecture 14 가림막
+
+13개 페이지의 답안 가림막 28개에 해당하는 채우기·테두리 56개 연산을 제거합니다. 18쪽의 기존 수식 패치와 도표·주석은 보존합니다.
+
+```powershell
+python .\remove_trailing_pdf_masks.py ..\lecture_notes\lecture14_original.pdf ..\lecture_notes\lecture14_note.pdf --interleaved-manifest .\lecture14_masks.json --manifest-only
+python .\test_pdf_masks.py
+```
+
 ## 검증기
 
 - `validate_site.mjs`: 읽기 버튼 우선순위, 중립색 PDF 두 버튼, 템플릿·섹션·카드 구조, 제목 연결, 이미지 순서, 링크와 공개 문구를 검사

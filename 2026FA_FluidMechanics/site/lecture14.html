@@ -1,0 +1,2417 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lecture 14 · Potential Flow | MC2102</title>
+    <meta
+      name="description"
+      content="Week 14 · Chapter 8. 포텐셜 유동의 기본해를 중첩해 물체 주위의 속도와 압력, 순환에 따른 양력을 구하는 한국어 학습 노트"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="index.html">MC2102 Fluid Mechanics</a>
+        <div class="header-actions">
+          <a class="header-link" href="downloads.html">PDF 다운로드</a>
+          <span class="header-meta">Lecture 14 · Potential Flow</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">Week 14 · Lecture 14</p>
+        <h1>Potential Flow.</h1>
+        <p class="hero__lead">
+          선원과 와류를 균일류에 더하면 어떤 유선이 물체의 표면이 될까요? 속도
+          포텐셜과 유동함수에서 출발해 원기둥의 양력과 익형의 쿠타 조건까지
+          연결합니다.
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">날짜 미기재</span>
+          <span class="meta-chip">원본 슬라이드 33장</span>
+          <span class="meta-chip">영어 강의 스크립트 대조</span>
+          <span class="meta-chip">수업 대체 + 시험 대비</span>
+        </div>
+        <div class="button-row">
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture14_note.pdf"
+            download="lecture14_note.pdf"
+            type="application/pdf"
+            >가림막 제거 PDF 다운로드</a
+          >
+          <a
+            class="button"
+            href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture14_original.pdf"
+            download="lecture14_original.pdf"
+            type="application/pdf"
+            >원본 PDF 다운로드</a
+          >
+          <a class="button" href="index.html">강의 목록</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <main id="main" class="content">
+        <section
+          class="editorial-section section-divider"
+          id="overview"
+          aria-labelledby="overview-title"
+        >
+          <p class="section-kicker">Lecture overview</p>
+          <h2 class="section-title" id="overview-title">
+            유선 하나가 원기둥의 표면이 될 수 있습니다.
+          </h2>
+          <p class="section-lead">
+            유체는 유선을 가로지르지 않습니다. 여러 기본해를 더해 원형 유선을
+            만들면 그 원을 불투과 벽으로 해석할 수 있습니다. 원의 모양을
+            유지해도 접선속도를 바꾸면 위아래 압력과 양력은 달라집니다.
+          </p>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-map"
+          aria-labelledby="map-title"
+        >
+          <p class="section-kicker">Concept map</p>
+          <h2 class="section-title" id="map-title">
+            두 함수에서 기본해, 물체 표면, 양력까지
+          </h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. 무엇을 미분할까요?</h3>
+              <p>
+                속도 포텐셜과 유동함수가 존재하는 조건을 구별하고, 두 함수로
+                같은 속도장을 복원합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. 어떤 유선이 벽일까요?</h3>
+              <p>
+                선원·흡입원·와류에 균일류를 겹쳐 정체점을 찾고, 그 점을 지나는
+                경계 유선에서 반물체와 오벌을 얻습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 순환이 힘을 어떻게 바꿀까요?</h3>
+              <p>
+                원기둥 둘레의 속도에서 압력을 구합니다. 날카로운 뒷전에서는 쿠타
+                조건으로 순환을 선택하고, 그 순환으로 양력을 구합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="concept-summary"
+          aria-labelledby="concept-summary-title"
+        >
+          <p class="section-kicker">Content summary</p>
+          <h2 class="section-title" id="concept-summary-title">
+            Lecture 14 핵심 개념 요약
+          </h2>
+          <p class="section-lead">
+            어디에서 포텐셜 근사가 가능한지 정하고, 속도 성분과 표면 조건을 구한
+            뒤 순환의 부호로 양력 방향을 확인합니다.
+          </p>
+          <div class="note-stack">
+            <div class="card">
+              <h3>1. 경계조건이 물체의 모양을 담습니다</h3>
+              <span class="formula">∇²φ = 0, V = ∇φ, ∂φ/∂n = 0</span>
+              <p>
+                와도가 없는 영역에서는 속도가 φ의 기울기이고 비압축성이면 φ는
+                라플라스 방정식을 만족합니다. 멀리서 자유류를 주고 고체 표면에서
+                법선속도를 0으로 둡니다. 평면 유동에서는 같은 조건을 ‘벽을 따라
+                ψ 일정’으로 표현할 수 있습니다. 벽 가까이의 전단과 큰 박리
+                후류는 따로 살펴야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>2. φ와 ψ의 미분 방향을 구별합니다</h3>
+              <span class="formula">u = ∂φ/∂x = ∂ψ/∂y, v = ∂φ/∂y = −∂ψ/∂x</span>
+              <p>
+                φ는 진행 방향의 기울기를 주고 ψ는 유선을 구분합니다. u는 ψ의 y
+                방향 미분, v는 ψ의 x 방향 미분에 음수를 붙인 값입니다. 두 함수의
+                등값선은 속도가 0이 아닌 점에서 직교합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>3. 유량, 회전 방향, 거리로 기본해를 고릅니다</h3>
+              <span class="formula"
+                >ψ<sub>균일</sub> = Uy, ψ<sub>선원</sub> = mθ, ψ<sub>와류</sub>
+                = −K ln r, ψ<sub>이중극</sub> = −λ sin θ/r</span
+              >
+              <p>
+                균일류는 어디서나 같은 속도입니다. 선원은 원통 옆면을 지나는
+                유량이 일정해 반지름 속도가 m/r이고, 선와류는 접선속도가
+                K/r입니다. 선원과 흡입원을 간격 2a로 짝지어 2am을 유지한 채
+                포개면 이중극이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>4. 경계 유선 위에서 물체의 크기와 압력을 구합니다</h3>
+              <span class="formula"
+                >반물체의 앞 정체점 x = −m/U, 하류 반폭 = πm/U</span
+              >
+              <p>
+                균일류에 선원 하나를 더하면 하류로 열린 반물체, 같은 세기의
+                흡입원까지 두면 닫힌 오벌이 됩니다. 정체점은 두 속도 성분이 모두
+                0인 점입니다. 그 점을 지나는 유선에서 표면의 속력을 구한 뒤
+                베르누이 식을 쓰면 최저압점도 찾을 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>5. 중심을 감싸는 순환은 반지름에 무관합니다</h3>
+              <span class="formula"
+                >Γ = 2πK, v<sub>θ</sub>(a) = −2U<sub>∞</sub> sin θ + K/a</span
+              >
+              <p>
+                자유와류는 원점 밖의 국소 와도가 0이지만, 중심을 한 번 도는
+                원에서 속도 K/r와 길이요소 r dθ를 곱하면 순환이 남습니다. 원기둥
+                중심에 이 와류를 더해도 표면을 통과하는 속도는 여전히 0입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>6. 순환의 부호에서 양력 방향까지 연결합니다</h3>
+              <span class="formula"
+                >L′ = L/b = −ρU<sub>∞</sub>Γ (+y 위쪽, Γ &gt; 0 반시계)</span
+              >
+              <p>
+                자유류가 오른쪽일 때 반시계 순환은 아랫면을 가속합니다. 아랫면
+                압력이 내려가 물체가 받는 힘은 아래쪽입니다. 대칭 익형에 양의
+                받음각을 주는 예에서는 위쪽 양력에 대응하는 시계방향 순환이
+                필요하고, 날카로운 뒷전에서 매끄럽게 이탈할 조건이 그 값을
+                정합니다.
+              </p>
+            </div>
+            <div class="quiet-card">
+              <p>
+                근거 구간은 모델과 기본해(4–10쪽, 03:34–23:38), 특이점의 중첩과
+                순환(12–22쪽, 23:43–47:15), 물체 표면과 양력(24–32쪽,
+                47:26–1:05:36)입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="source-section"
+          id="slide-01"
+          aria-labelledby="slide-01-title"
+        >
+          <p class="section-kicker">Source slide 01 · Chapter opening</p>
+          <h2 class="section-title" id="slide-01-title">
+            포텐셜 유동으로 물체 주위의 흐름을 그리기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-01.jpg"
+                alt="Chapter 8 슬라이드 1: 포텐셜 유동으로 물체 주위의 흐름을 그리기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 1/33</span>
+              <span>강의 · 00:00:00–00:01:34</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>Chapter 8 · Potential Flow</h3>
+              <p>
+                유체 입자의 속도를 점마다 구하는 대신, 한 개의 스칼라 함수를
+                미분해 속도장을 복원합니다. 이 장에서는 그 방법으로 물체 주위의
+                유선과 표면 압력, 양력까지 구합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-02"
+          aria-labelledby="slide-02-title"
+        >
+          <p class="section-kicker">Source slide 02 · Learning objectives</p>
+          <h2 class="section-title" id="slide-02-title">
+            경계층 바깥의 유동을 두 함수로 표현합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-02.jpg"
+                alt="Chapter 8 슬라이드 2: 경계층 바깥의 유동을 두 함수로 표현합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 2/33</span>
+              <span>강의 · 00:01:34–00:02:06</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>점성 영역과 외부유동의 연결</h3>
+              <p>
+                벽 바로 옆에서는 점성이 속도분포를 결정합니다. 경계층 밖에서는
+                점성의 영향이 작고 와도가 거의 없는 영역을 골라 potential
+                flow(포텐셜 유동)로 근사합니다. 이렇게 구한 바깥 유속과 압력은
+                경계층 해석의 입력이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>이 장을 읽은 뒤 할 수 있어야 하는 일</h3>
+              <p>
+                속도 포텐셜 φ와 유동함수 ψ에서 같은 속도 성분을 구하고, 단순한
+                유동 몇 개를 더해 원하는 형상의 경계를 찾습니다. 마지막에는 날개
+                주변에서 순환을 어떤 기준으로 정하는지 설명합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-03"
+          aria-labelledby="slide-03-title"
+        >
+          <p class="section-kicker">Source slide 03 · Chapter outline</p>
+          <h2 class="section-title" id="slide-03-title">
+            세 가지 기본 유동에서 출발합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-03.jpg"
+                alt="Chapter 8 슬라이드 3: 세 가지 기본 유동에서 출발합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 3/33</span>
+              <span>강의 · 00:02:06–00:03:34</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>기본해 → 중첩 → 닫힌 물체</h3>
+              <p>
+                첫 단계에서는 균일류(uniform stream), 선원·흡입원(line
+                source/sink), 선와류(line vortex)를 각각 그립니다. 다음
+                단계에서는 이들을 합치고, 마지막에는 합성 유선 하나를 물체의
+                경계로 해석합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-04"
+          aria-labelledby="slide-04-title"
+        >
+          <p class="section-kicker">
+            Source slide 04 · Inviscid and viscous regions
+          </p>
+          <h2 class="section-title" id="slide-04-title">
+            두 물체 사이에서 비점성 코어가 사라지는 이유
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-04.jpg"
+                alt="Chapter 8 슬라이드 4: 두 물체 사이에서 비점성 코어가 사라지는 이유"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 4/33</span>
+              <span>강의 · 00:03:34–00:07:53</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>그림을 입구에서 하류로 읽기</h3>
+              <p>
+                두 물체 바깥에는 얇은 경계층과 넓은 외부유동이 있습니다. 두 물체
+                사이의 좁은 통로에서는 양쪽 벽에서 자란 경계층이 중앙으로
+                파고듭니다. 처음에는 중앙의 비점성 코어가 남지만 층이 서로
+                만나면 통로 전체를 점성유동으로 다뤄야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>강의에서 쓰는 근사 기준</h3>
+              <span class="formula"
+                >외부유동 예시 Re &gt; 10⁴, 짧은 통로의 예시 L/D &lt; 10</span
+              >
+              <p>
+                Re는 레이놀즈수, L은 통로 길이, D는 대표 통로 치수입니다. 수치는
+                그림의 외부유동과 짧은 덕트에 대해 제시한 근사 기준입니다.
+                계산하려는 위치에서 경계층이 얼마나 두꺼운지, 뒷부분에 큰 박리가
+                있는지도 함께 봅니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-05"
+          aria-labelledby="slide-05-title"
+        >
+          <p class="section-kicker">Source slide 05 · Velocity potential</p>
+          <h2 class="section-title" id="slide-05-title">
+            비회전 조건에서 속도 포텐셜을 만들고 연속식을 적용합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-05.jpg"
+                alt="Chapter 8 슬라이드 5: 비회전 조건에서 속도 포텐셜을 만들고 연속식을 적용합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 5/33</span>
+              <span>강의 · 00:07:53–00:11:51</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>속도장을 함수 하나로 나타내기</h3>
+              <span class="formula"
+                >∇×V = 0, V = ∇φ, (u, v, w) = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z)</span
+              >
+              <p>
+                속도 포텐셜(velocity potential) φ의 기울기가 국소 속도입니다.
+                비회전 유동에서 국소적으로 이렇게 쓸 수 있고, 비압축성 연속식
+                ∇·V = 0에 대입하면 ∇·∇φ = ∇²φ = 0인 라플라스 방정식을 얻습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>경계조건에서 압력까지</h3>
+              <span class="formula">∂φ/∂n = 0 (정지한 불투과 벽)</span
+              ><span class="formula">∂φ/∂t + p/ρ + |∇φ|²/2 + gz = C(t)</span>
+              <p>
+                멀리서는 자유류 속도를, 벽에서는 법선속도 0을 줍니다. 비점성
+                모델에서는 벽에 접하는 속도가 남을 수 있습니다. φ를 구하면 밀도
+                ρ가 일정하고 중력이 작용하는 유동의 베르누이 식으로 압력을
+                구합니다. 정상유동에서는 시간항을 없앨 수 있습니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-05">
+              <h3>비점성과 비회전의 가정</h3>
+              <p>
+                비점성은 점성 응력을 무시한다는 뜻이고 비회전은 속도의 컬이
+                0이라는 조건입니다. 이 장에서는 바깥 흐름에 두 가정을 함께
+                둡니다. 낮은 속도나 작은 점성만으로 임의의 흐름에 속도 포텐셜이
+                존재한다고 결론낼 수는 없습니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 5쪽의 속도 포텐셜 존재 조건 · MIT 2.016
+                  Hydrodynamics</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-06"
+          aria-labelledby="slide-06-title"
+        >
+          <p class="section-kicker">Source slide 06 · Stream function</p>
+          <h2 class="section-title" id="slide-06-title">
+            유동함수의 두 편미분에는 서로 다른 부호가 붙습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-06.jpg"
+                alt="Chapter 8 슬라이드 6: 유동함수의 두 편미분에는 서로 다른 부호가 붙습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 6/33</span>
+              <span>강의 · 00:11:51–00:14:21</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>2차원 비압축성 유동의 속도</h3>
+              <span class="formula">u = ∂ψ/∂y, v = −∂ψ/∂x</span>
+              <p>
+                두 식을 연속식 ∂u/∂x + ∂v/∂y에 넣으면 혼합 편미분 두 항이
+                상쇄됩니다. 여기에 비회전 조건 ∂v/∂x − ∂u/∂y = 0을 적용하면 ∇²ψ
+                = 0입니다. 즉 ψ를 도입할 조건과 ψ가 라플라스 방정식을 만족할
+                조건이 서로 다릅니다.
+              </p>
+            </div>
+            <div class="callout source-review" id="source-check-06">
+              <h3>v 성분의 음수 부호</h3>
+              <p>
+                가림막 아래의 인쇄식은 v = ∂ψ/∂x입니다. 교수님은 강의에서 음수
+                부호를 말씀하시고 화면에도 직접 적었습니다. 위 정의는 이 필기와
+                8·15쪽의 속도식, 비압축성 연속식을 따릅니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 12분대 화면 필기·전사 26구간 · 6·8·15쪽과 MIT
+                  2.016 평면 유동함수 정의</span
+                >
+              </div>
+            </div>
+            <div class="card">
+              <h3>유선과 등포텐셜선이 직교하는 이유</h3>
+              <p>
+                유선 위에서는 ψ가 일정합니다. 속도 V는 이 선에 접하고, V =
+                ∇φ이므로 등포텐셜선 φ = 일정에는 수직입니다. 속도가 0이 아닌
+                곳에서 두 선군은 직각으로 만납니다. 정지 벽이 한 유선과 겹치면
+                유체가 벽을 통과하지 않아 ψ가 그 벽을 따라 일정합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-07"
+          aria-labelledby="slide-07-title"
+        >
+          <p class="section-kicker">Source slide 07 · Elementary solutions</p>
+          <h2 class="section-title" id="slide-07-title">
+            같은 원이라도 유선인지 등포텐셜선인지 확인합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-07.jpg"
+                alt="Chapter 8 슬라이드 7: 같은 원이라도 유선인지 등포텐셜선인지 확인합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 7/33</span>
+              <span>강의 · 00:14:21–00:15:55</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>실선의 화살표를 먼저 봅니다</h3>
+              <p>
+                균일류는 같은 방향의 평행 직선, 선원은 원점에서 밖으로 뻗는
+                방사선, 선와류는 원점을 도는 동심원이 유선입니다. 점선은 각
+                경우의 등포텐셜선입니다. 선원은 반지름 방향, 선와류는 접선
+                방향으로 움직이므로 두 그림에서 실선과 점선의 역할이 바뀝니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>평면 그림에 붙은 ‘선’의 의미</h3>
+              <p>
+                선원과 선와류의 특이점은 종이에서 한 점으로 보입니다. 같은
+                단면을 폭 방향으로 연장한 2차원 모델이라 line source, line
+                vortex라고 부릅니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-08"
+          aria-labelledby="slide-08-title"
+        >
+          <p class="section-kicker">
+            Source slide 08 · Uniform flow and source
+          </p>
+          <h2 class="section-title" id="slide-08-title">
+            균일류와 선원의 속도를 적분해 φ와 ψ를 구합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-08.jpg"
+                alt="Chapter 8 슬라이드 8: 균일류와 선원의 속도를 적분해 φ와 ψ를 구합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 8/33</span>
+              <span>강의 · 00:15:55–00:19:37</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>양의 x 방향 균일류</h3>
+              <span class="formula">u = U, v = 0, φ = Ux, ψ = Uy</span>
+              <p>
+                x로 미분해 U가 되는 φ와 y로 미분해 U가 되는 ψ를 고릅니다. 두
+                함수에 일정한 수를 더해도 속도는 변하지 않습니다. ψ = 일정인
+                선을 그리면 유선이 수평이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>원점을 둘러싼 원통으로 유량 계산</h3>
+              <span class="formula"
+                >Q = 2πrb vᵣ, m = Q/(2πb), vᵣ = m/r, v<sub>θ</sub> = 0</span
+              ><span class="formula">φ = m ln r, ψ = mθ</span>
+              <p>
+                반지름 r, 폭 b인 원통의 옆면을 통과하는 체적유량 Q는 어느
+                r에서도 같습니다. 면적이 r에 비례해 커지므로 속도는 1/r로
+                줄어듭니다. m &gt; 0이면 밖으로 나오는 선원이고 m &lt; 0이면
+                안으로 모이는 흡입원입니다. θ는 +x축에서 반시계방향으로 잰
+                라디안입니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>극좌표에서 두 성분을 확인하는 법</h3>
+              <span class="formula"
+                >vᵣ = ∂φ/∂r = (1/r)∂ψ/∂θ, v<sub>θ</sub> = (1/r)∂φ/∂θ =
+                −∂ψ/∂r</span
+              >
+              <p>
+                반지름 r에서 각도 dθ만큼 움직이면 거리는 r dθ입니다. 각도 미분을
+                실제 거리당 변화율로 바꾸는 1/r을 포함해 위 해를 미분하면 vᵣ =
+                m/r가 재현됩니다. 로그에는 같은 길이 단위의 기준 r₀를 두어
+                ln(r/r₀)로 써도 됩니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 8·9쪽 속도식의 거리 요소와 적분상수 해석</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-09"
+          aria-labelledby="slide-09-title"
+        >
+          <p class="section-kicker">Source slide 09 · Free vortex</p>
+          <h2 class="section-title" id="slide-09-title">
+            원을 따라 움직이는 입자와 국소 회전을 구별합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-09.jpg"
+                alt="Chapter 8 슬라이드 9: 원을 따라 움직이는 입자와 국소 회전을 구별합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 9/33</span>
+              <span>강의 · 00:19:37–00:21:16</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>선와류의 속도와 함수</h3>
+              <span class="formula"
+                >vᵣ = 0, v<sub>θ</sub> = K/r, ψ = −K ln r, φ = Kθ</span
+              >
+              <p>
+                K는 와류 강도(vortex strength)입니다. 일정한 반지름을 따라 돌며
+                중심에서 멀어지면 느려집니다. K &gt; 0이면 +θ, 곧
+                반시계방향입니다. φ를 θ로 미분해 r로 나누거나 ψ를 r로 미분하고
+                음수를 붙여도 같은 v<sub>θ</sub>를 얻습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>원의 중심을 제외하는 이유</h3>
+              <p>
+                r &gt; 0에서는 r v<sub>θ</sub> = K가 일정하므로 수직 와도
+                (1/r)∂(r v<sub>θ</sub>)/∂r가 0입니다. 원형 궤적을 도는 운동과
+                유체 요소 자체의 국소 회전은 별개입니다. r = 0에서는 식이 특이해
+                이 미분을 그대로 적용할 수 없습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-10"
+          aria-labelledby="slide-10-title"
+        >
+          <p class="section-kicker">Source slide 10 · Linear superposition</p>
+          <h2 class="section-title" id="slide-10-title">
+            기본해를 더해서 새 물체의 경계를 찾습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-10.jpg"
+                alt="Chapter 8 슬라이드 10: 기본해를 더해서 새 물체의 경계를 찾습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 10/33</span>
+              <span>강의 · 00:21:16–00:23:38</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>더해도 라플라스 방정식의 해인 이유</h3>
+              <span class="formula">∇²(φ₁ + φ₂) = ∇²φ₁ + ∇²φ₂ = 0</span>
+              <p>
+                각 성분이 같은 영역에서 방정식을 만족하면 그 합도 만족합니다.
+                ψ끼리 더해 합성 유선을 그리거나 φ끼리 더한 뒤 미분해 속도를
+                구합니다. 원하는 자유류와 벽의 경계조건까지 만족하는지 별도로
+                확인해야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>한 유선이 물체 표면이 되는 과정</h3>
+              <p>
+                합성 ψ의 등값선을 그린 뒤 원하는 윤곽을 가진 유선을 찾습니다.
+                속도가 이 선에 접하므로 그 안을 고체로 바꾸어 생각해도 바깥쪽의
+                불투과 조건을 만족합니다. 강의에서는 삼각형 윤곽을 예로 들어
+                먼저 그 모양을 따르는 유선을 찾아야 한다고 설명합니다. 압력은
+                마지막에 합성 속력의 제곱으로 계산합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-11"
+          aria-labelledby="slide-11-title"
+        >
+          <p class="section-kicker">Source slide 11 · Section divider</p>
+          <h2 class="section-title" id="slide-11-title">
+            기본해를 짝지어 새로운 유선을 만듭니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-11.jpg"
+                alt="Chapter 8 슬라이드 11: 기본해를 짝지어 새로운 유선을 만듭니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 11/33</span>
+              <span>강의 · 00:23:38–00:23:43</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>Superposition of plane flow solutions</h3>
+              <p>
+                선원·흡입원 한 쌍, 흡입원과 와류, 균일류와 선원을 차례로
+                합칩니다. 함수와 속도를 더하는 같은 절차에서 원, 나선, 반무한
+                물체가 각각 어떻게 생기는지 비교합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-12"
+          aria-labelledby="slide-12-title"
+        >
+          <p class="section-kicker">Source slide 12 · Source and sink pair</p>
+          <h2 class="section-title" id="slide-12-title">
+            같은 세기의 선원과 흡입원은 두 중심을 갖습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-12.jpg"
+                alt="Chapter 8 슬라이드 12: 같은 세기의 선원과 흡입원은 두 중심을 갖습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 12/33</span>
+              <span>강의 · 00:23:43–00:27:32</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>거리를 각각의 원점에서 잽니다</h3>
+              <p>
+                강도 +m의 선원은 (−a, 0), −m의 흡입원은 (+a, 0)에 있습니다.
+                관측점까지의 거리와 각을 각 중심 기준으로 (r₁, θ₁), (r₂, θ₂)라
+                두면 속도 포텐셜은 로그의 차, 유동함수는 각도의 차입니다.
+              </p>
+              <span class="formula">φ = m ln(r₁/r₂), ψ = m(θ₁ − θ₂)</span>
+            </div>
+            <div class="card">
+              <h3>직교하는 두 원군</h3>
+              <span class="formula">r₁² = (x+a)² + y², r₂² = (x−a)² + y²</span>
+              <p>
+                φ가 일정한 선에서는 두 중심까지의 거리 비가 일정합니다. ψ가
+                일정한 선에서는 두 중심을 바라보는 각도 차가 일정합니다.
+                그림에서 두 선군이 직교하며, 유선은 선원에서 출발해 흡입원으로
+                들어갑니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>역탄젠트로 계산할 때의 각도</h3>
+              <p>
+                θ₁ = atan2(y, x+a), θ₂ = atan2(y, x−a)로 두면 점이 어느 사분면에
+                있는지 유지할 수 있습니다. 인쇄된 하나의 역탄젠트 식을 수치에
+                적용할 때도 같은 유선을 따라 각도를 연속적으로 선택합니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 12쪽 각도 차 공식의 사분면 해석</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-13"
+          aria-labelledby="slide-13-title"
+        >
+          <p class="section-kicker">Source slide 13 · Sink and vortex</p>
+          <h2 class="section-title" id="slide-13-title">
+            흡입원의 반지름 속도와 와류의 접선속도가 나선을 만듭니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-13.jpg"
+                alt="Chapter 8 슬라이드 13: 흡입원의 반지름 속도와 와류의 접선속도가 나선을 만듭니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 13/33</span>
+              <span>강의 · 00:27:32–00:30:21</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>원점에 두 기본해를 겹치기</h3>
+              <span class="formula">ψ = mθ − K ln r, φ = m ln r + Kθ</span>
+              <p>
+                흡입원(m &lt; 0)은 입자를 안으로 끌고, 와류는 원주 방향으로
+                돌립니다. ψ가 일정한 유선을 따라 ln r가 θ에 비례해 변하므로 물
+                입자는 중심에 가까워지며 나선형으로 돕니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>실제 소용돌이의 중심</h3>
+              <p>
+                배수구나 토네이도의 바깥쪽을 이 두 운동으로 근사할 수 있습니다.
+                이상모델의 K/r는 축에서 발산하지만, 실제 점성 코어에서는
+                접선속도가 대략 Cr로 변하는 강체 회전에 가까워집니다. 실제
+                흐름에서는 축 방향으로도 유체가 빠져나갑니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-14"
+          aria-labelledby="slide-14-title"
+        >
+          <p class="section-kicker">Source slide 14 · Rankine half-body</p>
+          <h2 class="section-title" id="slide-14-title">
+            균일류와 선원이 만드는 반무한 물체
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-14.jpg"
+                alt="Chapter 8 슬라이드 14: 균일류와 선원이 만드는 반무한 물체"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 14/33</span>
+              <span>강의 · 00:30:21–00:32:24</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>앞 정체점과 경계 유선</h3>
+              <span class="formula">ψ = Ur sin θ + mθ, a = m/U</span>
+            </div>
+            <div class="callout">
+              <h3>
+                x 방향 균일류와 양의 선원을 합칩니다. 음의 x축에서는 선원 속도
+                m/r가 균일류와 반대로 향하므로 r = a에서 상쇄됩니다. 이
+                정체점(stagnation point)을 지나는 위·아래 유선은 선원에서 나온
+                유체와 자유류에서 온 유체를 가릅니다.
+              </h3>
+            </div>
+            <div class="card">
+              <h3>표면 형상과 하류 폭</h3>
+              <span class="formula"
+                >ψ<sub>위</sub> = πm, r = m(π−θ)/(U sin θ)</span
+              >
+              <p>
+                위쪽 경계는 θ = π인 정체점의 함수값을 유지합니다. 식을 y = r sin
+                θ에 대해 쓰면 y = (m/U)(π−θ)입니다. 충분히 하류에서는 θ →
+                0이므로 반폭은 πm/U, 전체 폭은 2πm/U입니다. 아래쪽에서는 각도
+                가지에 따라 ψ<sub>아래</sub> = −πm입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-15"
+          aria-labelledby="slide-15-title"
+        >
+          <p class="section-kicker">Source slide 15 · Half-body speed</p>
+          <h2 class="section-title" id="slide-15-title">
+            반물체 표면에서 속력이 가장 큰 곳을 찾습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-15.jpg"
+                alt="Chapter 8 슬라이드 15: 반물체 표면에서 속력이 가장 큰 곳을 찾습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 15/33</span>
+              <span>강의 · 00:32:24–00:33:43</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>먼저 평면 속도 성분을 합합니다</h3>
+              <span class="formula">u = U + (m/r)cos θ, v = (m/r)sin θ</span
+              ><span class="formula"
+                >V²/U² = 1 + (a/r)² + 2(a/r)cos θ, a = m/U</span
+              >
+              <p>
+                u² + v²를 전개하면 sin²θ + cos²θ = 1이 되어 위 식이 나옵니다. 이
+                관계는 원점 밖 임의의 점에 적용할 수 있습니다. 표면값을 원하면
+                앞쪽에서 구한 경계 유선의 r(θ)를 대입해야 합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>최댓값의 위치</h3>
+              <span class="formula">V<sub>s,max</sub> ≈ 1.26U, θ ≈ 63°</span>
+              <p>
+                θ는 선원에서 +x축을 기준으로 잰 각입니다. 표면에서 이 각도일 때
+                속력이 가장 크고, 높이 변화가 없는 정상 비점성 외부유동에서는
+                베르누이 관계에 따라 정압은 가장 낮습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-16"
+          aria-labelledby="slide-16-title"
+        >
+          <p class="section-kicker">Source slide 16 · Half-body pressure</p>
+          <h2 class="section-title" id="slide-16-title">
+            정체점과 최저압점은 그림의 다른 위치입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-16.jpg"
+                alt="Chapter 8 슬라이드 16: 정체점과 최저압점은 그림의 다른 위치입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 16/33</span>
+              <span>강의 · 00:33:43–00:34:03</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>반물체의 파란 경계선을 따라가기</h3>
+              <p>
+                왼쪽 끝 정체점에서는 자유류와 선원 속도가 상쇄되어 속력은
+                0입니다. 위쪽 경계를 따라가면 흐름이 빨라져 표시된 점에서
+                1.26U에 이르고, 멀리 하류에서는 선원의 영향이 약해져 U에
+                접근합니다. 정압은 정체점에서 가장 높고 최대속력점에서 가장
+                낮습니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>속력으로 최소 압력계수 확인</h3>
+              <span class="formula"
+                >Cₚ = (p−p<sub>∞</sub>)/(½ρU²) = 1 − (V/U)²</span
+              >
+              <p>
+                같은 높이의 자유류와 표면에 베르누이 식을 적용하면 정체점에서 Cₚ
+                = 1, 최대속력점에서 Cₚ ≈ 1−1.26² ≈ −0.59입니다. 음수는 기준인
+                자유류 정압보다 낮다는 뜻입니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 15쪽 표면 속력과 정상 베르누이 식의 대입</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-17"
+          aria-labelledby="slide-17-title"
+        >
+          <p class="section-kicker">Source slide 17 · Circulation integral</p>
+          <h2 class="section-title" id="slide-17-title">
+            닫힌 경로에 접하는 속도를 한 바퀴 더합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-17.jpg"
+                alt="Chapter 8 슬라이드 17: 닫힌 경로에 접하는 속도를 한 바퀴 더합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 17/33</span>
+              <span>강의 · 00:34:03–00:38:02</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>반시계방향을 양으로 정한 선적분</h3>
+              <span class="formula">Γ = ∮ V·ds = ∮ (u dx + v dy + w dz)</span>
+              <p>
+                선요소 ds가 향하는 방향에 속도를 투영해 한 바퀴 적분한 값이
+                circulation(순환)입니다. 속도가 경로를 따라가면 양의 기여,
+                거슬러 가면 음의 기여이며 단위는 m²/s입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>비회전 유동인데도 순환이 남는 경우</h3>
+              <p>
+                V·ds = dφ이므로 단일값 φ가 정의된 영역의 폐곡선에서는 시작과
+                끝의 φ가 같아 적분이 0입니다. 선와류 중심을 감싼 경로에서는 φ =
+                Kθ의 θ가 한 바퀴에 2π만큼 바뀝니다. 원점 밖에서 와도가 0이어도
+                중심을 감싸는 적분에는 순환이 남습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-18"
+          aria-labelledby="slide-18-title"
+        >
+          <p class="section-kicker">Source slide 18 · Vortex strength</p>
+          <h2 class="section-title" id="slide-18-title">
+            와류 중심을 한 번 감싸면 Γ = 2πK입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-18.jpg"
+                alt="Chapter 8 슬라이드 18: 와류 중심을 한 번 감싸면 Γ = 2πK입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 18/33</span>
+              <span>강의 · 00:38:02–00:39:47</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>원형 경로에서 직접 적분</h3>
+              <span class="formula"
+                >Γ = ∫<sub>0</sub><sup>2π</sup> (K/r) r dθ = 2πK, K =
+                Γ/(2π)</span
+              >
+              <p>
+                큰 원에서는 속도가 작아지지만 길이가 그만큼 길어지므로 r가
+                약분됩니다. 반시계방향으로 한 바퀴 돌 때 K &gt; 0이면
+                양수입니다. 중심 여러 개를 감싸면 각 와류의 순환을 회전 방향에
+                따라 부호를 붙여 더합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>적분의 시작값과 폐곡선 전체의 값</h3>
+              <p>
+                원본의 ‘Γ = 0 at initial’은 계산을 시작할 때의 누적 적분과
+                구별해 읽습니다. θ = 0부터 θ까지 누적한 값은 Kθ이고, 한 바퀴를
+                마쳤을 때 정의되는 폐곡선 순환은 2πK입니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 18쪽 정적분의 상·하한으로 확인</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-19"
+          aria-labelledby="slide-19-title"
+        >
+          <p class="section-kicker">
+            Source slide 19 · Graphical superposition
+          </p>
+          <h2 class="section-title" id="slide-19-title">
+            유선 두 벌을 겹친 뒤 같은 합을 잇습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-19.jpg"
+                alt="Chapter 8 슬라이드 19: 유선 두 벌을 겹친 뒤 같은 합을 잇습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 19/33</span>
+              <span>강의 · 00:39:47–00:40:55</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>교점에 새 함수값을 적는 순서</h3>
+              <p>
+                먼저 각각의 유동에 대해 ψₐ와 ψᵦ의 등값선을 따로 그립니다. 두
+                선이 만나는 점마다 그 점을 지나는 두 선의 값을 더한 뒤, 합이
+                같은 점들을 이어 ψ<sub>전체</sub>가 일정한 곡선을 만듭니다.
+              </p>
+              <span class="formula"
+                >ψ<sub>전체</sub>(x,y) = ψₐ(x,y) + ψᵦ(x,y)</span
+              >
+            </div>
+            <div class="card">
+              <h3>그림의 가운데 수평선 읽기</h3>
+              <p>
+                왼쪽 선군의 낮은 값과 오른쪽 선군의 높은 값이 만난 점, 그 두
+                값이 서로 바뀐 점에서는 합이 같습니다. 그림의 가운데 점선은 이
+                교점들을 잇습니다. 기존 선을 눈대중으로 평균낸 모양이 아니라
+                같은 위치에서 두 함수값을 더한 결과입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-20"
+          aria-labelledby="slide-20-title"
+        >
+          <p class="section-kicker">
+            Source slide 20 · Uniform stream and vortex
+          </p>
+          <h2 class="section-title" id="slide-20-title">
+            균일류 위에 와류를 놓으면 정체점이 축에서 벗어납니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-20.jpg"
+                alt="Chapter 8 슬라이드 20: 균일류 위에 와류를 놓으면 정체점이 축에서 벗어납니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 20/33</span>
+              <span>강의 · 00:40:55–00:43:16</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>두 속도 성분을 각각 0으로 놓기</h3>
+              <span class="formula">ψ = U<sub>∞</sub>r sin θ − K ln r</span
+              ><span class="formula"
+                >vᵣ = U<sub>∞</sub> cos θ, v<sub>θ</sub> = −U<sub>∞</sub> sin θ
+                + K/r</span
+              >
+              <p>
+                반시계 와류(K &gt; 0)와 +x 방향 균일류를 생각합니다. vᵣ = 0인
+                후보는 θ = 90°와 270°입니다. 위쪽에서는 와류가 왼쪽을 향하므로
+                균일류와 상쇄되고, 아래쪽에서는 같은 방향으로 더해집니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>정체점의 거리</h3>
+              <span class="formula">θ = 90°, r = K/U<sub>∞</sub></span>
+              <p>
+                위쪽에서 v<sub>θ</sub> = −U<sub>∞</sub> + K/r를 0으로 두면 r가
+                정해집니다. 그 점을 지나가는 유선이 그림에서 원점 근처를 도는
+                유동과 멀리 지나가는 유동을 구분합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-21"
+          aria-labelledby="slide-21-title"
+        >
+          <p class="section-kicker">Source slide 21 · Doublet limit</p>
+          <h2 class="section-title" id="slide-21-title">
+            선원과 흡입원을 가까이 보내면서 유지할 양
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-21.jpg"
+                alt="Chapter 8 슬라이드 21: 선원과 흡입원을 가까이 보내면서 유지할 양"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 21/33</span>
+              <span>강의 · 00:43:16–00:45:03</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>간격과 강도를 함께 바꾸기</h3>
+              <span class="formula">λ = 2am, a → 0, m → ∞, λ 일정</span>
+              <p>
+                왼쪽 선원과 오른쪽 흡입원 사이의 간격은 2a입니다. 세기 m를
+                고정한 채 둘만 포개면 멀리서 두 효과가 상쇄됩니다. 유한한
+                속도장이 남도록 간격을 줄이는 동시에 강도를 키워 곱 λ를
+                유지합니다. 이 극한이 doublet(이중극)입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>유동함수의 극한</h3>
+              <span class="formula">ψ → −λy/(x²+y²)</span>
+              <p>
+                원점 밖의 관측점을 고정하면 12쪽 역탄젠트의 인수
+                2ay/(x²+y²−a²)가 작아집니다. arctan ε ≈ ε를 쓰고 앞의 m까지
+                곱하면 분자에 2am이 남습니다. 이 해의 특이점은 원점 하나입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-22"
+          aria-labelledby="slide-22-title"
+        >
+          <p class="section-kicker">Source slide 22 · Doublet geometry</p>
+          <h2 class="section-title" id="slide-22-title">
+            이중극의 유선과 등포텐셜선은 어느 축에 중심을 둘까요?
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-22.jpg"
+                alt="Chapter 8 슬라이드 22: 이중극의 유선과 등포텐셜선은 어느 축에 중심을 둘까요?"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 22/33</span>
+              <span>강의 · 00:45:03–00:47:15</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>직교좌표와 극좌표 표현</h3>
+              <span class="formula">ψ = −λy/(x²+y²) = −λ sin θ/r</span
+              ><span class="formula">φ = λx/(x²+y²) = λ cos θ/r</span>
+              <p>
+                유동함수는 y에, 속도 포텐셜은 x에 비례합니다. 멀어질수록 두
+                함수는 1/r에 비례해 작아지고, 여기서 미분해 얻는 속도 성분은
+                1/r²로 감소합니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>완전제곱으로 유선의 중심 구하기</h3>
+              <span class="formula">x² + (y + λ/(2ψ))² = (λ/(2ψ))²</span>
+              <p>
+                ψ ≠ 0인 한 값을 고르면 중심은 (0, −λ/(2ψ))이고 반지름은 중심과
+                원점 사이의 거리입니다. 그래서 각 유선 원이 원점에서 서로
+                접합니다. φ ≠ 0의 등포텐셜선도 같은 방식으로 원이 되지만 중심이
+                x축 위 (λ/(2φ), 0)에 놓입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-23"
+          aria-labelledby="slide-23-title"
+        >
+          <p class="section-kicker">Source slide 23 · Section divider</p>
+          <h2 class="section-title" id="slide-23-title">
+            닫힌 유선을 물체 표면으로 쓰는 단계입니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-23.jpg"
+                alt="Chapter 8 슬라이드 23: 닫힌 유선을 물체 표면으로 쓰는 단계입니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 23/33</span>
+              <span>강의 · 00:47:15–00:47:26</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="quiet-card">
+              <h3>Plane flow past closed-body shapes</h3>
+              <p>
+                이제 균일류와 선원·흡입원 쌍으로 랭킨 오벌을 만들고, 그 극한으로
+                원기둥을 얻습니다. 같은 표면 형상에도 순환이 달라지면 표면
+                속력과 양력이 바뀝니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-24"
+          aria-labelledby="slide-24-title"
+        >
+          <p class="section-kicker">Source slide 24 · Rankine oval</p>
+          <h2 class="section-title" id="slide-24-title">
+            균일류와 선원·흡입원 쌍이 닫힌 경계를 만듭니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-24.jpg"
+                alt="Chapter 8 슬라이드 24: 균일류와 선원·흡입원 쌍이 닫힌 경계를 만듭니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 24/33</span>
+              <span>강의 · 00:47:26–00:48:43</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>세 기본해를 한 점에서 더합니다</h3>
+              <span class="formula"
+                >ψ = U<sub>∞</sub>y + m(θ₁−θ₂) = U<sub>∞</sub>r sin θ +
+                m(θ₁−θ₂)</span
+              >
+              <p>
+                그림의 왼쪽 −a에는 선원 +m, 오른쪽 +a에는 흡입원 −m가 있습니다.
+                θ₁과 θ₂는 각 중심에서 관측점을 향해 잰 각입니다. 자유류와 두
+                특이점의 함수를 더한 뒤 ψ가 일정한 선을 찾습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>반물체와 달리 뒤가 닫히는 이유</h3>
+              <p>
+                선원에서 공급된 만큼 흡입원이 회수하므로 순유량이 0입니다.
+                자유류와 안쪽 유체를 가르는 유선이 앞·뒤 정체점에서 만나 매끈한
+                닫힌 단면을 이룹니다. 이 유선 내부를 물체로 취급한 것이 Rankine
+                oval(랭킨 오벌)입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-25"
+          aria-labelledby="slide-25-title"
+        >
+          <p class="section-kicker">Source slide 25 · Oval dimensions</p>
+          <h2 class="section-title" id="slide-25-title">
+            오벌의 앞뒤 길이와 어깨 높이를 구합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-25.jpg"
+                alt="Chapter 8 슬라이드 25: 오벌의 앞뒤 길이와 어깨 높이를 구합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 25/33</span>
+              <span>강의 · 00:48:43–00:50:19</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>축 위에서 구하는 반길이 L</h3>
+              <span class="formula">L/a = √(1 + 2m/(U<sub>∞</sub>a))</span>
+              <p>
+                정체점은 (±L, 0)입니다. 축 위에서는 대칭으로 v = 0입니다. 뒤쪽 x
+                &gt; a에서 u = U<sub>∞</sub> + m/(x+a) − m/(x−a)를 0으로 놓으면
+                x²−a² = 2am/U<sub>∞</sub>가 되어 위 식이 나옵니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>어깨의 높이와 최대속력</h3>
+              <span class="formula"
+                >β = m/(U<sub>∞</sub>a), H = h/a, H = cot[H/(2β)]</span
+              ><span class="formula"
+                >u<sub>max</sub>/U<sub>∞</sub> = 1 + 2β/(1+H²)</span
+              >
+              <p>
+                어깨는 x = 0, y = h입니다. 표면 유선 ψ = 0으로부터 H를 먼저
+                정하고 그 H를 속력식에 넣습니다. 양쪽 특이점의 수직 성분은
+                상쇄되고 수평 성분은 더해집니다. 그림의 1.74U<sub>∞</sub>는 그
+                그림의 형상에 해당하며, 일반적인 속력은 β에 따라 달라집니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>예시로 도표의 속력 크기 검산하기</h3>
+              <span class="formula"
+                >β = 1일 때 L/a ≈ 1.732, h/a ≈ 1.307, u<sub>max</sub>/U<sub
+                  >∞</sub
+                >
+                ≈ 1.74</span
+              >
+              <p>
+                상대 강도를 1로 두고 H = cot(H/2)의 첫 양의 물리적 근을
+                구합니다. 이 H를 어깨 속력식에 넣으면 그림에 적힌 크기를
+                재현합니다. 다른 상대 강도에서는 새 H를 써야 합니다.
+              </p>
+              <div class="evidence">
+                <span>편집자 보강 · 25쪽 무차원 관계의 수치 대입 예</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-26"
+          aria-labelledby="slide-26-title"
+        >
+          <p class="section-kicker">
+            Source slide 26 · Cylinder from a doublet
+          </p>
+          <h2 class="section-title" id="slide-26-title">
+            원기둥을 유지한 채 순환을 더할 수 있습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-26.jpg"
+                alt="Chapter 8 슬라이드 26: 원기둥을 유지한 채 순환을 더할 수 있습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 26/33</span>
+              <span>강의 · 00:50:19–00:52:27</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>균일류와 이중극으로 반지름 a 정하기</h3>
+              <span class="formula"
+                >λ = U<sub>∞</sub>a², ψ = U<sub>∞</sub>(r − a²/r)sin θ − K
+                ln(r/a)</span
+              >
+              <p>
+                이제 a는 원기둥의 반지름입니다. 균일류와 이중극을 합해 r = a에서
+                앞의 괄호가 사라지게 합니다. 중심에 둔 와류의 유동함수에 상수 K
+                ln a를 더하면 로그항도 r = a에서 0이 됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>몸체는 같고 표면의 속도는 달라집니다</h3>
+              <p>
+                원 둘레를 따라 ψ = 0인 것은 모든 K에 대해 같습니다. 따라서 법선
+                방향으로는 물이 지나가지 않습니다. 와류가 더하는 속도는 원에
+                접하므로 표면의 접선속도와 압력분포는 달라질 수 있습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-27"
+          aria-labelledby="slide-27-title"
+        >
+          <p class="section-kicker">
+            Source slide 27 · Cylinder surface velocity
+          </p>
+          <h2 class="section-title" id="slide-27-title">
+            원기둥 표면의 접선속도에는 K/a가 더해집니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-27.jpg"
+                alt="Chapter 8 슬라이드 27: 원기둥 표면의 접선속도에는 K/a가 더해집니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 27/33</span>
+              <span>강의 · 00:52:27–00:53:13</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>유동함수에서 두 성분 복원</h3>
+              <span class="formula">vᵣ = U<sub>∞</sub> cos θ (1−a²/r²)</span
+              ><span class="formula"
+                >v<sub>θ</sub> = −U<sub>∞</sub> sin θ (1+a²/r²) + K/r</span
+              >
+              <p>
+                첫 식은 ψ를 θ로 미분한 뒤 r로 나누고, 둘째 식은 r로 미분한 뒤
+                음수를 붙여 얻습니다. 반지름 방향 속도에는 와류가 기여하지
+                않으며, 멀리서는 이중극과 와류의 속도가 작아져 균일류만
+                남습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>표면 조건과 위아래 비대칭</h3>
+              <span class="formula"
+                >vᵣ(a) = 0, v<sub>θ</sub>(a) = −2U<sub>∞</sub> sin θ + K/a</span
+              >
+              <p>
+                K가 양수이면 윗면(θ = 90°)에서 두 항이 반대 방향이고
+                아랫면(270°)에서는 같은 방향입니다. 베르누이 식에는 부호 있는
+                성분의 제곱이 들어갑니다. 아랫면 속력이 더 크므로 같은 높이
+                기준의 동압 효과로 아랫면 정압이 낮아지고 힘은 아래로 향합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-28"
+          aria-labelledby="slide-28-title"
+        >
+          <p class="section-kicker">
+            Source slide 28 · Stagnation-point migration
+          </p>
+          <h2 class="section-title" id="slide-28-title">
+            순환이 커질 때 두 정체점은 어디로 갈까요?
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-28.jpg"
+                alt="Chapter 8 슬라이드 28: 순환이 커질 때 두 정체점은 어디로 갈까요?"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 28/33</span>
+              <span>강의 · 00:53:13–00:56:09</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>0, 1, 2를 표면 조건에 대입</h3>
+              <span class="formula"
+                >κ = K/(U<sub>∞</sub>a), sin θ<sub>s</sub> = κ/2</span
+              >
+              <p>
+                K가 0이면 앞뒤 끝 0°, 180°에 정체점이 있습니다. κ = 1에서는 30°,
+                150°로 올라갑니다. κ = 2에서는 맨 위 90°에서 둘이 합쳐집니다.
+                그림의 (a)–(c)를 비교하면 위쪽 유선 간격이 넓어지고 아래쪽이
+                조밀해지는 변화를 볼 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>κ = 3에서는 왜 표면에 정체점이 없을까요?</h3>
+              <p>
+                필요한 sin θ 값이 1.5라서 표면에서 성립하지 않습니다. 그림
+                (d)에서는 바깥쪽 정체점이 원 위 유체 영역으로 떨어져 나옵니다.
+                이때도 원 자체는 불투과 경계입니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>바깥 정체점의 반지름 구하기</h3>
+              <span class="formula">r/a = (κ + √(κ²−4))/2 (κ &gt; 2)</span>
+              <p>
+                양의 y축에서 27쪽 v<sub>θ</sub>를 0으로 놓고 R = r/a를 쓰면
+                R²−κR+1 = 0입니다. 큰 근이 외부 유동에 있고 작은 근은 고체
+                안쪽입니다. κ = 3의 외부 정체점은 약 2.62a입니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 27쪽 속도장을 이용한 그림 8.14(d)의 검산</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-29"
+          aria-labelledby="slide-29-title"
+        >
+          <p class="section-kicker">Source slide 29 · Kutta–Joukowski lift</p>
+          <h2 class="section-title" id="slide-29-title">
+            표면 압력을 적분하면 순환에 비례하는 양력이 남습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-29.jpg"
+                alt="Chapter 8 슬라이드 29: 표면 압력을 적분하면 순환에 비례하는 양력이 남습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 29/33</span>
+              <span>강의 · 00:56:09–00:58:27</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>표면 속력에서 수직 힘까지</h3>
+              <span class="formula"
+                >p(a,θ) = p<sub>∞</sub> + ½ρ[U<sub>∞</sub>² −
+                v<sub>θ</sub>(a)²]</span
+              ><span class="formula"
+                >L/b = −a∫<sub>0</sub><sup>2π</sup> p(a,θ)sin θ dθ =
+                −ρU<sub>∞</sub>(2πK) = −ρU<sub>∞</sub>Γ</span
+              >
+              <p>
+                수평 유동에서 높이에 따른 정수압 효과를 분리하고 위쪽을 힘의
+                양으로 잡습니다. b는 원기둥의 폭입니다. 압력은 표면을 안쪽으로
+                누르므로 수직 성분 앞에 음수가 붙습니다. v<sub>θ</sub>²의
+                교차항에서 나온 sin²θ의 한 바퀴 적분만 남고 그 값은 π입니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>항력과 반지름에 대한 결론</h3>
+              <p>
+                정상 비점성 포텐셜 모델에서는 앞뒤 압력의 수평 성분이 상쇄되고
+                마찰이 없어 항력이 0입니다. 실제 물체의 유한한 항력과 어긋나는
+                결과를 d’Alembert’s paradox(달랑베르 역설)라고 합니다. 위
+                양력식에는 반지름 a가 직접 남지 않습니다. U<sub>∞</sub>와 Γ를
+                고정한 비교라는 조건이 중요합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-30"
+          aria-labelledby="slide-30-title"
+        >
+          <p class="section-kicker">Source slide 30 · Lift per unit span</p>
+          <h2 class="section-title" id="slide-30-title">
+            순환의 방향으로 양력의 부호 정하기
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-30.jpg"
+                alt="Chapter 8 슬라이드 30: 순환의 방향으로 양력의 부호 정하기"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 30/33</span>
+              <span>강의 · 00:58:27–00:59:26</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>단위 폭당 힘으로 쓰는 정리</h3>
+              <span class="formula"
+                >|L′| = ρU<sub>∞</sub>|Γ|, L′ = −ρU<sub>∞</sub>Γ</span
+              >
+              <p>
+                평면 정상 포텐셜 유동의 닫힌 단면이 균일류에 놓이면, 단위 폭당
+                양력의 크기는 밀도·자유류 속력·순환 크기의 곱입니다. +x 자유류,
+                +y 위쪽, 반시계 순환을 양으로 잡으면 Γ &gt; 0은 아래쪽 힘입니다.
+                Γ가 음수면 힘의 방향이 뒤집힙니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>차원으로 구분하는 L과 L′</h3>
+              <p>
+                순환은 m²/s이고 ρU<sub>∞</sub>Γ의 단위는 kg/s² = N/m입니다.
+                유동이 폭 전체에서 동일한 경우 폭 b를 곱해야 총양력 L[N]이
+                됩니다. 다른 책에서 플러스 부호를 만나면 먼저 순환 적분의 양의
+                방향을 확인합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-31"
+          aria-labelledby="slide-31-title"
+        >
+          <p class="section-kicker">Source slide 31 · Rotating-body example</p>
+          <h2 class="section-title" id="slide-31-title">
+            그림의 회전 화살표와 정체점으로 양력 방향을 읽습니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-31.jpg"
+                alt="Chapter 8 슬라이드 31: 그림의 회전 화살표와 정체점으로 양력 방향을 읽습니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 31/33</span>
+              <span>강의 · 00:59:26–01:00:01</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>왼쪽 세 그림의 합</h3>
+              <p>
+                (a)는 균일류가 순환 없는 원기둥을 지나는 해, (b)는 원 주위의
+                회전 성분입니다. (c)는 두 유동을 더한 결과입니다. (c)의 두
+                정체점 S가 아래쪽으로 내려가므로 윗면에서 회전 성분과 자유류가
+                같은 방향으로 더해집니다. 윗면의 낮은 정압이 위쪽 양력과
+                연결됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>오른쪽 그래프에서 구별할 양</h3>
+              <p>
+                오른쪽은 회전하는 매끈한 구의 양력·항력계수를 회전속도비
+                ωD/(2U)에 대해 나타낸 그림입니다. 회전을 키우면 양력계수가 0에서
+                증가하고 항력도 유한하게 측정됩니다. 왼쪽의 2차원 원기둥 식 Fᵧ′
+                = −ρUΓ와 오른쪽 구의 실험계수는 대상과 단위가 다릅니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-32"
+          aria-labelledby="slide-32-title"
+        >
+          <p class="section-kicker">Source slide 32 · Kutta condition</p>
+          <h2 class="section-title" id="slide-32-title">
+            날카로운 뒷전이 익형의 순환을 선택합니다
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-32.jpg"
+                alt="Chapter 8 슬라이드 32: 날카로운 뒷전이 익형의 순환을 선택합니다"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 32/33</span>
+              <span>강의 · 01:00:01–01:05:36</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>순환을 임의로 두면 생기는 문제</h3>
+              <p>
+                그림 (a)는 대칭 익형이 받음각 0에서 양력 없이 놓인 경우입니다.
+                (b)처럼 양의 받음각에서 순환을 0으로 두면 뒤쪽 정체점이 윗면으로
+                이동하고 아랫면에서 온 유선이 날카로운 뒷전을 돌아 올라갑니다.
+                이상모델에서는 그 모서리를 돌기 위해 속력이 발산하는 문제가
+                생깁니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Kutta condition(쿠타 조건)</h3>
+              <p>
+                윗면과 아랫면의 유동이 날카로운 뒷전을 돌아 감지 않고 유한한
+                속도로 매끄럽게 떠나도록 순환을 정합니다. 그림 (d)에서 순환
+                성분을 더하면 (c)의 유선이 됩니다. 불투과 조건은 익형의 모양을
+                지키고, 쿠타 조건은 그 모양 주위에 가능한 여러 순환 중 물리적인
+                해를 선택합니다.
+              </p>
+            </div>
+            <div class="callout">
+              <h3>양력을 구하는 두 단계</h3>
+              <span class="formula"
+                >뒷전 조건 → Γ 선택 → L′ = −ρU<sub>∞</sub>Γ</span
+              >
+              <p>
+                쿠타 조건은 순환을 선택하는 경계 조건이고, 쿠타–주코프스키
+                정리는 정해진 순환으로 힘을 계산하는 관계입니다. 뒷전에서 유속이
+                반드시 0이라고 외우기보다는 유동이 유한한 속도로 매끄럽게
+                떠난다는 조건을 사용합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 32쪽 유선 그림과 MIT의 날카로운 뒷전 조건
+                  설명</span
+                >
+              </div>
+            </div>
+            <div class="callout source-review" id="source-check-32">
+              <h3>그림 속 순환 화살표와 양력 방향</h3>
+              <p>
+                강의 전사에는 회전 방향이 counterclockwise로 잡힌 대목이
+                있습니다. 그림 (d)의 순환 성분은 윗면에서 오른쪽, 아랫면에서
+                왼쪽을 향합니다. 오른쪽 자유류에서 위쪽 양력을 만드는 시계방향
+                순환(Γ &lt; 0)으로 읽으면 그림 (c)와 29쪽의 부호 있는 양력식이
+                일치합니다.
+              </p>
+              <div class="evidence">
+                <span
+                  >편집자 보강 · 32쪽 그림 (c)·(d)와 1시간 3분대 화면 필기 ·
+                  전사 153구간</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="source-section"
+          id="slide-33"
+          aria-labelledby="slide-33-title"
+        >
+          <p class="section-kicker">Source slide 33 · Chapter summary</p>
+          <h2 class="section-title" id="slide-33-title">
+            포텐셜 해가 주는 값과 점성 해석이 필요한 영역
+          </h2>
+          <figure class="source-slide">
+            <div class="source-slide__frame">
+              <img
+                src="assets/slides/lecture14/slide-33.jpg"
+                alt="Chapter 8 슬라이드 33: 포텐셜 해가 주는 값과 점성 해석이 필요한 영역"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>원본 PDF 33/33</span>
+              <span>종료 화면 · 01:05:36–01:05:40</span>
+            </figcaption>
+          </figure>
+          <div class="note-stack">
+            <div class="card">
+              <h3>형상에서 압력과 양력까지</h3>
+              <p>
+                비회전·비압축성 외부유동에서 φ와 평면 ψ는 라플라스 방정식을
+                만족합니다. 기본해를 중첩해 경계가 되는 유선을 찾고, 그 함수를
+                미분해 속도를 구합니다. 압력은 베르누이 식으로, 단위 폭당 양력은
+                순환으로 연결됩니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>근사를 적용할 영역 고르기</h3>
+              <p>
+                레이놀즈수가 크고 경계층이 얇게 붙어 있는 익형의 바깥 흐름에서는
+                좋은 근사가 가능합니다. 둔한 물체나 유로가 급격히 넓어지는
+                구간에서는 박리와 후류를 살펴야 합니다. 포텐셜 해의 외부
+                속도·압력분포를 경계층 계산에 넘기는 것이 이 장의 출발점과
+                연결됩니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="exam-english"
+          aria-labelledby="exam-title"
+        >
+          <p class="section-kicker">Exam English</p>
+          <h2 class="section-title" id="exam-title">
+            중첩의 조건과 순환에 의한 양력을 영어로 설명하기
+          </h2>
+          <div class="note-stack">
+            <div class="exam-card">
+              <h3>Which assumptions make the velocity potential harmonic?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Irrotational flow
+                admits a local velocity potential. Incompressibility gives zero
+                divergence, so substituting V = grad(phi) gives the Laplace
+                equation. A stationary impermeable wall requires zero normal
+                velocity.
+              </div>
+              <p style="margin-top: 12px">
+                4–5쪽 · 비회전, 비압축성, 벽 조건을 한 단계씩 연결합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                How do the velocity potential and the plane stream function
+                differ?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The gradient of
+                phi gives velocity. In two-dimensional incompressible flow, u is
+                the y derivative of psi and v is minus its x derivative. The
+                stream function is constant along a streamline.
+              </div>
+              <p style="margin-top: 12px">
+                5–7쪽 · φ와 ψ를 어느 좌표로 미분하는지와 v의 부호를 적습니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Why is the radial speed of a line source proportional to one
+                over r?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>The flux through
+                a cylinder of radius r and span b is Q = 2πrb vᵣ. At fixed Q and
+                b, vᵣ = m/r with m = Q/(2πb). A sink has negative m.
+              </div>
+              <p style="margin-top: 12px">
+                8쪽 · 체적유량 Q와 선원 강도 m을 구분합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>Can an irrotational vortex have nonzero circulation?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Yes. Its local
+                vorticity vanishes away from its singular center. A
+                counterclockwise path encircling the center once has circulation
+                2πK because v<sub>θ</sub> = K/r and ds = r dθ on a circle.
+              </div>
+              <p style="margin-top: 12px">
+                9·17–18쪽 · 국소 미분인 와도와 전체 경로의 선적분인 순환을
+                구분합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>How is the surface of a Rankine half-body found?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Superpose a
+                uniform stream and a source. The upstream stagnation point lies
+                at x = −m/U. Use the value of psi there to trace the dividing
+                streamline. The downstream half-width is πm/U.
+              </div>
+              <p style="margin-top: 12px">
+                14–16쪽 · 정체점에서 출발해 같은 ψ를 따라갑니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                What is held constant when a source–sink pair becomes a doublet?
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Reduce their
+                separation 2a while increasing the strength magnitude m so that
+                λ = 2am remains fixed. At a fixed point outside the origin, the
+                limiting stream function is −λ sin θ/r.
+              </div>
+              <p style="margin-top: 12px">
+                21–22쪽 · 간격만 줄일 때와 세기까지 조절할 때의 결과를
+                구별합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>How does a Rankine oval differ from a Rankine half-body?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Both include a
+                uniform stream and a source. The oval also has an equal sink
+                downstream. Its dividing streamline closes around the pair and
+                meets stagnation points at the front and rear.
+              </div>
+              <p style="margin-top: 12px">
+                14·24–25쪽 · 흡입원이 순유량을 0으로 만든다는 점을 포함합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>
+                Locate the surface stagnation points when K/(U<sub>∞</sub>a) =
+                1.
+              </h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Set
+                v<sub>θ</sub>(a) = −2U<sub>∞</sub> sin θ + K/a to zero. This
+                gives sin θ = 1/2, so θ = 30° or 150°. The radial velocity
+                already vanishes everywhere on the cylinder.
+              </div>
+              <p style="margin-top: 12px">
+                27–28쪽 · 각도는 +x축에서 반시계방향으로 잽니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>What are the units and direction of Kutta–Joukowski lift?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>Lift per unit
+                span has units of N/m. With freestream to the right, upward
+                positive, and counterclockwise circulation positive, L′ =
+                −ρU<sub>∞</sub>Γ. Positive circulation gives downward lift.
+              </div>
+              <p style="margin-top: 12px">
+                29–31쪽 · 부호 규약을 먼저 명시하고 폭당 힘과 총힘을 구분합니다.
+              </p>
+            </div>
+            <div class="exam-card">
+              <h3>What does the Kutta condition select?</h3>
+              <div class="answer">
+                <span class="answer__label">Model answer</span>It selects the
+                circulation for which the flow leaves a sharp trailing edge
+                smoothly with finite velocity. The Kutta–Joukowski theorem then
+                gives lift from that circulation.
+              </div>
+              <p style="margin-top: 12px">
+                32쪽 · 순환을 결정하는 조건과 결정된 순환으로 힘을 계산하는
+                정리를 구별합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="glossary"
+          aria-labelledby="glossary-title"
+        >
+          <p class="section-kicker">Core glossary</p>
+          <h2 class="section-title" id="glossary-title">
+            Lecture 14 핵심 용어집
+          </h2>
+          <div class="table-wrap">
+            <table class="term-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">
+                    English(한국어)
+                  </th>
+                  <th scope="col" style="text-transform: none">
+                    이 강의에서의 의미
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    velocity potential · 속도 포텐셜
+                  </td>
+                  <td>φ, 공간 기울기에서 속도를 얻는 함수.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    stream function · 유동함수
+                  </td>
+                  <td>ψ, 평면 비압축성 유동에서 등값선이 유선이 되는 함수.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    irrotational / incompressible · 비회전 / 비압축성
+                  </td>
+                  <td>와도가 0 / 유체 요소의 체적 팽창률이 0.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    harmonic function · 조화함수
+                  </td>
+                  <td>라플라스 방정식 ∇²f = 0을 만족하는 함수.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    no penetration / slip · 불투과 / 미끄럼
+                  </td>
+                  <td>
+                    고정 벽 법선속도는 0이고 비점성 해의 접선속도는 남을 수
+                    있음.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    equipotential line / flow net · 등포텐셜선 / 유망
+                  </td>
+                  <td>φ가 일정한 선 / 유선과 등포텐셜선이 이루는 망.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    source / sink · 선원 / 흡입원
+                  </td>
+                  <td>평면에서 방사상으로 유체가 나오는 / 모이는 특이점.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">free vortex · 자유와류</td>
+                  <td>
+                    원점 밖에서 국소 와도가 0이고 v<sub>θ</sub> = K/r인 유동.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    circulation / vorticity · 순환 / 와도
+                  </td>
+                  <td>Γ = ∮ V·ds / ∇×V. 각각 폐곡선 적분과 국소 미분.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    stagnation point · 정체점
+                  </td>
+                  <td>모든 속도 성분이 0인 점.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    dividing streamline · 분리 유선
+                  </td>
+                  <td>
+                    서로 다른 유동 영역을 가르는 유선. 이 장에서는 물체 표면으로
+                    활용.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    Rankine half-body / oval · 랭킨 반물체 / 오벌
+                  </td>
+                  <td>하류로 열린 형상 / 앞뒤 정체점에서 닫히는 형상.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">doublet · 이중극</td>
+                  <td>λ = 2am을 고정하고 선원과 흡입원을 포갠 극한.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    lift per unit span · 단위 폭당 양력
+                  </td>
+                  <td>2차원 단면의 양력 L′ = L/b, 단위 N/m.</td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    d’Alembert’s paradox · 달랑베르 역설
+                  </td>
+                  <td>
+                    정상 비점성 포텐셜 해의 영 항력과 실제 유체 항력 사이의
+                    차이.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    Kutta condition · 쿠타 조건
+                  </td>
+                  <td>
+                    날카로운 뒷전에서 유동이 유한한 속도로 매끄럽게 떠나도록
+                    순환을 선택.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="overflow-wrap: normal">
+                    superpose / determine / evaluate · 중첩하라 / 구하라 /
+                    평가하라
+                  </td>
+                  <td>
+                    함수를 같은 점에서 더하기 / 미지수 찾기 / 지정된 점이나
+                    경계에서 값 계산.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="asr-log"
+          aria-labelledby="asr-title"
+        >
+          <p class="section-kicker">Transcript audit</p>
+          <h2 class="section-title" id="asr-title">
+            슬라이드·필기와 대조한 영어 전사
+          </h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="text-transform: none">영상 구간</th>
+                  <th scope="col" style="text-transform: none">
+                    원시 전사의 예
+                  </th>
+                  <th scope="col" style="text-transform: none">
+                    슬라이드·화면과의 대조
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>00:00–11:51</td>
+                  <td>pi flow / invasive / no sleep</td>
+                  <td>
+                    pipe flow, inviscid, no-slip. 정지 벽의 법선속도와 접선
+                    조건을 확인.
+                  </td>
+                </tr>
+                <tr>
+                  <td>11:51–21:16</td>
+                  <td>minus partial psi / string function</td>
+                  <td>
+                    6쪽에서 발화와 필기 모두 v의 음수를 사용. 8쪽의 선원은
+                    반지름 성분, 9쪽의 자유와류는 접선 성분.
+                  </td>
+                </tr>
+                <tr>
+                  <td>21:16–30:21</td>
+                  <td>constant phi / mlnr2</td>
+                  <td>
+                    경계 유선은 ψ 일정. 선원·흡입원의 각도를 각각의 중심에서
+                    재고 세기 부호를 반영.
+                  </td>
+                </tr>
+                <tr>
+                  <td>30:21–39:47</td>
+                  <td>hydrostatic pressure / from 2 to pi</td>
+                  <td>
+                    반물체 최대속력점에서의 정압. Γ 적분 범위는 θ = 0에서 2π.
+                  </td>
+                </tr>
+                <tr>
+                  <td>39:47–47:15</td>
+                  <td>pi total / sourcing pair / the blade</td>
+                  <td>
+                    ψ의 합, source–sink pair, doublet. 이중극의 원 중심과 반지름
+                    구별.
+                  </td>
+                </tr>
+                <tr>
+                  <td>47:15–58:27</td>
+                  <td>Rankin / gamma equal to pi k / Dellenberg</td>
+                  <td>
+                    Rankine, Γ = 2πK, d’Alembert. 네 유선도의 정체점과 단위 폭당
+                    양력 부호 대조.
+                  </td>
+                </tr>
+                <tr>
+                  <td>58:27–1:05:40</td>
+                  <td>real stagnation / Kura condition</td>
+                  <td>
+                    rear stagnation point, Kutta condition. 양의 양력을 만드는
+                    순환 방향은 그림과 식으로 대조. 33쪽은 종료 직전 표시.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="quiet-card">
+            <p>
+              영어 전사 160구간을 PDF·문맥과 대조했습니다. 78구간에 용어
+              교정이나 검수 주석을 반영했고 모든 구간 시각을 보존했습니다. 주제
+              전환과 주요 필기는 영상 표본을 확인했습니다. 대괄호 안의 Review
+              note는 편집자 주석입니다.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="editorial-section"
+          id="sources"
+          aria-labelledby="sources-title"
+        >
+          <p class="section-kicker">Sources</p>
+          <h2 class="section-title" id="sources-title">사용한 강의 자료</h2>
+          <div class="card">
+            <h3>PDF와 영어 강의</h3>
+            <ul class="plain-list">
+              <li>
+                Chapter 8 · Potential Flow · 33페이지.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture14_original.pdf"
+                  >원본 PDF</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/lecture_notes/lecture14_note.pdf"
+                  >가림막 제거 PDF</a
+                >
+              </li>
+              <li>
+                Week 14 · Chapter 8 · 1시간 5분 40초.
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture14/lecture.txt"
+                  >영어 TXT</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture14/lecture.srt"
+                  >SRT 자막</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/raw/refs/heads/main/2026FA_FluidMechanics/transcripts/lecture14/lecture.json"
+                  >구간 JSON</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture14/slide-map.json"
+                  >슬라이드 대응표</a
+                >
+                ·
+                <a
+                  href="https://github.com/leejinh0225/MC2102-Fluid/blob/main/2026FA_FluidMechanics/transcripts/lecture14/corrections.json"
+                  >교정 이력</a
+                >
+              </li>
+              <li>
+                캡션은 녹화 시작 기준의 대표 구간입니다. 33쪽은 종료 화면에 잠깐
+                표시된 PDF 요약이며, 시험 영어는 강의에 근거한 연습용
+                질문·답안입니다.
+              </li>
+            </ul>
+          </div>
+          <div class="quiet-card">
+            <h3>수식과 부호의 대조 근거</h3>
+            <p>
+              유동함수와 극좌표 속도 성분은 MIT 2.016의 정의를, 뒷전의 유한 속도
+              조건은 MIT의 양력면 강의를 함께 확인했습니다.
+              <a
+                href="https://web.mit.edu/2.016/www/handouts/Formula_Sheet_050816.pdf"
+                >MIT · Hydrodynamics Formula Sheet</a
+              >
+              ·
+              <a
+                href="https://web.mit.edu/13.021/13021_2003/Lifting%20surfaces/lectureB.htm"
+                >MIT · The Kutta Condition</a
+              >
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="toc" aria-label="Lecture 14 목차">
+        <p class="toc__label">On this lecture</p>
+        <ol>
+          <li><a href="#overview">강의 개요</a></li>
+          <li><a href="#concept-map">개념 지도</a></li>
+          <li><a href="#concept-summary">핵심 개념 요약</a></li>
+          <li><a href="#slide-01">01 · 단원 표지</a></li>
+          <li><a href="#slide-02">02 · 단원의 목표</a></li>
+          <li><a href="#slide-03">03 · 기본해의 순서</a></li>
+          <li><a href="#slide-04">04 · 두 영역의 연결</a></li>
+          <li><a href="#slide-05">05 · 속도 포텐셜 φ</a></li>
+          <li><a href="#slide-06">06 · 유동함수 ψ</a></li>
+          <li><a href="#slide-07">07 · 세 기본 유동</a></li>
+          <li><a href="#slide-08">08 · 균일류·선원·흡입원</a></li>
+          <li><a href="#slide-09">09 · 비회전 선와류</a></li>
+          <li><a href="#slide-10">10 · 중첩의 원리</a></li>
+          <li><a href="#slide-11">11 · 중첩 예제의 순서</a></li>
+          <li><a href="#slide-12">12 · 선원과 흡입원의 쌍</a></li>
+          <li><a href="#slide-13">13 · 흡입원과 와류</a></li>
+          <li><a href="#slide-14">14 · 랭킨 반물체</a></li>
+          <li><a href="#slide-15">15 · 표면 속도</a></li>
+          <li><a href="#slide-16">16 · 반물체 압력</a></li>
+          <li><a href="#slide-17">17 · 순환의 정의</a></li>
+          <li><a href="#slide-18">18 · 와류 강도와 순환</a></li>
+          <li><a href="#slide-19">19 · 그래프 중첩</a></li>
+          <li><a href="#slide-20">20 · 균일류와 와류</a></li>
+          <li><a href="#slide-21">21 · 이중극의 극한</a></li>
+          <li><a href="#slide-22">22 · 이중극의 원군</a></li>
+          <li><a href="#slide-23">23 · 닫힌 물체의 순서</a></li>
+          <li><a href="#slide-24">24 · 랭킨 오벌</a></li>
+          <li><a href="#slide-25">25 · 정체점·어깨 속도</a></li>
+          <li><a href="#slide-26">26 · 원기둥의 유동함수</a></li>
+          <li><a href="#slide-27">27 · 표면 속도와 순환</a></li>
+          <li><a href="#slide-28">28 · 네 가지 순환 강도</a></li>
+          <li><a href="#slide-29">29 · 압력 적분과 양력</a></li>
+          <li><a href="#slide-30">30 · 쿠타–주코프스키 정리</a></li>
+          <li><a href="#slide-31">31 · 회전하는 물체</a></li>
+          <li><a href="#slide-32">32 · 익형과 쿠타 조건</a></li>
+          <li><a href="#slide-33">33 · 단원 정리</a></li>
+          <li><a href="#exam-english">시험 영어</a></li>
+          <li><a href="#glossary">용어집</a></li>
+          <li><a href="#asr-log">스크립트 교정</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="wordmark">MC2102 Fluid Mechanics</span>
+        <span>Lecture 14 · Potential Flow · 날짜 미기재</span>
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>

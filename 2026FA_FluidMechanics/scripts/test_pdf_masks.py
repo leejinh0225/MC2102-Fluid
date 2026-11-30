@@ -13,6 +13,9 @@ logging.getLogger('pypdf').setLevel(logging.ERROR)
 
 
 class MaskTests(unittest.TestCase):
+    def test_chapter8_changes_only_28_reviewed_masks(self):
+        self.check_reviewed_masks('lecture14', 33, 56)
+
     def test_chapter7_part1_changes_only_33_reviewed_masks(self):
         self.check_reviewed_masks('lecture11', 29, 66)
 

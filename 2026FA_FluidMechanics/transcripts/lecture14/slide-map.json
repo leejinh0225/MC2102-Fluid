@@ -1,0 +1,306 @@
+{
+  "lecture": 14,
+  "chapter": 8,
+  "recording": "Week 14 Chapter 8",
+  "duration_seconds": 3940.199333,
+  "range_basis": "Representative intervals from a single recording, rounded to seconds. Checked with ASR and sampled frames. Slide 33 is displayed briefly without a separate spoken recap.",
+  "slides": [
+    {
+      "slide": 1,
+      "topic": "포텐셜 유동으로 물체 주위의 흐름을 그리기",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 0,
+      "end_seconds": 94,
+      "range": "00:00:00–00:01:34"
+    },
+    {
+      "slide": 2,
+      "topic": "경계층 바깥의 유동을 두 함수로 표현합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 94,
+      "end_seconds": 126,
+      "range": "00:01:34–00:02:06"
+    },
+    {
+      "slide": 3,
+      "topic": "세 가지 기본 유동에서 출발합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 126,
+      "end_seconds": 214,
+      "range": "00:02:06–00:03:34"
+    },
+    {
+      "slide": 4,
+      "topic": "두 물체 사이에서 비점성 코어가 사라지는 이유",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 214,
+      "end_seconds": 473,
+      "range": "00:03:34–00:07:53"
+    },
+    {
+      "slide": 5,
+      "topic": "비회전 조건에서 속도 포텐셜을 만들고 연속식을 적용합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 473,
+      "end_seconds": 711,
+      "range": "00:07:53–00:11:51"
+    },
+    {
+      "slide": 6,
+      "topic": "유동함수의 두 편미분에는 서로 다른 부호가 붙습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 711,
+      "end_seconds": 861,
+      "range": "00:11:51–00:14:21"
+    },
+    {
+      "slide": 7,
+      "topic": "같은 원이라도 유선인지 등포텐셜선인지 확인합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 861,
+      "end_seconds": 955,
+      "range": "00:14:21–00:15:55"
+    },
+    {
+      "slide": 8,
+      "topic": "균일류와 선원의 속도를 적분해 φ와 ψ를 구합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 955,
+      "end_seconds": 1177,
+      "range": "00:15:55–00:19:37"
+    },
+    {
+      "slide": 9,
+      "topic": "원을 따라 움직이는 입자와 국소 회전을 구별합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1177,
+      "end_seconds": 1276,
+      "range": "00:19:37–00:21:16"
+    },
+    {
+      "slide": 10,
+      "topic": "기본해를 더해서 새 물체의 경계를 찾습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1276,
+      "end_seconds": 1418,
+      "range": "00:21:16–00:23:38"
+    },
+    {
+      "slide": 11,
+      "topic": "기본해를 짝지어 새로운 유선을 만듭니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1418,
+      "end_seconds": 1423,
+      "range": "00:23:38–00:23:43"
+    },
+    {
+      "slide": 12,
+      "topic": "같은 세기의 선원과 흡입원은 두 중심을 갖습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1423,
+      "end_seconds": 1652,
+      "range": "00:23:43–00:27:32"
+    },
+    {
+      "slide": 13,
+      "topic": "흡입원의 반지름 속도와 와류의 접선속도가 나선을 만듭니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1652,
+      "end_seconds": 1821,
+      "range": "00:27:32–00:30:21"
+    },
+    {
+      "slide": 14,
+      "topic": "균일류와 선원이 만드는 반무한 물체",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1821,
+      "end_seconds": 1944,
+      "range": "00:30:21–00:32:24"
+    },
+    {
+      "slide": 15,
+      "topic": "반물체 표면에서 속력이 가장 큰 곳을 찾습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 1944,
+      "end_seconds": 2023,
+      "range": "00:32:24–00:33:43"
+    },
+    {
+      "slide": 16,
+      "topic": "정체점과 최저압점은 그림의 다른 위치입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2023,
+      "end_seconds": 2043,
+      "range": "00:33:43–00:34:03"
+    },
+    {
+      "slide": 17,
+      "topic": "닫힌 경로에 접하는 속도를 한 바퀴 더합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2043,
+      "end_seconds": 2282,
+      "range": "00:34:03–00:38:02"
+    },
+    {
+      "slide": 18,
+      "topic": "와류 중심을 한 번 감싸면 Γ = 2πK입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2282,
+      "end_seconds": 2387,
+      "range": "00:38:02–00:39:47"
+    },
+    {
+      "slide": 19,
+      "topic": "유선 두 벌을 겹친 뒤 같은 합을 잇습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2387,
+      "end_seconds": 2455,
+      "range": "00:39:47–00:40:55"
+    },
+    {
+      "slide": 20,
+      "topic": "균일류 위에 와류를 놓으면 정체점이 축에서 벗어납니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2455,
+      "end_seconds": 2596,
+      "range": "00:40:55–00:43:16"
+    },
+    {
+      "slide": 21,
+      "topic": "선원과 흡입원을 가까이 보내면서 유지할 양",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2596,
+      "end_seconds": 2703,
+      "range": "00:43:16–00:45:03"
+    },
+    {
+      "slide": 22,
+      "topic": "이중극의 유선과 등포텐셜선은 어느 축에 중심을 둘까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2703,
+      "end_seconds": 2835,
+      "range": "00:45:03–00:47:15"
+    },
+    {
+      "slide": 23,
+      "topic": "닫힌 유선을 물체 표면으로 쓰는 단계입니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2835,
+      "end_seconds": 2846,
+      "range": "00:47:15–00:47:26"
+    },
+    {
+      "slide": 24,
+      "topic": "균일류와 선원·흡입원 쌍이 닫힌 경계를 만듭니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2846,
+      "end_seconds": 2923,
+      "range": "00:47:26–00:48:43"
+    },
+    {
+      "slide": 25,
+      "topic": "오벌의 앞뒤 길이와 어깨 높이를 구합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 2923,
+      "end_seconds": 3019,
+      "range": "00:48:43–00:50:19"
+    },
+    {
+      "slide": 26,
+      "topic": "원기둥을 유지한 채 순환을 더할 수 있습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3019,
+      "end_seconds": 3147,
+      "range": "00:50:19–00:52:27"
+    },
+    {
+      "slide": 27,
+      "topic": "원기둥 표면의 접선속도에는 K/a가 더해집니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3147,
+      "end_seconds": 3193,
+      "range": "00:52:27–00:53:13"
+    },
+    {
+      "slide": 28,
+      "topic": "순환이 커질 때 두 정체점은 어디로 갈까요?",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3193,
+      "end_seconds": 3369,
+      "range": "00:53:13–00:56:09"
+    },
+    {
+      "slide": 29,
+      "topic": "표면 압력을 적분하면 순환에 비례하는 양력이 남습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3369,
+      "end_seconds": 3507,
+      "range": "00:56:09–00:58:27"
+    },
+    {
+      "slide": 30,
+      "topic": "순환의 방향으로 양력의 부호 정하기",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3507,
+      "end_seconds": 3566,
+      "range": "00:58:27–00:59:26"
+    },
+    {
+      "slide": 31,
+      "topic": "그림의 회전 화살표와 정체점으로 양력 방향을 읽습니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3566,
+      "end_seconds": 3601,
+      "range": "00:59:26–01:00:01"
+    },
+    {
+      "slide": 32,
+      "topic": "날카로운 뒷전이 익형의 순환을 선택합니다",
+      "evidence": "slide_and_lecture",
+      "recording": "week14",
+      "start_seconds": 3601,
+      "end_seconds": 3936,
+      "range": "01:00:01–01:05:36"
+    },
+    {
+      "slide": 33,
+      "topic": "포텐셜 해가 주는 값과 점성 해석이 필요한 영역",
+      "evidence": "closing_screen",
+      "recording": "week14",
+      "start_seconds": 3936,
+      "end_seconds": 3940,
+      "range": "01:05:36–01:05:40"
+    }
+  ]
+}

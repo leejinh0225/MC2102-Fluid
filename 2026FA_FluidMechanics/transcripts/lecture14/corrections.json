@@ -1,0 +1,325 @@
+{
+  "title": "Lecture 14 · Potential Flow — reviewed English transcript",
+  "review_basis": "Week 14 Chapter 8 English ASR, 33-slide handout, sampled frames and handwritten annotations",
+  "review_method": "All 160 segments were read against the PDF and context. Screen transitions and selected annotations were inspected. This is not a full verbatim listening audit.",
+  "notes": [
+    "The recording uses a single clock. Segment indices and start/end times are retained.",
+    "Bracketed Review notes are editorial. Uncertain speech is marked or retained with context.",
+    "The summary slide appears for the final few seconds during the closing, without a separate spoken recap."
+  ],
+  "personal_information_removed": 0,
+  "corrections": [
+    {
+      "index": 1,
+      "text": "Hello everyone. This is a lecture recording for Chapter 8. In Chapter 6 and 7, we saw the internal flow and external flow. In Chapter 6, we saw the duct flow or pipe flow. And then in Chapter 7, we saw the external flows."
+    },
+    {
+      "index": 4,
+      "text": "So potential flow solution is a very simple and linear solution of the linear PDE (partial differential equation)."
+    },
+    {
+      "index": 6,
+      "text": "So, the learning objective, we wanted to understand where the inviscid flow region in our problem and where the potential theory can be applied."
+    },
+    {
+      "index": 8,
+      "text": "in the x direction [unclear] where we will show the line source flow where a constant volume flow rate is emanating or line source or line sink sink is like your constant volume flow rate is disappearing through a single hole or we have the vortex flow as well and then superposition is a very"
+    },
+    {
+      "index": 11,
+      "text": "sorry, the flow fields they should be governed by the Laplace equation should be inviscid, incompressible, irrotational, sorry, it should be irrotational, rotational, this type of flow is commonly called as a potential flow, so we often call it as a potential flow, [Review note: The slide and the handwritten list specify inviscid, incompressible, irrotational outer flow.]"
+    },
+    {
+      "index": 13,
+      "text": "moving above and beyond below them are called an external flow and inviscid theory works well for outflow if Reynolds number is greater than 10,000 so here this line of blue this blue line this blue line is the boundary layer flow and then front part is a laminar boundary layer and then the thicker one is"
+    },
+    {
+      "index": 16,
+      "text": "between bodies inviscid theory works well here not everywhere but before the boundary layers merge so this is the short duct when L over D is smaller than 10 for longer ducts we wear the boundary layer from the upper body upper surface and lower surface merge together then we have to boundary layer growth and they meet together then we have to be careful about utilizing the"
+    },
+    {
+      "index": 17,
+      "text": "inviscid theory. Then let's review the velocity potential function of the phi. If viscous effects are neglected, and also the low speed flows are irrotational, then by definition of the irrotation, curl of the velocity should be zero."
+    },
+    {
+      "index": 20,
+      "text": "So the divergence of the velocity equals zero reduces to the Laplace equation. Why is it? Laplace equation because if we take this form into this v, then we have the gradient square of the velocity becomes zero and that is the second derivative of the velocity potential with respect to x, y, z and summation of them to be zero. [Review note: The Laplacian is applied to the velocity potential phi: divergence of grad(phi) equals zero.]"
+    },
+    {
+      "index": 21,
+      "text": "The momentum equation reduces to what? Bernoulli equation. And then original Bernoulli equation should include the time-temporal derivative term, and then p over rho and half v square plus gz equals should be zero, where v is the magnitude of the velocity, so absolute value of the gradient phi. [Review note: The Bernoulli sum is spatially constant in this model; a choice of potential gauge can absorb the time-dependent constant.]"
+    },
+    {
+      "index": 24,
+      "text": "So on the solid wall, the normal derivative of phi should be zero. And then for the tangential velocity, we shouldn't put any condition. So forget about no-slip condition. For a no-slip condition, we should have u equal v equal zero if the body is fixed."
+    },
+    {
+      "index": 25,
+      "text": "but velocity potential is for the inviscid flow so we shouldn't worry about we shouldn't apply the no-slip condition and it should be the slip condition slip condition will work for the potential flow then let's review the stream function psi for plane incompressible flow for plane meaning it's a 2d incompressible and xy coordinates"
+    },
+    {
+      "index": 26,
+      "text": "the stream function psi exists such that u equals partial psi partial y and v velocity will be minus partial psi partial x then the condition of the irrotationality meaning curl v where V is [unclear] should be 0 then it will [Review note: The lecturer says minus and writes the minus sign on screen. The printed answer under the slide 6 box omits it. Use v = -partial psi/partial x.]"
+    },
+    {
+      "index": 27,
+      "text": "makes the laplacian of the stream function psi should be zero. Then again, for this equation to be solved, we have to have the boundary conditions, right?"
+    },
+    {
+      "index": 31,
+      "text": "phi, or psi, or both, and the solution will be an orthogonal flow net. So both sets are line, are Laplacian, and useful. So if we define this blue one as a stream function, which represents the shape of the stream line, so phi1, phi2, and phi3, then orthogonal lines are the [Review note: On the displayed left-hand flow net, the solid blue streamlines are labeled psi. The crossing equipotentials are phi.]"
+    },
+    {
+      "index": 34,
+      "text": "the origin and it is going out right on the other hand you can also define a line vortex at the origin and but this is the irrotational we don't worry about rotation here rotational vortex this is a free vortex okay free vortex this is a line vortex and again solid lines are streamlines and then dashed lines are the potential lines [Review note: Free-vortex motion is locally irrotational for r > 0.]"
+    },
+    {
+      "index": 39,
+      "text": "and that is defined by the Q, volume flow rate divided by the area where the volume is coming out. So since it doesn't have any radial direction, in this cross section, probably all the flow is coming that direction, right? [Review note: The nonzero component for the source is radial; there is no tangential component.]"
+    },
+    {
+      "index": 43,
+      "text": "So psi will be mθ and phi will be m ln r."
+    },
+    {
+      "index": 45,
+      "text": "and then this M can be positive for the source and then negative for a sink. This is line-vortex flow and then this is irrotational, so we call it as a free vortex, so a purely circulating steady motion with no deformation, then there shouldn't be any radial direction, then lastly Vr equals 0 and Vθ is only a function of r [Review note: Fluid elements can deform in a free vortex. The local vorticity vanishes outside the core.]"
+    },
+    {
+      "index": 46,
+      "text": "and then if you satisfy the curl V equals 0 which means Vr equals 0 and Vtheta is K over R. We already saw this one in the past. So Vr to be represented in terms of the stream function and velocity potential, Vtheta represented as a stream function and velocity potential, then integrate to determine the appropriate function."
+    },
+    {
+      "index": 47,
+      "text": "to represent the vortex flow. Then Psi is minus K ln r and then Phi is K theta. And then this K is a constant called strength of the vortex."
+    },
+    {
+      "index": 50,
+      "text": "then so we will use the method of superposition and we saw any line of constant phi in a flow can be interpreted as a body shape so if we have the you know the phi looking like this one then this can consider as a body shape or this one can also be considered as a body shape as long as this phi is looking like that [Review note: A solid boundary follows constant psi (stream function); phi labels the orthogonal equipotential lines.]"
+    },
+    {
+      "index": 52,
+      "text": "phi that can have the shape of this triangle. Then having a linear superposition of this phi, we can further have the flow solutions around that shape. [Review note: The body outline in this example is a constant-psi streamline.]"
+    },
+    {
+      "index": 54,
+      "text": "That combination can be used to describe in details the flow around the body."
+    },
+    {
+      "index": 58,
+      "text": "first addition of the stream function for the source and stream function for the sink. So originally the source was m theta and then sink was minus m theta, right?"
+    },
+    {
+      "index": 60,
+      "text": "m theta 1, m theta minus m theta 2, and if we assume theta 1 is what? This is the arc tangent of y plus y over x plus a, and then theta 2 is the arc tangent of y minus y over x minus a, right? [Review note: Slide 12 uses the angles of (x+a, y) and (x-a, y) relative to each singularity.]"
+    },
+    {
+      "index": 61,
+      "text": "So, if we, in terms of the velocity potential, it was MR, right? It was m ln r So, R is what? Here, R1 and R2 So, R1 is square root of the x plus a square plus y square"
+    },
+    {
+      "index": 62,
+      "text": "so we have half here and then we have that one for the sink we have m ln r2 so we have that one right and by using the trigonometric and then the logarithmic identities then we can have those two shapes so these are there are two families of the orthogonal circles [Review note: With unsigned m > 0 on slide 12, the sink contributes minus m ln(r2).]"
+    },
+    {
+      "index": 66,
+      "text": "for the vortex here. So for the sink, we use a m theta and vortex for the minus K ln r. So you may wonder why that has a, when we say sink, there was a minus m theta. But if you put a positive here, then you can have a negative here. Okay. Or if you have a negative and you can have a positive, it doesn't matter. [Review note: Slide 13 uses a signed m, negative for a sink.]"
+    },
+    {
+      "index": 68,
+      "text": "then velocity potential phi is the same phi for the sink and phi for the vortex is m ln r plus K theta here"
+    },
+    {
+      "index": 71,
+      "text": "near the draining hole. So at the center of the real vortex, viscous vortex, where the stream function and velocity potential predicts, what? Where the infinite velocity. Why is that? Because you have the, um, curl V is not zero. So you have an infinite velocity. [Review note: The ideal speed diverges because v_theta = K/r; the central singularity is excluded from the potential-flow domain. A real vortex can have a rotational core with finite velocity.]"
+    },
+    {
+      "index": 72,
+      "text": "so the actual circulating flow is highly rotational and approximates a solid body rotation and then if you add uniform flow in the x direction and an isolated source at the origin then you will have the Rankine half body so Rankine half body meaning this blue one is the phi [Review note: The blue half-body boundary is a streamline, psi = constant.]"
+    },
+    {
+      "index": 76,
+      "text": "the Cartesian velocity component can be u equals partial psi partial y v equals minus partial psi over partial x so you have that one and that one"
+    },
+    {
+      "index": 79,
+      "text": "and then the amount is 1.26 U and at this point where the velocity becomes the maximum by Bernoulli equation, that point is the minimum hydrostatic pressure on the surface. [Review note: The pressure minimum here is the static pressure in flowing fluid, evaluated from Bernoulli at a common elevation.]"
+    },
+    {
+      "index": 82,
+      "text": "Okay, where R becomes a zero, then curl V becomes an infinite. The vorticity is an infinite. So this means that a certain line integral that encloses that non-zero vorticity, there are going to be some flow properties. It is called fluid circulation gamma. [Review note: The ideal line vortex is singular at the origin. Outside the origin its vorticity is zero.]"
+    },
+    {
+      "index": 84,
+      "text": "velocity is not zero so here this location we have an infinite value and then if you take the velocity this is a closed circle and this is moving at the velocity V and then this is a segment ds so you if you want to integrate the tangential velocity"
+    },
+    {
+      "index": 86,
+      "text": "so we take that integral around a closed curve c so gamma is the V cosine alpha ds that is the V inner product of the ds and V is a uv w ds is dx dy dz and from the definition of phi"
+    },
+    {
+      "index": 89,
+      "text": "but if we have the vortex flow inside, then this gamma does not become a zero. So we have a vortex, we have a line vortex, gamma equals zero at initial and then if we take the, since this is a vortex, free vortex, we don't have any radial velocity, we only have the v theta, right? v theta only. [Review note: The accumulated integral starts at zero. The completed counterclockwise circuit around the singularity gives 2 pi K.]"
+    },
+    {
+      "index": 90,
+      "text": "So V theta, integrated V theta along the ds, then V theta will be k over r, and then ds is also the r d theta. So r is cancelled out, and then k is a constant, so k is taken out, and then if we integrate d theta from zero to two pi,"
+    },
+    {
+      "index": 95,
+      "text": "So for example, we have the psi2, psi1, psi1, psi2 in this shape. And then if we want to add those up, then look into the intersection. Then here, psi2, two psi-two here, psi1 and psi2."
+    },
+    {
+      "index": 97,
+      "text": "so connecting intersections with the same value of psi total creates the desired superimposed flow streamlines"
+    },
+    {
+      "index": 99,
+      "text": "so that is in a cylindrical form then U infinity r sine theta and the vortex will be minus K ln r then to calculate the Vr and Vtheta we will differentiate stream function with respect to theta and R then Vr will be U infinity cosine theta Vtheta will be this shape right then we have a vortex"
+    },
+    {
+      "index": 101,
+      "text": "top and bottom right so here to figure out where the stagnation point is probably have set the vr equals zero v theta equals zero we figure out stagnation point is at 90 degree where the counterclockwise so here theta equals zero minus at theta equals 90 minus u infinity plus k over r equals zero so here [Review note: For K > 0 both velocity components vanish at theta = 90 degrees and r = K/U infinity.]"
+    },
+    {
+      "index": 102,
+      "text": "by using this relation, vortex, velocity, K over r exactly cancels the stream velocity U infinity, right?"
+    },
+    {
+      "index": 104,
+      "text": "So if we move far away from the source–sink pair, the flow pattern, so this is, it will be somewhere in the source and somewhere in the sink, and then if we move away, very, very far, then it is looking like a circle is a tangent to the center, right?"
+    },
+    {
+      "index": 105,
+      "text": "That's what I mean. As we move far away from the source–sink pair, the flow pattern begins to resemble a family of circles tangent to the origin."
+    },
+    {
+      "index": 106,
+      "text": "This limit of vanishingly small distance, A, is called the doublet. This is the distance between A becomes very small."
+    },
+    {
+      "index": 107,
+      "text": "To keep the flow strength large enough to exhibit finite velocities as A becomes 0,"
+    },
+    {
+      "index": 110,
+      "text": "Then, if theta is small, alpha is small, then arctangent of alpha is the same as alpha, so we have that relation, right? [Review note: The small-argument relation is an approximation, exact in the limit: arctan(alpha)/alpha tends to one.]"
+    },
+    {
+      "index": 111,
+      "text": "Then, the stream function of a doublet, so this is rewrite, so the stream function of a doublet is this one."
+    },
+    {
+      "index": 112,
+      "text": "this this one and then rearrange this equation we can derive this equation that is the equation of the circle where the origin is centered at the 0, minus lambda over 2 phi and then radius is the r to phi right so [Review note: For a streamline the center is (0, -lambda/(2 psi)); its radius is the absolute value of lambda/(2 psi).]"
+    },
+    {
+      "index": 114,
+      "text": "is also lambda over 2 phi. So in a polar coordinate, the doublet is psi is minus lambda sine theta over r, and velocity potential phi is lambda cosine theta over r."
+    },
+    {
+      "index": 115,
+      "text": "So streamlines are the circles tangent to the origin of the center on the y axis."
+    },
+    {
+      "index": 117,
+      "text": "So now we will move on to the plane flow past the closed body shape. So we will see a very interesting things here."
+    },
+    {
+      "index": 118,
+      "text": "So if we have a source–sink pair aligned with a uniform stream, then we can have a stream line that resembles the shape of the oval. So we call it as a Rankine oval."
+    },
+    {
+      "index": 119,
+      "text": "A cylindrical shape called Rankine oval is formed by a source–sink pair aligned parallel to a stream function. [Review note: The pair is aligned with the uniform stream.]"
+    },
+    {
+      "index": 120,
+      "text": "So combined stream function is the stream function of the uniform stream. And then stream function for the bled. Then this is a Cartesian coordinate and a cylindrical coordinate. We can have this shape. Right? So here we have this uniform and this is a source of strength M located to the left of the origin. [Review note: The pair has finite spacing in the oval. The doublet is the fixed-strength limit as the spacing tends to zero.]"
+    },
+    {
+      "index": 121,
+      "text": "by a distance of A, and then sink is located here, sink is located here to the right of the origin by a distance A, but this is x, y, then the combine for this shape, where source–sink pairs are positioned"
+    },
+    {
+      "index": 122,
+      "text": "functions in a free stream flow. Then we can have a flow past the closed-body shape. Then combined stream function here, this one, and then the shape, the stream line that is on top of the oval is the line of psi equals zero."
+    },
+    {
+      "index": 125,
+      "text": "Then, we have the source–sink pair, doublet, right? But, have the distance between source and sink to be very, very small. A goes to zero. Then, the shape of the Rankine oval becomes more blunt and approaches a circle."
+    },
+    {
+      "index": 130,
+      "text": "here. Then we can have the stream function for the uniform source–sink pair and a vortex pattern. Then we combine the stream function like here."
+    },
+    {
+      "index": 133,
+      "text": "with a different amount of the vortex. So this is the shape. So when vortex strength is very small, then no circulation, right? So gamma was the 2 pi k, right? [Review note: Panel (a) has exactly K = 0. Panels (b), (c), and (d) have nonzero circulation.]"
+    },
+    {
+      "index": 134,
+      "text": "So when there is no vorticity, no circulation, then this is a symmetric. So this is a stagnation point here, stagnation point here, and then the flow [unclear] here and here is the same. So there is no lift, right? Exactly the same."
+    },
+    {
+      "index": 139,
+      "text": "here, and here, this one too, you know, left and right, this is identical, right? So in all cases, so in this case, the cylinder flows with the circulation. So now we have a circulation. Why is it? Because gamma equals two pi K, because of the vortex flow, you have a circulation."
+    },
+    {
+      "index": 140,
+      "text": "So cylinder flows with the circulation since previously developed a what? Downward lift, downward lift, normal to the free stream, called that force is Magnus force, Magnus–Robins force."
+    },
+    {
+      "index": 141,
+      "text": "so this lift is a proportional to the free stream velocity so this lift force if your stream velocity is higher and also your vortex strength is higher meaning your spinning is faster your vorticity is larger at the origin then this lift force is higher so according to the inviscid theory the drag of any body of any shape immersed in a uniform stream"
+    },
+    {
+      "index": 142,
+      "text": "line is identically zero. So in this force, there's no drag. So we have this. This is a d’Alembert’s paradox. And then how much will be the amount of the lift force L? Then we have u and v using the Bernoulli equation. We can have the pressure to calculate the pressure and integrate it."
+    },
+    {
+      "index": 143,
+      "text": "for the theta from 0 to 2pi then we have that and 2pi k is what this is a gamma so lift per unit span of the cylinder will be minus rho u gamma okay so interesting lift is independent of the size of a cylinder so this is a lift force okay [Review note: The radius drops out when circulation and freestream speed are held fixed.]"
+    },
+    {
+      "index": 144,
+      "text": "yes interesting so according to the inviscid theory the lift per unit depth l over b for any cylinder of any shape immersed in a uniform stream equals rho u infinity gamma where gamma is the total net circulation contained within the body shape and then the direction of the lift is a 90 degree"
+    },
+    {
+      "index": 145,
+      "text": "from the stream direction rotating opposite to the circulation so if this direction if we have an anti-clockwise vortex with this free stream then your lift will be this side or if you have the clockwise vortex and you have a streamline then here at this location the lift will be upward so"
+    },
+    {
+      "index": 149,
+      "text": "so this is still an inviscid case, but if there is a non-zero angle of attack, so your airfoil is tilted a little bit, so this is the chord, this is the U infinity, so you have some angle here and here, this is alpha, alpha is a positive, then your stagnation point from the leading edge will be here,"
+    },
+    {
+      "index": 150,
+      "text": "here. Then, in an inviscid case, if you think about the cylinder, for a non-rotating case, if this is a stagnation point, then stagnation point should be here, right? So it is a symmetric, so if your stagnation point is located here, then your stagnation point should be located here, right?"
+    },
+    {
+      "index": 151,
+      "text": "but in reality it is in viscous case in real viscous case your flow cannot move around a sharp corner and then moves up and then becomes a zero here it is almost impossible right so on inviscid flow without circulation at positive angle of attack the rear stagnation"
+    },
+    {
+      "index": 152,
+      "text": "and the rear stagnation point shifts onto the upper surface of the airfoil requiring the lower surface flow to wrap around the sharp trailing edge at unphysical infinite velocity."
+    },
+    {
+      "index": 153,
+      "text": "so the Kutta condition is you know in real case viscous case let's put some vortex here this is a virtual vortex working counterclockwise and then this motion will position the unrealistic stagnation point upper side of the trailing edge move down this one move down here [Review note: The ASR phrase says counterclockwise. Panel (d) and the marked flow pattern show clockwise bound circulation for upward lift when the freestream points right and positive circulation is counterclockwise.]"
+    },
+    {
+      "index": 154,
+      "text": "because of this vortex here, and then there will be the stagnation point at the trailing edge. So this is a real case. So this is a circulation, inviscid case, and this is a true case. So we call it as a Kutta condition."
+    },
+    {
+      "index": 155,
+      "text": "so Kutta condition make sure no fluid moving around the sharp trailing edge the Kutta condition enforces the viscous like smooth transition separation by fixing the gamma so Kutta condition is like by having some circulation virtual circulation"
+    },
+    {
+      "index": 156,
+      "text": "happening around an airfoil so that it pushed the unrealistic stagnation point down to the trailing edge."
+    }
+  ]
+}

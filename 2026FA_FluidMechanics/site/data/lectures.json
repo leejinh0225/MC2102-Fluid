@@ -89,6 +89,16 @@
         "original": "lecture12_original.pdf"
       },
       "ready": true
+    },
+    {
+      "slug": "lecture14",
+      "page": "lecture14.html",
+      "expectedSlides": 33,
+      "pdfs": {
+        "cleaned": "lecture14_note.pdf",
+        "original": "lecture14_original.pdf"
+      },
+      "ready": true
     }
   ]
 }
