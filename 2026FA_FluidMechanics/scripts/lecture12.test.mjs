@@ -63,8 +63,14 @@ test("reviewed English segments retain the original clock and agree across forma
 
 test("cylinder discrepancy and square-piling arithmetic stay in their appropriate cards", () => {
   const comparison = text(byId(root, "source-check-10"));
-  for (const term of ["0.5", "1.2", "0.3", "편집자 보강"])
+  for (const term of ["0.5", "구(그림 7.14)", "편집자 보강"])
     assert.ok(comparison.includes(term));
+  const cylinderStack = elements(byId(root, "slide-10")).find((n) =>
+    hasClass(n, "note-stack"),
+  );
+  const cylinder = text(elements(cylinderStack)[0]);
+  assert.match(cylinder, /82°.*CD = 1\.2/);
+  assert.match(cylinder, /120°.*CD = 0\.3/);
   const section = byId(root, "slide-15");
   const stack = elements(section).find((n) => hasClass(n, "note-stack"));
   const cards = elements(stack);

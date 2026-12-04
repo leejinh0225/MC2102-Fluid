@@ -581,33 +581,31 @@
               </p>
             </div>
             <div class="card">
-              <h3>Turbulent entrance length(난류 입구길이)의 별도 상관식</h3>
+              <h3>Turbulent entrance length(난류 입구길이)</h3>
               <span class="formula"
-                >L<sub>e</sub>/d ≈ 4.4 Re<sub>d</sub><sup>1/6</sup> (외부
-                강의자료의 난류 경험식)</span
+                >L<sub>e</sub>/d ≈ 1.6 Re<sub>d</sub><sup>1/4</sup>
+                (난류, Re<sub>d</sub> ≤ 10<sup>7</sup>)</span
               >
               <p>
-                난류는 단면을 가로지르는 운동량 혼합이 활발하여 속도분포가
-                발달하는 방식이 층류와 다릅니다. 이 식은 CSUN 강의자료에서
-                대조한 empirical correlation(경험적 상관식)입니다. 층류식과
-                난류식을 각자의 유동 범위에 적용하며, 경험식은 입구 조건과 발달
-                판단 기준에 따라 달라질 수 있습니다.
+                난류에서는 단면을 가로지르는 운동량 혼합이 활발합니다.
+                예를 들어 Re<sub>d</sub> = 10<sup>5</sup>이면 이 경험식으로
+                L<sub>e</sub>/d ≈ 28.5를 얻습니다. 입구에서 관 지름의 약 28배를
+                지난 지점을 완전발달 유동의 시작으로 추정합니다.
               </p>
             </div>
             <div class="callout source-review" id="source-check-07">
-              <h3>난류 입구길이 식의 대조</h3>
+              <h3>난류식의 계수는 1.6입니다</h3>
               <p>
-                원본에는 0.06 Re<sub>d</sub><sup>1/4</sup>가 적혀 있습니다.
-                CSUN의 ME 390 강의자료는 층류 0.06 Re, 난류 4.4
-                Re<sup>1/6</sup>를 각각 제시합니다. 원본의 난류식은 이 표준
-                상관식과 크게 달라 오기가 의심되지만, 계수만 바꾸면 되는지 등
-                원래 의도까지 확정할 수는 없습니다. 위 난류 카드는 출처가 확인된
-                별도 식으로 제시합니다.
+                슬라이드와 강의 설명은 난류식에도 0.06을 사용합니다. White 8판
+                식 (6.6)은 같은 지수 1/4과 같은 상한을 제시하고 계수는 1.6을
+                씁니다. 바로 위 층류식의 계수 0.06이 반복된 것으로 보입니다.
+                4.4 Re<sub>d</sub><sup>1/6</sup>은 White가 이전에 사용한 별도
+                경험식입니다.
               </p>
               <div class="evidence">
                 <span
-                  >편집자 보강 · CSUN ME 390 · Other Review Items II · 출처
-                  목록</span
+                  >편집자 보강 · White, Fluid Mechanics, 8판, §6.2, 345–346쪽,
+                  식 (6.5)–(6.6)</span
                 >
               </div>
             </div>
@@ -1752,10 +1750,13 @@
           <div class="quiet-card">
             <h3>정의와 경험식 대조</h3>
             <p>
+              입구길이 계산은 White, <i>Fluid Mechanics</i>, 8판, §6.2의
+              식 (6.5)–(6.6)을 따릅니다.
               <a
                 href="https://www.csun.edu/~lcaretto/me390/10-externalFlow.pdf#page=2"
                 >CSUN · Larry Caretto · ME 390, Other Review Items II</a
-              >에서 층류·난류 입구길이 상관식을 대조했습니다.
+              >에서도 이전 난류 경험식 4.4 Re<sub>d</sub><sup>1/6</sup>을
+              확인할 수 있습니다.
               <a
                 href="https://stern.lab.uiowa.edu/sites/stern.lab.uiowa.edu/files/2024-11/Chapter5.pdf#page=27"
                 >University of Iowa · Fred Stern · Finite Control Volume

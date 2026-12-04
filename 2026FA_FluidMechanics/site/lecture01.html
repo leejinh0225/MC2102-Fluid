@@ -1329,7 +1329,13 @@
               <span>원본 PDF 14/23</span><span>강의 00:42:30–00:44:33</span>
             </figcaption>
           </figure>
-          <div class="note-stack"><div class="callout source-review" id="source-check-14" data-review-kind="suspect"><h3>원본 오타 의심 · 액체 경험식의 온도비가 뒤집힌 것으로 보입니다</h3><p><strong>원본 표기:</strong> 액체 식의 T/T₀는 같은 계수로 제시된 교재 식의 T₀/T와 반대입니다.</p><div><span class="formula">ln(μ/μ₀) ≈ a + b(T₀/T) + c(T₀/T)²</span></div><p><strong>판단 근거:</strong> <a href="https://api.pageplace.de/preview/DT0400.9781292161129_A31710039/preview-9781292161129_A31710039.pdf#page=52">David A. Chin, <em>Fluid Mechanics for Engineers in SI Units</em>, p. 51, 식 (1.51)</a>(White, 2011 인용)의 계수 a=−1.94, b=−4.80, c=6.74와 기준값이 원본과 일치합니다. 원본 온도비를 그대로 쓰면 온도 상승 시 물의 점성이 증가하여 설명과 충돌하므로, 본문은 교재의 역온도비로 계산합니다. 기체 식의 T/T₀까지 일괄 변경하는 것은 아닙니다.</p></div>
+          <div class="note-stack">
+            <div class="callout source-review" id="source-check-14" data-review-kind="error">
+              <h3>원본 오류 확인 · 물의 점성식에는 T₀/T를 씁니다</h3>
+              <p>슬라이드에는 기체식과 액체식 모두 T/T₀로 인쇄되어 있습니다. 기체식에는 T/T₀, 아래 물의 점성식에는 T₀/T를 넣습니다. 두 온도는 모두 K 단위입니다.</p>
+              <div><span class="formula">ln(μ/μ₀) ≈ a + b(T₀/T) + c(T₀/T)²</span></div>
+              <p>White, <em>Fluid Mechanics</em>, 8판 28쪽 식 (1.28)은 슬라이드와 같은 물의 계수 a=−1.94, b=−4.80, c=6.74에 T₀/T를 사용합니다. <a href="https://api.pageplace.de/preview/DT0400.9781292161129_A31710039/preview-9781292161129_A31710039.pdf#page=52">Chin, <em>Fluid Mechanics for Engineers in SI Units</em>, 51쪽 식 (1.51)</a>에서도 확인할 수 있습니다.</p>
+            </div>
             <div class="grid-2">
               <div class="card">
                 <h3>Gas viscosity(기체 점성)</h3>
@@ -2437,7 +2443,7 @@
           <p class="section-kicker">Transcript audit</p>
           <h2 class="section-title" id="asr-title">
             스크립트와 원본 표기 검토
-          </h2><div class="card source-review-index"><h3>슬라이드 아래의 표기 검토 안내</h3><p>원본 이미지와 수식 전개를 대조한 편집자 검토입니다. 식·단위·같은 자료 안의 모순이 확인되면 <strong>원본 오류 확인</strong>, 문맥상 오타로 보이면 <strong>원본 오타 의심</strong>, 가정이나 기호 해석이 필요하면 <strong>표기·조건 주의</strong>로 구분합니다.</p><p><a href="#source-check-03">03쪽 전단력에 저항하지 못한다는 말의 조건</a> · <a href="#source-check-10">10쪽 온도 환산 상수와 에너지 단위</a> · <a href="#source-check-11">11쪽 비압축성 유체에서도 dh와 du는 항상 같지 않습니다</a> · <a href="#source-check-14">14쪽 액체 경험식의 온도비가 뒤집힌 것으로 보입니다</a> · <a href="#source-check-18">18쪽 증기압과 비교하는 것은 액체의 압력입니다</a></p></div>
+          </h2><div class="card source-review-index"><h3>슬라이드 아래의 표기 검토 안내</h3><p>원본 이미지와 수식 전개를 대조한 편집자 검토입니다. 식·단위·같은 자료 안의 모순이 확인되면 <strong>원본 오류 확인</strong>, 문맥상 오타로 보이면 <strong>원본 오타 의심</strong>, 가정이나 기호 해석이 필요하면 <strong>표기·조건 주의</strong>로 구분합니다.</p><p><a href="#source-check-03">03쪽 전단력에 저항하지 못한다는 말의 조건</a> · <a href="#source-check-10">10쪽 온도 환산 상수와 에너지 단위</a> · <a href="#source-check-11">11쪽 비압축성 유체에서도 dh와 du는 항상 같지 않습니다</a> · <a href="#source-check-14">14쪽 물의 점성식에는 T₀/T를 씁니다</a> · <a href="#source-check-18">18쪽 증기압과 비교하는 것은 액체의 압력입니다</a></p></div>
           <p class="section-lead">
             전문용어와 수식은 해당 슬라이드와 강의 문맥을 대조했습니다. 원본
             표기에 오류나 확인이 필요한 부분이 있으면 본문의 해당 위치와 아래
@@ -2561,9 +2567,9 @@
               </tr>
               <tr>
                 <td>슬라이드 14: 액체 점성 경험식의 T/T<sub>0</sub></td>
-                <td>교재 식 (1.51)의 T<sub>0</sub>/T로 교정하여 본문에서 계산</td>
+                <td>White 8판 식 (1.28)의 T<sub>0</sub>/T로 계산</td>
                 <td>
-                  동일한 계수와 기준값을 쓰는 Chin 교재 식 (1.51) 및 온도 증가 시 점성 감소 경향으로 대조
+                  같은 기준온도와 계수를 사용하며, 20°C에서 물의 점성은 약 1.023 × 10⁻³ Pa·s입니다.
                 </td>
               </tr>
             </tbody>

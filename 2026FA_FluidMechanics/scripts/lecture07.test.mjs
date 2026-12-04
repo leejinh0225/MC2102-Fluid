@@ -5,6 +5,7 @@ import { test } from "node:test";
 import {
   parseHtml,
   byId,
+  descendants,
   elements,
   hasClass,
   textOf,
@@ -63,7 +64,7 @@ test("corrected formulas appear in the topic card before its separately attribut
     ["22", "St = ωL/V"],
     ["25", "1/Fr² = gL/V²"],
     ["34", "Π₃ = L/D"],
-    ["35", "3.24×10⁹"],
+    ["35", "3.73×10⁹"],
     ["36", "0.155 ReD1.75"],
   ]) {
     const stack = elements(byId(root, "slide-" + id)).find((x) =>
@@ -81,6 +82,12 @@ test("corrected formulas appear in the topic card before its separately attribut
       review.includes("3.73×10⁹"),
   );
   const pi = (dp) => (680 * 0.01 ** 2 * dp) / 2.92e-4 ** 2;
+  const gasolineTable = descendants(byId(root, "slide-33")).find(
+    (n) => n.tag === "tbody",
+  );
+  const firstRow = elements(gasolineTable)[0];
+  assert.equal(textOf(elements(firstRow)[2]), "4,680");
   assert.equal((pi(4068) / 1e9).toFixed(2), "3.24");
   assert.equal((pi(4680) / 1e9).toFixed(2), "3.73");
+  assert.ok(textOf(byId(root, "slide-36")).includes("7.46×10⁶"));
 });

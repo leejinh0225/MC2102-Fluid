@@ -69,7 +69,7 @@ test("111 transcript segments retain raw boundaries and all three formats agree"
 
 test("corrected working equations precede separate source-review cards", () => {
   for (const [id, term] of [
-    ["07", "4.4 Re"],
+    ["07", "1.6 Red1/4"],
     ["13", "πR⁴G/(8μ)"],
     ["14", "−(dp/dx)πR² dx"],
     ["16", "A₂ = (π/4)(0.004 ft)²"],
